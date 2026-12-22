@@ -14,13 +14,13 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-router": "^1.171.0",
     "@types/react": "^18.3.31",
     "react": "^18.2.0",
     "typescript": "^5.7.2",
     "vitest": "^3.2.6"
   },
   "peerDependencies": {
-    "@tanstack/react-router": "^1.170.46"
+    "@tanstack/react-router": "^1.171.0"
   }
 }

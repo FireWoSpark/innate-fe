@@ -26,13 +26,13 @@
     "@innate/plugin-protocol": "workspace:*",
     "@innate/ui": "workspace:*",
     "@innate/web-domain": "workspace:*",
-    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-router": "^1.171.0",
     "lucide-react": "^0.577.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.4",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.2.0",
