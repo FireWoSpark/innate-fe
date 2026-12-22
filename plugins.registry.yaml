@@ -133,6 +133,35 @@ profiles:
       - id: skel-lean-ui
         from: innate-fe-examples/examples/skel-lean-ui
 
+  # ── GitHub Pages 纯静态组合 ──────────────────────────────────────
+  # 只收纯前端 domain（无服务端 API 依赖）与同源静态 iframe；排除
+  # admin-nextjs / skel-lean-ui（live Next 服务）与 sqlite-admin（依赖 4030 API）。
+  # 构建走 scripts/build-pages.mjs（PAGES_BASE 给 buildCommand 传子路径前缀）。
+  pages:
+    domains:
+      - id: admin-tanstack
+        from: innate-fe-examples/examples/admin-tanstack
+      - id: order-admin
+        from: innate-fe-examples/examples/order-admin
+      - id: making
+        from: innate-fe-examples/examples/making
+      - id: awesome
+        from: innate-fe-examples/examples/awesome
+      - id: edu-notes
+        from: innate-fe-examples/examples/edu-notes
+      - id: project-management
+        from: innate-fe-examples/examples/project-management
+    iframes:
+      - id: web-showcase
+        from: innate-fe-examples/examples/web-showcase
+        buildCommand: 'PLUGIN_BASE_PATH="$PAGES_BASE/plugins/web-showcase" pnpm build'
+      - id: wandesk-ui
+        from: innate-fe-examples/examples/wandesk-ui
+        buildCommand: pnpm build
+      - id: kids-playground-ui
+        from: innate-fe-examples/examples/kids-playground-ui
+        buildCommand: pnpm build
+
   # ── Skill Hub（SKILL 精选站，源码在 try-catch/skill-hub/domain）──────
   # CLONE-GUIDE 精选目录的 innate-fe 重构；from 用绝对路径指向插件真实位置
   skill-hub:

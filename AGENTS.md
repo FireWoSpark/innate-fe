@@ -25,6 +25,7 @@ Innate FE Base —— pnpm monorepo 前端基础仓：**空壳工作台 + 可插
 - 打包 CLI: `bun innate-fe-cli/src/index.ts <scan|gen|dev|prepare|verify-flags|verify-store|build|preview|import|assemble|all|pages|shadcn|registry|install|fe-root|doctor|setup|init|release>`（消费方项目从私有源装 CLI：`innate-fe-cli install`，见 docs/use-cases/05 与 09）。`verify-store` 校验 pnpm 全局 store 去重（store 位置 / 项目内 `.pnpm-store` / store-dir 配置 / 外来锁文件 / 硬链接抽样），`dev` 启动时自动跑
 - UI primitive: `pnpm ui:add` / `pnpm ui:update` / `pnpm ui:diff`
 - 文档站: `pnpm docs:dev`（docmd 预览 :3000）/ `pnpm docs:build`（静态站 → `docs-site/`）
+- GitHub Pages 静态站: `PUBLIC_PATH=/innate-fe/ node scripts/build-pages.mjs`（组装 `pages` profile 到 `deploy/`，含 `404.html` 与 `.nojekyll`）；CI 由 `.github/workflows/deploy-pages.yml` 发布
 - 技能维护: `pnpm skills:validate` → `bun test skills-scripts/` → `pnpm skills:install`
 - 技能安装到指定目录: `pnpm skills:install`（默认 `.agents/skills`，可 `--target <dir>`；`--keep` 只补缺失）
 
