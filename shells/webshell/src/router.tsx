@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react"
+import { Suspense } from "react"
 import {
   createRootRoute,
   createRoute,
@@ -11,13 +11,14 @@ import { collectWebDomainRoutes } from "@innate/web-domain"
 import type { WebDomain } from "@innate/web-domain"
 import { AppShell } from "@/components/app-shell"
 import { HomePage } from "@/pages/home"
+import { lazyWithReload } from "@/lazy-with-reload"
 import { allIframePlugins, buildRegistry } from "@/plugins/registry"
 import { webModules } from "@/gen/modules.gen"
 import { siteFeatures } from "@/plugins/site-features"
 import type { IframePluginManifest } from "@/plugins/types"
 import { useLocale } from "@innate/ui"
 
-const PluginPage = lazy(() =>
+const PluginPage = lazyWithReload(() =>
   import("@/pages/plugin-page").then((module) => ({
     default: module.PluginPage,
   }))

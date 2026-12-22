@@ -75,7 +75,7 @@ describe("summarizeProfile", () => {
   it("examples-all 混合计数", () => {
     const s = summarizeProfile(registry.profiles["examples-all"])
     expect(s).toContain("7 domain")
-    expect(s).toContain("4 iframe")
+    expect(s).toContain("5 iframe")
   })
 })
 

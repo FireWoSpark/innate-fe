@@ -10,6 +10,12 @@ import "./app.css"
 
 import { shellMessages } from "./i18n/shell-messages"
 import { router } from "./router"
+import { reloadOnceForChunkError } from "./lazy-with-reload"
+
+// Vite 预加载模块失败（典型如 dev 重启后旧页面点击懒加载路由）：冷却后自愈刷新一次
+window.addEventListener("vite:preloadError", (event) => {
+  if (reloadOnceForChunkError()) event.preventDefault()
+})
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -3,7 +3,10 @@
   "version": "0.1.1",
   "private": true,
   "scripts": {
-    "dev": "node scripts/fix-store-links.mjs && pnpm --filter @innate/webshell dev",
+    "dev": "bun run dev:all",
+    "dev:empty": "node scripts/fix-store-links.mjs && pnpm --filter @innate/webshell dev",
+    "dev:all": "export PATH=\"/opt/homebrew/bin:$PATH\" pnpm_config_store_dir=\"$HOME/.pnpm-store\" pnpm_config_pm_on_fail=ignore pnpm_config_verify_deps_before_run=false; for p in 4020 4011 4012 4030; do pids=$(lsof -nP -tiTCP:$p -sTCP:LISTEN 2>/dev/null || true); [ -z \"$pids\" ] || kill $pids 2>/dev/null || true; done; sleep 1; node scripts/fix-store-links.mjs; SQLITE_DB_PATH=\"$PWD/innate-fe-examples/examples/admin-nextjs/dev.db\" bun innate-fe-examples/examples/sqlite-admin/server/index.ts & spid=$!; trap 'kill $spid 2>/dev/null || true' INT TERM EXIT; bun innate-fe-cli/src/index.ts dev --profile examples-all; code=$?; kill $spid 2>/dev/null || true; trap - INT TERM EXIT; exit $code",
+    "stop:all": "for p in 4020 4011 4012 4030; do pids=$(lsof -nP -tiTCP:$p -sTCP:LISTEN 2>/dev/null || true); [ -z \"$pids\" ] || kill $pids 2>/dev/null || true; done; sleep 1; for p in 4020 4011 4012 4030; do pids=$(lsof -nP -tiTCP:$p -sTCP:LISTEN 2>/dev/null || true); [ -z \"$pids\" ] || kill -9 $pids 2>/dev/null || true; done; echo '已释放端口 4020 / 4011 / 4012 / 4030'",
     "postinstall": "node scripts/fix-store-links.mjs",
     "cli:build": "bun run --cwd innate-fe-cli build:exe",
     "cli:build:js": "bun run --cwd innate-fe-cli build",
