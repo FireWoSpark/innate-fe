@@ -94,5 +94,9 @@ export default defineConfig({
   server: {
     port: 4020,
     fs: { allow: [repoRoot, ...linkedRoots] },
+    proxy: {
+      // sqlite-admin domain 的同源只读 API（domains/sqlite-admin/server/index.ts）
+      "/api/sqlite-admin": "http://127.0.0.1:4030",
+    },
   },
 })

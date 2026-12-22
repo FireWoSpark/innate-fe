@@ -97,7 +97,7 @@ profiles:
         from: innate-fe-examples/examples/wandesk-ui
         buildCommand: pnpm build
 
-  # 大满贯：6 domain + 2 静态 iframe + 2 live iframe。
+  # 大满贯：7 domain + 3 静态 iframe + 2 live iframe。
   # skel-lean-ui / admin-nextjs 是 live iframe（要自己的 server）：先起
   #   examples 仓 `pnpm --filter skel-lean-ui dev`（:4011）
   #   examples 仓 `pnpm --filter admin-nextjs dev`（:4012，需 prisma db push + .env）
@@ -124,6 +124,9 @@ profiles:
         buildCommand: PLUGIN_BASE_PATH=/plugins/web-showcase pnpm build
       - id: wandesk-ui
         from: innate-fe-examples/examples/wandesk-ui
+        buildCommand: pnpm build
+      - id: kids-playground-ui
+        from: innate-fe-examples/examples/kids-playground-ui
         buildCommand: pnpm build
       - id: admin-nextjs
         from: innate-fe-examples/examples/admin-nextjs

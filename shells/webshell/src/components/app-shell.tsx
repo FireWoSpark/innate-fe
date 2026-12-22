@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from "react"
+import { Suspense, useMemo, useState } from "react"
 import { Link, useRouterState } from "@tanstack/react-router"
 import { ExternalLink, MenuIcon, Plug } from "lucide-react"
 import {
@@ -30,13 +30,14 @@ import {
 } from "@/components/shell-nav"
 import { AppShellClassic } from "@/components/app-shell-classic"
 import { ShellSkipLink } from "@/components/shell-skip-link"
+import { lazyWithReload } from "@/lazy-with-reload"
 
-const AppShellSidebar = lazy(() =>
+const AppShellSidebar = lazyWithReload(() =>
   import("@/components/app-shell-sidebar").then((module) => ({
     default: module.AppShellSidebar,
   }))
 )
-const RailButton = lazy(() =>
+const RailButton = lazyWithReload(() =>
   import("@/components/app-shell-rail-button").then((module) => ({
     default: module.RailButton,
   }))

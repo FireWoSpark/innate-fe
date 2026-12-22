@@ -19,8 +19,8 @@
  * CI 里工作区是一次性的，本地跑完树也是干净的。
  */
 import { spawnSync } from "node:child_process"
-import { readFileSync } from "node:fs"
-import { dirname, join, resolve } from "node:path"
+import { existsSync, readFileSync } from "node:fs"
+import { dirname, isAbsolute, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { checkLockfileMembers, checkSeam } from "./check-seam.mjs"
 
@@ -125,20 +125,45 @@ function restoreLockfile() {
 
 process.on("exit", restoreLockfile)
 
-function profileNames() {
+function readProfiles() {
   const raw = Bun.YAML.parse(readFileSync(REGISTRY_YAML, "utf8"))
   const profiles = raw?.profiles
   if (!profiles || typeof profiles !== "object") {
     console.error("✗ plugins.registry.yaml 里没有 profiles")
     process.exit(1)
   }
-  return Object.keys(profiles)
+  return profiles
+}
+
+/**
+ * 只针对 `from` 写了**机器本地绝对路径**且当前机器上不存在的 profile（如某人
+ * 本机私有项目的 `skill-hub`）：GitHub runner 上不可能有 `/Users/...` 目录。
+ * 仓库内的相对路径 `from`（参考克隆 innate-fe-examples/ 等）不适用此豁免——
+ * 缺源仍由 gen / clone 脚本直接报错，保证仓库自带 profile 严格可生成。
+ */
+function hasMissingLocalAbsoluteFrom(profile) {
+  for (const d of profile?.domains ?? []) {
+    const from = d?.from
+    if (
+      typeof from === "string" &&
+      isAbsolute(from) &&
+      !existsSync(resolve(ROOT, from))
+    ) {
+      return from
+    }
+  }
+  return null
 }
 
 // 0. 环境自愈：examples 仓 install 会把本仓成员的 node_modules 链接重写到
 // 它的 virtual store（跨仓双 React/双 csstype）。修复模式跑在最前面：
 // 本地自动归位（FIXED 日志可见）；CI 检出干净时零操作。
 run("链接体检与修复（仓外 .pnpm 污染）", "node", ["scripts/fix-store-links.mjs"])
+
+// 参考 registry 克隆必须在技能单测等测试之前完成：checkSceneCategoryMembers 等
+// 校验器依赖参考克隆里的 showcase routes.ts，缺克隆时会走「跳过校验（errors=[]）」
+// 分支，导致正向测试假通过、负向测试全挂（fresh CI 曾因此红掉）。--fast 也跑。
+run("克隆参考 registry", "bun", ["scripts/clone-reference.mjs"])
 
 // 1. 仓库门禁
 run("仓库 typecheck", "pnpm", ["typecheck"])
@@ -192,17 +217,22 @@ console.log(`\n[${step}] 入库 lockfile 不含打包面成员`)
   console.log("    ✔ 通过")
 }
 
-// orders profile 的源在 gitignored 的参考克隆里，全新检出必须先克隆才生成得动。
-// 放在 profile 循环前、--fast 也执行（循环本身不受 FAST 影响）。
-run("克隆参考 registry", "bun", ["scripts/clone-reference.mjs"])
-
-const profiles = profileNames()
+// orders profile 的源在 gitignored 的参考克隆里，克隆已在门禁开头完成。
+const profilesMap = readProfiles()
+const profiles = Object.keys(profilesMap)
 console.log(`\n    registry 里的 profile：${profiles.join(", ")}`)
 
 // 门禁开始前 lockfile 是否与 HEAD 一致。用于最后判断「跑完要不要还原」：
 // 用户本来就改了 lockfile（合法更新）时不能还原用户的东西。
 const lockfileWasClean = isLockfileClean()
 for (const p of profiles) {
+  const missingLocal = hasMissingLocalAbsoluteFrom(profilesMap[p])
+  if (missingLocal) {
+    console.log(
+      `\n    ⚠ 跳过本机绝对路径 profile "${p}"（当前机器无源目录：${missingLocal}）`
+    )
+    continue
+  }
   run(`生成 profile "${p}"`, "bun", [CLI_ENTRY, "gen", "--profile", p])
   run(`校验 profile "${p}" 的开关`, "bun", [
     CLI_ENTRY,

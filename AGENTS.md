@@ -13,7 +13,7 @@ Innate FE Base —— pnpm monorepo 前端基础仓：**空壳工作台 + 可插
 - 脚手架新项目: `innate-fe-cli init <dir> [--template iframe|domain]`——生成装完就能 build、也能直接被壳挂上的骨架
 - 一键式发布: `innate-fe-cli release [--profile <name>]`——构建 → 校验产物 → 打包 → 打印部署入口（不替你推）
 - Install deps: `pnpm install`
-- Start dev（壳，端口 4020）: `pnpm run dev`（空壳，默认 profile = empty）；带业务插件的具名 profile（domain / iframe / mixed）在 examples 仓跑（见 innate-fe-examples）
+- Start dev（壳，端口 4020）: `pnpm run dev` / `pnpm run dev:all`（一键干净重启全量 `examples-all`：自动清端口、带 pnpm store 环境变量，并同时拉起 :4011/:4012 live iframe 与 :4030 sqlite-admin 只读 API）；停止用 `pnpm run stop:all`；空壳用 `pnpm run dev:empty`（默认 profile = empty）。具名 profile 仍走 `pnpm profiles <name>`
 - 参考 registry 克隆: `bun scripts/clone-reference.mjs`（幂等；`--update` 拉新且拒绝脏树；`pnpm ci:check` 自动跑）
 - Build: `pnpm build`（= `pnpm -r build`）
 - Test: `pnpm test`（根脚本白名单；单包 `pnpm --filter <pkg> test`）
