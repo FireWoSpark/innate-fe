@@ -1,0 +1,2034 @@
+{
+  "$comment": "L1 @innate/ui 组件 AI 元数据（codegen 输入，勿手改 docs/llms.txt）。intent 明确 + 变体/data-slot/behaviors 可机读。behaviors 与 src/behavior-meta.ts 同构。",
+  "package": "@innate/ui",
+  "layer": "L1",
+  "importFrom": "@innate/ui",
+  "components": [
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "intent": "disclosure",
+      "description": "垂直折叠面板组，展示分节内容。",
+      "dataSlots": [
+        "accordion"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "面板头焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "collapsible",
+          "description": "节展开/折叠",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ],
+      "agentActions": [
+        "expand",
+        "collapse",
+        "toggle"
+      ]
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "intent": "feedback",
+      "description": "页内状态提示条（info/success/warning/destructive）。",
+      "dataSlots": [
+        "alert"
+      ],
+      "variants": {
+        "variant": [
+          "default",
+          "destructive"
+        ]
+      },
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "alert-dialog",
+      "name": "AlertDialog",
+      "intent": "dialog",
+      "description": "需确认的模态对话框，阻断式操作（删除/危险）。",
+      "dataSlots": [
+        "alert-dialog"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "模态确认浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "modal-focus-trap",
+          "description": "焦点陷阱与还原",
+          "keys": [
+            "Tab",
+            "Shift+Tab"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close"
+      ]
+    },
+    {
+      "id": "aspect-ratio",
+      "name": "AspectRatio",
+      "intent": "layout",
+      "description": "固定宽高比容器。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "autocomplete",
+      "name": "Autocomplete",
+      "intent": "input",
+      "description": "带建议列表的输入框（远程/本地过滤）。",
+      "dataSlots": [
+        "autocomplete-trigger",
+        "autocomplete-popup",
+        "autocomplete-list",
+        "autocomplete-item"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "建议列表浮层",
+          "keys": [
+            "Escape",
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "typeahead",
+          "description": "输入过滤/首字母跳转",
+          "keys": [
+            "printable chars"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "roving-focus",
+          "description": "建议项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close",
+        "setValue",
+        "clear"
+      ]
+    },
+    {
+      "id": "attachment",
+      "name": "Attachment",
+      "intent": "ai",
+      "description": "AI 对话附件芯片/上传展示。",
+      "dataSlots": [
+        "attachment"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "intent": "identity",
+      "description": "用户/实体头像与占位。",
+      "dataSlots": [
+        "avatar"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "intent": "display",
+      "description": "状态/计数小标签。",
+      "dataSlots": [],
+      "variants": {
+        "variant": [
+          "default",
+          "secondary",
+          "outline",
+          "destructive"
+        ]
+      },
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "intent": "navigation",
+      "description": "层级路径导航。",
+      "dataSlots": [
+        "breadcrumb"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "intent": "ai",
+      "description": "对话气泡容器。",
+      "dataSlots": [
+        "bubble"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "button",
+      "name": "Button",
+      "intent": "action",
+      "description": "主操作按钮；状态走 CVA variant，图标 lucide + data-icon。",
+      "dataSlots": [
+        "button"
+      ],
+      "variants": {
+        "variant": [
+          "default",
+          "outline",
+          "secondary",
+          "ghost",
+          "destructive",
+          "link"
+        ],
+        "size": [
+          "default",
+          "sm",
+          "lg",
+          "icon",
+          "icon-xs",
+          "icon-sm",
+          "icon-lg"
+        ]
+      },
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "press",
+          "description": "按下反馈与 disabled",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "source": "native"
+        }
+      ],
+      "agentActions": [
+        "click"
+      ]
+    },
+    {
+      "id": "button-group",
+      "name": "ButtonGroup",
+      "intent": "action",
+      "description": "并排按钮组（工具栏/分段操作）。",
+      "dataSlots": [
+        "button-group"
+      ],
+      "variants": {},
+      "requires": [
+        "button"
+      ],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "组内按钮焦点循环",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "select"
+      ]
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "intent": "input",
+      "description": "日期选择日历。",
+      "dataSlots": [
+        "calendar"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "日期格焦点移动",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "typeahead",
+          "description": "日期首字母跳转",
+          "keys": [
+            "printable chars"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "selectDate",
+        "setValue"
+      ]
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "intent": "container",
+      "description": "内容卡片容器（Header/Title/Description/Content）。",
+      "dataSlots": [
+        "card"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "carousel",
+      "name": "Carousel",
+      "intent": "display",
+      "description": "横向轮播。",
+      "dataSlots": [
+        "carousel"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "幻灯焦点/滚动",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight"
+          ],
+          "source": "base-ui"
+        }
+      ]
+    },
+    {
+      "id": "chart",
+      "name": "Chart",
+      "intent": "data",
+      "description": "Recharts 封装图表容器与 tooltip/legend。",
+      "dataSlots": [
+        "chart"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "command",
+      "name": "Command",
+      "intent": "input",
+      "description": "命令面板（cmdk）：搜索+快捷指令。",
+      "dataSlots": [
+        "command"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "typeahead",
+          "description": "命令过滤",
+          "keys": [
+            "printable chars"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "roving-focus",
+          "description": "命令项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "popup",
+          "description": "CommandDialog 浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close",
+        "execute"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "intent": "input",
+      "description": "复选框。",
+      "dataSlots": [
+        "checkbox"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "press",
+          "description": "勾选切换",
+          "keys": [
+            "Space"
+          ],
+          "source": "native"
+        }
+      ],
+      "agentActions": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "checkbox-group",
+      "name": "CheckboxGroup",
+      "intent": "input",
+      "description": "复选框组（共享 label/校验）。",
+      "dataSlots": [
+        "checkbox-group"
+      ],
+      "variants": {},
+      "requires": [
+        "checkbox"
+      ],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "组内焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "code-block",
+      "name": "CodeBlock",
+      "intent": "display",
+      "description": "带高亮的代码块。",
+      "dataSlots": [
+        "code-block"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "collapsible",
+      "name": "Collapsible",
+      "intent": "disclosure",
+      "description": "单块折叠/展开。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "collapsible",
+          "description": "展开/折叠",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ],
+      "agentActions": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "intent": "input",
+      "description": "可搜索下拉选择。",
+      "dataSlots": [
+        "combobox-trigger",
+        "combobox-content",
+        "combobox-list",
+        "combobox-item"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "选项浮层",
+          "keys": [
+            "Escape",
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "typeahead",
+          "description": "输入过滤",
+          "keys": [
+            "printable chars"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "roving-focus",
+          "description": "选项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close",
+        "setValue",
+        "clear"
+      ]
+    },
+    {
+      "id": "context-menu",
+      "name": "ContextMenu",
+      "intent": "menu",
+      "description": "右键上下文菜单。",
+      "dataSlots": [
+        "context-menu-content",
+        "context-menu-item"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "右键浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "typeahead",
+          "description": "菜单首字母跳转",
+          "keys": [
+            "printable chars"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "roving-focus",
+          "description": "菜单项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close",
+        "select"
+      ]
+    },
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "intent": "dialog",
+      "description": "模态对话框（表单/详情浮层）。",
+      "dataSlots": [
+        "dialog"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "锚定浮层 + portal + Esc 关闭",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "modal-focus-trap",
+          "description": "焦点陷阱与还原",
+          "keys": [
+            "Tab",
+            "Shift+Tab"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close"
+      ]
+    },
+    {
+      "id": "direction",
+      "name": "Direction",
+      "intent": "layout",
+      "description": "RTL/LTR 方向 Provider。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "domain-page-layout",
+      "name": "DomainPageLayout",
+      "intent": "layout",
+      "description": "插件二级导航两栏页布局（L1 布局 primitive）。",
+      "dataSlots": [
+        "domain-page-content"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer",
+      "intent": "dialog",
+      "description": "底部/侧边抽屉浮层。",
+      "dataSlots": [
+        "drawer"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "抽屉浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "modal-focus-trap",
+          "description": "模态抽屉焦点陷阱",
+          "keys": [
+            "Tab",
+            "Shift+Tab"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close"
+      ]
+    },
+    {
+      "id": "dropdown-menu",
+      "name": "DropdownMenu",
+      "intent": "menu",
+      "description": "下拉菜单。",
+      "dataSlots": [
+        "dropdown-menu"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "下拉浮层",
+          "keys": [
+            "Escape",
+            "ArrowDown"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "typeahead",
+          "description": "菜单首字母跳转",
+          "keys": [
+            "printable chars"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "roving-focus",
+          "description": "菜单项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close",
+        "select"
+      ]
+    },
+    {
+      "id": "empty",
+      "name": "Empty",
+      "intent": "feedback",
+      "description": "空状态占位（图标+文案+动作）。",
+      "dataSlots": [
+        "empty"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "field",
+      "name": "Field",
+      "intent": "form",
+      "description": "表单字段包装（label/error/description）。",
+      "dataSlots": [
+        "field"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "fieldset",
+      "name": "Fieldset",
+      "intent": "form",
+      "description": "表单字段分组。",
+      "dataSlots": [
+        "fieldset"
+      ],
+      "variants": {},
+      "requires": [
+        "field"
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "form",
+      "name": "Form",
+      "intent": "form",
+      "description": "react-hook-form 集成表单。",
+      "dataSlots": [
+        "form-item",
+        "form-label",
+        "form-message"
+      ],
+      "variants": {},
+      "requires": [
+        "field"
+      ],
+      "behaviors": [],
+      "agentActions": [
+        "submit",
+        "reset"
+      ]
+    },
+    {
+      "id": "hover-card",
+      "name": "HoverCard",
+      "intent": "dialog",
+      "description": "悬停触发的预览卡。",
+      "dataSlots": [
+        "hover-card"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "悬停预览浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close"
+      ]
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "intent": "input",
+      "description": "单行文本输入。",
+      "dataSlots": [
+        "input"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "edit",
+          "description": "文本/值编辑与清空（input、textarea、select 值）",
+          "keys": [
+            "printable chars",
+            "Backspace",
+            "Delete"
+          ],
+          "source": "native",
+          "dataAttrs": [
+            "data-uncontrolled",
+            "value"
+          ]
+        }
+      ],
+      "agentActions": [
+        "setValue",
+        "clear"
+      ]
+    },
+    {
+      "id": "input-group",
+      "name": "InputGroup",
+      "intent": "input",
+      "description": "带前后缀的输入组合。",
+      "dataSlots": [
+        "input-group"
+      ],
+      "variants": {},
+      "requires": [
+        "input"
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "input-otp",
+      "name": "InputOTP",
+      "intent": "input",
+      "description": "验证码分格输入。",
+      "dataSlots": [
+        "input-otp"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "分格焦点移动",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "setValue"
+      ]
+    },
+    {
+      "id": "item",
+      "name": "Item",
+      "intent": "display",
+      "description": "列表项通用行（图标+标题+动作）。",
+      "dataSlots": [
+        "item"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "kbd",
+      "name": "Kbd",
+      "intent": "display",
+      "description": "键盘按键展示。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "intent": "form",
+      "description": "表单标签。",
+      "dataSlots": [
+        "label"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "marker",
+      "name": "Marker",
+      "intent": "ai",
+      "description": "AI 引用/标注标记。",
+      "dataSlots": [
+        "marker-icon",
+        "marker-content"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "menubar",
+      "name": "Menubar",
+      "intent": "menu",
+      "description": "顶栏级联菜单。",
+      "dataSlots": [
+        "menubar"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "子菜单浮层",
+          "keys": [
+            "Escape",
+            "ArrowDown"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "typeahead",
+          "description": "菜单首字母跳转",
+          "keys": [
+            "printable chars"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "roving-focus",
+          "description": "菜单项焦点循环",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close",
+        "select"
+      ]
+    },
+    {
+      "id": "meter",
+      "name": "Meter",
+      "intent": "data",
+      "description": "度量条（容量/配额）。",
+      "dataSlots": [
+        "meter"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "message",
+      "name": "Message",
+      "intent": "ai",
+      "description": "AI 消息行（角色/内容/操作）。",
+      "dataSlots": [
+        "message"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "message-scroller",
+      "name": "MessageScroller",
+      "intent": "ai",
+      "description": "消息列表滚动容器（自动吸底）。",
+      "dataSlots": [
+        "message-scroller"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "navigation-menu",
+      "name": "NavigationMenu",
+      "intent": "navigation",
+      "description": "主导航菜单（含 mega 面板能力）。",
+      "dataSlots": [
+        "navigation-menu"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "内容面板浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "roving-focus",
+          "description": "触发器焦点循环",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        }
+      ]
+    },
+    {
+      "id": "number-field",
+      "name": "NumberField",
+      "intent": "input",
+      "description": "数字输入（步进/格式化）。",
+      "dataSlots": [
+        "number-field"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "步进焦点",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "increment",
+        "decrement",
+        "setValue"
+      ]
+    },
+    {
+      "id": "native-select",
+      "name": "NativeSelect",
+      "intent": "input",
+      "description": "原生 select 封装。",
+      "dataSlots": [
+        "native-select"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "edit",
+          "description": "文本/值编辑与清空（input、textarea、select 值）",
+          "keys": [
+            "printable chars",
+            "Backspace",
+            "Delete"
+          ],
+          "source": "native",
+          "dataAttrs": [
+            "data-uncontrolled",
+            "value"
+          ]
+        }
+      ],
+      "agentActions": [
+        "setValue"
+      ]
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "intent": "navigation",
+      "description": "分页控件。",
+      "dataSlots": [
+        "pagination"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "页码焦点循环",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "goToPage",
+        "next",
+        "previous"
+      ]
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "intent": "dialog",
+      "description": "锚定浮层（非模态）。",
+      "dataSlots": [
+        "popover"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "锚定非模态浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close"
+      ]
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "intent": "data",
+      "description": "进度条。",
+      "dataSlots": [
+        "progress"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "questionnaire",
+      "name": "Questionnaire",
+      "intent": "ai",
+      "description": "AI 问卷/结构化提问块。",
+      "dataSlots": [
+        "questionnaire"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "选项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown"
+          ],
+          "source": "base-ui"
+        }
+      ]
+    },
+    {
+      "id": "radio-group",
+      "name": "RadioGroup",
+      "intent": "input",
+      "description": "单选组。",
+      "dataSlots": [
+        "radio-group"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "单选焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown",
+            "ArrowLeft",
+            "ArrowRight"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "selection",
+          "description": "选中态",
+          "keys": [
+            "Space",
+            "Enter"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-checked"
+          ]
+        }
+      ],
+      "agentActions": [
+        "select"
+      ]
+    },
+    {
+      "id": "resizable",
+      "name": "Resizable",
+      "intent": "layout",
+      "description": "可拖拽分栏。",
+      "dataSlots": [
+        "resizable-panel-group",
+        "resizable-panel",
+        "resizable-handle"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "分栏把手焦点",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "ArrowUp",
+            "ArrowDown"
+          ],
+          "source": "base-ui"
+        }
+      ]
+    },
+    {
+      "id": "scroll-area",
+      "name": "ScrollArea",
+      "intent": "layout",
+      "description": "自定义滚动区域。",
+      "dataSlots": [
+        "scroll-area"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "intent": "input",
+      "description": "下拉选择。",
+      "dataSlots": [
+        "select-trigger",
+        "select-content",
+        "select-item",
+        "select-value"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "选项浮层",
+          "keys": [
+            "Escape",
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "typeahead",
+          "description": "首字母跳转选项",
+          "keys": [
+            "printable chars"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "roving-focus",
+          "description": "选项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close",
+        "setValue"
+      ]
+    },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "intent": "layout",
+      "description": "分隔线。",
+      "dataSlots": [
+        "separator"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "sheet",
+      "name": "Sheet",
+      "intent": "dialog",
+      "description": "侧边抽屉面板（详情/筛选）。",
+      "dataSlots": [
+        "sheet"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "侧边抽屉浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        },
+        {
+          "name": "modal-focus-trap",
+          "description": "模态 Sheet 焦点陷阱",
+          "keys": [
+            "Tab",
+            "Shift+Tab"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "open",
+        "close"
+      ]
+    },
+    {
+      "id": "sidebar",
+      "name": "Sidebar",
+      "intent": "navigation",
+      "description": "管理面侧栏体系（Provider/Trigger/Inset/Menu…）。",
+      "dataSlots": [
+        "sidebar",
+        "sidebar-inset",
+        "sidebar-trigger",
+        "sidebar-menu",
+        "sidebar-content",
+        "sidebar-header"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "sidebar-collapse",
+          "description": "折叠/展开与移动端 drawer",
+          "source": "innate",
+          "dataAttrs": [
+            "data-collapsible",
+            "data-state"
+          ]
+        },
+        {
+          "name": "roving-focus",
+          "description": "菜单项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "collapse",
+        "expand",
+        "toggle"
+      ]
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "intent": "navigation",
+      "description": "选项卡（规范/例子等双视图切换）。",
+      "dataSlots": [
+        "tabs",
+        "tabs-list",
+        "tabs-trigger",
+        "tabs-content"
+      ],
+      "variants": {
+        "variant": [
+          "default",
+          "line"
+        ]
+      },
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "Tab 触发器焦点循环",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "selection",
+          "description": "选中面板切换",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-selected",
+            "data-active"
+          ]
+        }
+      ],
+      "agentActions": [
+        "select"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "intent": "feedback",
+      "description": "加载骨架屏。",
+      "dataSlots": [
+        "skeleton"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "intent": "input",
+      "description": "滑块。",
+      "dataSlots": [
+        "slider"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "滑块焦点与步进",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "selection",
+          "description": "拖拽取值",
+          "keys": [
+            "Space"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-active"
+          ]
+        }
+      ],
+      "agentActions": [
+        "setValue"
+      ]
+    },
+    {
+      "id": "sonner",
+      "name": "Toaster",
+      "intent": "feedback",
+      "description": "Toast 通知（sonner）。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "toast-queue",
+          "description": "Toast 队列与自动关闭",
+          "source": "innate"
+        }
+      ],
+      "agentActions": [
+        "dismiss",
+        "dismissAll"
+      ]
+    },
+    {
+      "id": "spinner",
+      "name": "Spinner",
+      "intent": "feedback",
+      "description": "加载指示器。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "intent": "input",
+      "description": "开关。",
+      "dataSlots": [
+        "switch"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "press",
+          "description": "开关切换",
+          "keys": [
+            "Space"
+          ],
+          "source": "native"
+        }
+      ],
+      "agentActions": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "intent": "data",
+      "description": "数据表格（表头 sticky 已由 D0 提供）。",
+      "dataSlots": [
+        "table",
+        "table-container",
+        "table-header",
+        "table-row",
+        "table-cell"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "textarea",
+      "name": "Textarea",
+      "intent": "input",
+      "description": "多行文本输入。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "edit",
+          "description": "文本/值编辑与清空（input、textarea、select 值）",
+          "keys": [
+            "printable chars",
+            "Backspace",
+            "Delete"
+          ],
+          "source": "native",
+          "dataAttrs": [
+            "data-uncontrolled",
+            "value"
+          ]
+        }
+      ],
+      "agentActions": [
+        "setValue"
+      ]
+    },
+    {
+      "id": "theme-provider",
+      "name": "ThemeProvider",
+      "intent": "theme",
+      "description": "明暗/主题变体 Provider（next-themes 封装）。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "theme-selector",
+      "name": "ThemeSelector",
+      "intent": "theme",
+      "description": "主题切换选择器。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [
+        "theme-provider"
+      ],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "主题菜单浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locale-provider",
+      "name": "LocaleProvider",
+      "intent": "i18n",
+      "description": "多语言 Provider。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "locale-selector",
+      "name": "LocaleSelector",
+      "intent": "i18n",
+      "description": "语言切换选择器。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [
+        "locale-provider"
+      ],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "语言菜单浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toggle",
+      "name": "Toggle",
+      "intent": "action",
+      "description": "开关式按钮（工具栏）。",
+      "dataSlots": [
+        "toggle"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "press",
+          "description": "开关式按钮按下态",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "source": "native"
+        }
+      ],
+      "agentActions": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "toggle-group",
+      "name": "ToggleGroup",
+      "intent": "action",
+      "description": "互斥/多选开关组。",
+      "dataSlots": [
+        "toggle-group"
+      ],
+      "variants": {},
+      "requires": [
+        "toggle"
+      ],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "组内焦点循环",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "selection",
+          "description": "互斥/多选",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-pressed"
+          ]
+        }
+      ],
+      "agentActions": [
+        "select"
+      ]
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "intent": "feedback",
+      "description": "提示气泡。",
+      "dataSlots": [
+        "tooltip"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "popup",
+          "description": "提示浮层",
+          "keys": [
+            "Escape"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ],
+      "agentActions": [
+        "show",
+        "hide"
+      ]
+    },
+    {
+      "id": "toolbar",
+      "name": "Toolbar",
+      "intent": "action",
+      "description": "工具栏容器。",
+      "dataSlots": [
+        "toolbar"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "工具栏焦点循环",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "focus"
+      ]
+    },
+    {
+      "id": "trace",
+      "name": "Trace",
+      "intent": "ai",
+      "description": "Agent 执行轨迹展示。",
+      "dataSlots": [
+        "trace"
+      ],
+      "variants": {},
+      "requires": [],
+      "behaviors": [
+        {
+          "name": "collapsible",
+          "description": "轨迹节折叠",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-mobile",
+      "name": "useMobile",
+      "intent": "hook",
+      "description": "移动端断点 hook。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "highlighter",
+      "name": "highlightCode",
+      "intent": "utility",
+      "description": "代码高亮工具（shiki）。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    },
+    {
+      "id": "cn",
+      "name": "cn",
+      "intent": "utility",
+      "description": "类名合并（clsx + tailwind-merge）。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [],
+      "behaviors": []
+    }
+  ],
+  "aiElements": [
+    {
+      "id": "artifact",
+      "name": "Artifact",
+      "intent": "ai",
+      "description": "产物卡：对话或面板里的一件交付物（文档、标注、文件）。"
+    },
+    {
+      "id": "chain-of-thought",
+      "name": "ChainOfThought",
+      "intent": "ai",
+      "description": "思维链展示。"
+    },
+    {
+      "id": "chat",
+      "name": "Chat",
+      "intent": "ai",
+      "description": "对话主界面组合。"
+    },
+    {
+      "id": "checkpoint",
+      "name": "Checkpoint",
+      "intent": "ai",
+      "description": "对话检查点/回退。"
+    },
+    {
+      "id": "confirmation",
+      "name": "Confirmation",
+      "intent": "ai",
+      "description": "操作确认块。"
+    },
+    {
+      "id": "context",
+      "name": "Context",
+      "intent": "ai",
+      "description": "上下文展示块。"
+    },
+    {
+      "id": "file-tree",
+      "name": "FileTree",
+      "intent": "ai",
+      "description": "文件树。"
+    },
+    {
+      "id": "inline-citation",
+      "name": "InlineCitation",
+      "intent": "ai",
+      "description": "行内引用。"
+    },
+    {
+      "id": "model-selector",
+      "name": "ModelSelector",
+      "intent": "ai",
+      "description": "模型选择器。"
+    },
+    {
+      "id": "persona",
+      "name": "Persona",
+      "intent": "ai",
+      "description": "Agent / Team 的身份头像，按色调区分；附 personaToneFor / personaToneClass。"
+    },
+    {
+      "id": "plan",
+      "name": "Plan",
+      "intent": "ai",
+      "description": "执行计划展示。"
+    },
+    {
+      "id": "prompt-input",
+      "name": "PromptInput",
+      "intent": "ai",
+      "description": "提示词输入区。"
+    },
+    {
+      "id": "queue",
+      "name": "Queue",
+      "intent": "ai",
+      "description": "消息队列展示。"
+    },
+    {
+      "id": "reasoning",
+      "name": "Reasoning",
+      "intent": "ai",
+      "description": "推理过程折叠展示。"
+    },
+    {
+      "id": "sources",
+      "name": "Sources",
+      "intent": "ai",
+      "description": "来源列表。"
+    },
+    {
+      "id": "stack-trace",
+      "name": "StackTrace",
+      "intent": "ai",
+      "description": "堆栈/错误轨迹。"
+    },
+    {
+      "id": "subagent",
+      "name": "Subagent",
+      "intent": "ai",
+      "description": "子代理状态块。"
+    },
+    {
+      "id": "suggestion",
+      "name": "Suggestion",
+      "intent": "ai",
+      "description": "建议芯片。"
+    },
+    {
+      "id": "task",
+      "name": "Task",
+      "intent": "ai",
+      "description": "任务卡片。"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "intent": "ai",
+      "description": "终端输出块。"
+    },
+    {
+      "id": "test-results",
+      "name": "TestResults",
+      "intent": "ai",
+      "description": "测试结果展示。"
+    },
+    {
+      "id": "tool",
+      "name": "Tool",
+      "intent": "ai",
+      "description": "工具调用展示。"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "node": true
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/.output/**",
+    "**/.nitro/**",
+    "**/.tanstack/**",
+    "**/src/generated/**",
+    "**/src/gen/**",
+    "ref/**"
+  ],
+  "overrides": [
+    {
+      "files": ["examples/web-showcase/**/*"],
+      "plugins": ["typescript", "unicorn", "oxc", "react", "import", "nextjs"]
+    },
+    {
+      "files": [
+        "examples/feed/**/*",
+        "examples/making/**/*",
+        "examples/cheatsheets/**/*",
+        "examples/awesome/**/*"
+      ],
+      "rules": {
+        "eslint/no-unused-vars": "off",
+        "react/set-state-in-effect": "off",
+        "react-hooks/exhaustive-deps": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/ui/src/components/ui/carousel.tsx",
+        "packages/ui/src/hooks/use-mobile.ts"
+      ],
+      "rules": {
+        "react/set-state-in-effect": "off"
+      }
+    }
+  ]
+}

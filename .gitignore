@@ -1,0 +1,102 @@
+# v0 sandbox internal files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.v0-trash/
+.vercel/
+next.user-config.*
+.pnpm-store/
+
+# Environment variables — keep .env.example, never commit real secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Local databases / SQLite (dev artifacts)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Dependencies, logs, coverage, OS junk
+node_modules/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.turbo/
+coverage/
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Framework / bundler output
+.next/
+out/
+dist/
+dist-ssr/
+dist-standalone/
+
+# Next.js 自动生成的类型入口（next dev / next build 会重写它）
+next-env.d.ts
+.output/
+.nitro/
+.tanstack/
+.cache/
+
+# 本地私有 registry（innate-fe-cli registry）状态：storage/htpasswd/token
+# 状态目录已搬到系统级用户目录（~/.innate-fe-cli/verdaccio/），这里留给旧检出
+.verdaccio/
+
+# Tauri / Rust 构建目录（wandesk-ui 现位于 examples/）
+examples/wandesk-ui/tauri/target/
+examples/wandesk-ui/tauri/gen/
+.aios/
+
+# 空壳接缝已入库于 shells/webshell/src/gen/（modules.gen.ts / styles.gen.css / site-features.gen.ts）。
+# `pnpm run dev` 会重写成空接缝；demo 与打包产物不要提交。
+**/.innate-packaging.json
+*.staging
+shells/webshell/public/plugins/
+shells/webshell/public/embedded/
+**/writing-shell.zip
+/deploy/
+/bin/
+# innate-fe-cli 的 npm 发布 bundle（pnpm cli:build:js 产物；发布时由 files 字段带出）
+/innate-fe-cli/bin/
+
+# 打包面：innate-fe-cli gen 按 profile 的 from 复制进来的 domain（生成物，不入库）。
+# 源码在 examples/（或就地 domains/<id>），这里只是这次 build 的组装结果。
+domains/*/
+
+# docmd 文档站产物（pnpm docs:build 的输出，不入库）
+/docs-site/
+
+# playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# 本地冒烟截图（.shots/take.mjs 手动跑，不入库）
+/.shots/
+
+# 技能安装副本：只入库 .agents/skills；.claude / .kimi-code 是本地 `pnpm skills:sync`
+# 目标，生成物不入库（2026-11-05 起）。
+/.claude/skills/
+/.kimi-code/skills/
+
+# 参考 registry 克隆（scripts/clone-reference.mjs），不入库；同时防 git add 记成 gitlink
+/innate-fe-examples/
+# looseleaf 参考仓（MIT 手绘组件库，Phase 2 素材源），不入库
+/ref/

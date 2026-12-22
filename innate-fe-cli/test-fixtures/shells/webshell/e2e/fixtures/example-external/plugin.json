@@ -1,0 +1,18 @@
+{
+  "protocol": "innate.plugin.v1",
+  "id": "example-external",
+  "kind": "iframe",
+  "category": "fixtures",
+  "version": "0.1.0",
+  "name": "Example External App",
+  "runtime": "iframe",
+  "iframeSrc": "http://localhost:5501/index.html",
+  "origins": ["http://localhost:5501"],
+  "ui": {
+    "nav": {
+      "label": "External Demo",
+      "icon": "ExternalLink",
+      "order": 90
+    }
+  }
+}

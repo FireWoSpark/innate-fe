@@ -1,0 +1,73 @@
+name: Publish private registry
+
+# 把 packages/ 下的**全部** @innate/* 包 + 打包 CLI 自己发布到私有 npm 源。
+#
+# 走 innate-fe-cli 的 `registry publish`：它扫 packages/* 与仓根的 innate-fe-cli/，
+# 按内部依赖拓扑序发布，发布时临时去掉 private、展开 workspace:，发完还原。
+# **不带 --only 就是全量** —— 新增 packages/ 下的包不用改这个 workflow。
+#
+# 需要配置（仓库 Settings → Secrets and variables → Actions）：
+# - secret  `NPM_TOKEN`            私有源发布 token
+# - variable `INNATE_REGISTRY_URL`  目标私有源地址，如 https://npm.pkg.github.com
+# - variable `INNATE_PUBLISH_SCOPE` 发布身份 scope（如 @variableway）；留空 = 原 @innate
+#
+# 同一个版本号只会发一次（同版本自动跳过），要发新版先在仓里升版本号
+# （`npm version patch`）或用 `--bump patch`。
+#
+# 本机的私有源是**本地** Verdaccio（127.0.0.1:4873），托管 runner 访问不到 ——
+# 本地发布请在开发机上直接跑 `pnpm ui:sync`（= registry publish 全量）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 发布时顺带升版本（patch/minor/major；留空 = 不升）
+        required: false
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # 打包 CLI 是 bun 项目：registry publish 用 Bun.YAML 解析协议文件
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: 发布全部 @innate/* 到私有源
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          REGISTRY_URL: ${{ vars.INNATE_REGISTRY_URL }}
+          PUBLISH_SCOPE: ${{ vars.INNATE_PUBLISH_SCOPE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${REGISTRY_URL}" ]; then
+            echo "::error::未配置 INNATE_REGISTRY_URL（仓库变量）"
+            exit 1
+          fi
+          args=(registry publish --url "${REGISTRY_URL}")
+          if [ -n "${PUBLISH_SCOPE}" ]; then
+            args+=(--publish-as "${PUBLISH_SCOPE}")
+          fi
+          if [ -n "${{ inputs.bump }}" ]; then
+            args+=(--bump "${{ inputs.bump }}")
+          fi
+          bun innate-fe-cli/src/index.ts "${args[@]}"

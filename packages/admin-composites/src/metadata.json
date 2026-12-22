@@ -1,0 +1,233 @@
+{
+  "$comment": "L2 @innate/admin-composites 组件 AI 元数据（codegen 输入）。",
+  "package": "@innate/admin-composites",
+  "layer": "L2",
+  "importFrom": "@innate/admin-composites",
+  "components": [
+    {
+      "id": "page-container",
+      "name": "PageContainer",
+      "intent": "layout",
+      "description": "列表/详情页骨架容器（标题+内容区）。与 DomainPageLayout 职责不同，勿混用。",
+      "dataSlots": [
+        "page-container"
+      ],
+      "variants": {},
+      "requires": []
+    },
+    {
+      "id": "spec-page-shell",
+      "name": "SpecPageShell",
+      "intent": "shell",
+      "description": "管理面整页壳：SidebarProvider + header/sidebar 插槽 + 内容区。两 admin 唯一壳实现。",
+      "dataSlots": [
+        "spec-page-content"
+      ],
+      "variants": {
+        "contentWidth": [
+          "default",
+          "wide"
+        ]
+      },
+      "requires": [
+        "@innate/ui/sidebar"
+      ]
+    },
+    {
+      "id": "section-cards",
+      "name": "SectionCards",
+      "intent": "data",
+      "description": "仪表盘 KPI 卡片组。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [
+        "@innate/ui/card"
+      ]
+    },
+    {
+      "id": "chart-area-interactive",
+      "name": "ChartAreaInteractive",
+      "intent": "data",
+      "description": "可交互面积图（演示）。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [
+        "@innate/ui/chart"
+      ]
+    },
+    {
+      "id": "data-table",
+      "name": "DataTable",
+      "intent": "data",
+      "description": "TanStack Table 演示封装。",
+      "dataSlots": [
+        "table"
+      ],
+      "variants": {},
+      "requires": [
+        "@innate/ui/table"
+      ]
+    },
+    {
+      "id": "dynamic-ssr",
+      "name": "dynamicSSR",
+      "intent": "utility",
+      "description": "SSR 安全动态导入辅助。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": []
+    },
+    {
+      "id": "markdown-content",
+      "name": "MarkdownContent",
+      "intent": "display",
+      "description": "场景规范 mini markdown 渲染（heading/paragraph/list/code）。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": []
+    },
+    {
+      "id": "nav-secondary",
+      "name": "NavSecondary",
+      "intent": "navigation",
+      "description": "侧栏次级导航；pathname 与 renderLink 由 app 注入（路由无关）。",
+      "dataSlots": [
+        "sidebar-menu"
+      ],
+      "variants": {},
+      "requires": [
+        "@innate/ui/sidebar"
+      ],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "菜单项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown"
+          ],
+          "source": "base-ui"
+        }
+      ],
+      "agentActions": [
+        "navigate"
+      ]
+    },
+    {
+      "id": "nav-specific-scenes",
+      "name": "NavSpecificScenes",
+      "intent": "navigation",
+      "description": "分区场景导航；支持 section 折叠；路由适配同 NavSecondary。",
+      "dataSlots": [
+        "sidebar-menu"
+      ],
+      "variants": {
+        "collapsibleSections": [
+          "true",
+          "false"
+        ]
+      },
+      "requires": [
+        "@innate/ui/sidebar"
+      ],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "菜单项焦点循环",
+          "keys": [
+            "ArrowUp",
+            "ArrowDown"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "collapsible",
+          "description": "section 折叠（collapsibleSections=true）",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "source": "innate",
+          "dataAttrs": [
+            "data-open"
+          ]
+        }
+      ],
+      "agentActions": [
+        "navigate",
+        "toggleSection"
+      ]
+    },
+    {
+      "id": "site-header",
+      "name": "SiteHeader",
+      "intent": "shell",
+      "description": "管理面顶栏：触发器+标题+ThemeSelector+文档/扩展位。",
+      "dataSlots": [
+        "site-header"
+      ],
+      "variants": {},
+      "requires": [
+        "@innate/ui/sidebar"
+      ]
+    },
+    {
+      "id": "scene-spec-example-tabs",
+      "name": "SceneSpecExampleTabs",
+      "intent": "scene",
+      "description": "基准 Demo 双 Tab：规范 + 例子。",
+      "dataSlots": [
+        "tabs"
+      ],
+      "variants": {
+        "defaultValue": [
+          "example",
+          "spec"
+        ]
+      },
+      "requires": [
+        "@innate/ui/tabs"
+      ],
+      "behaviors": [
+        {
+          "name": "roving-focus",
+          "description": "Tab 触发器焦点循环",
+          "keys": [
+            "ArrowLeft",
+            "ArrowRight",
+            "Home",
+            "End"
+          ],
+          "source": "base-ui"
+        },
+        {
+          "name": "selection",
+          "description": "规范/例子面板切换",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "source": "base-ui",
+          "dataAttrs": [
+            "data-active"
+          ]
+        }
+      ],
+      "agentActions": [
+        "selectTab"
+      ]
+    },
+    {
+      "id": "pattern-scene-page-body",
+      "name": "PatternScenePageBody",
+      "intent": "scene",
+      "description": "7 个基准 Pattern 页体：注入 specContent + example。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": [
+        "scene-spec-example-tabs",
+        "markdown-content"
+      ]
+    }
+  ]
+}

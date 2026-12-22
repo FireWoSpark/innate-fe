@@ -1,0 +1,20 @@
+{
+  "name": "@innate/scene-mocks",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./data/*": "./data/*"
+  },
+  "scripts": {
+    "lint": "oxlint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@innate/tsconfig": "workspace:*",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.6"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$comment": "sceneId → 规范文档文件 mapping。patterns 与 specific 共用键空间；specific 多数无独立 md，specFile 为 null 时规范侧展示结构化 SpecPanel。",
+  "version": 1,
+  "patterns": {
+    "dashboard": { "specFile": "dashboard-scene-spec.md", "title": "Dashboard 场景规范", "href": "/docs/dashboard" },
+    "workspace-list": { "specFile": "workspace-list-scene-spec.md", "title": "工作台列表场景规范", "href": "/docs/workspace-list" },
+    "record-detail": { "specFile": "record-detail-scene-spec.md", "title": "记录详情场景规范", "href": "/docs/record-detail" },
+    "reporting-wizard": { "specFile": "reporting-wizard-scene-spec.md", "title": "填报向导场景规范", "href": "/docs/reporting-wizard" },
+    "approval-review": { "specFile": "approval-review-scene-spec.md", "title": "审批审核场景规范", "href": "/docs/approval-review" },
+    "integration-health": { "specFile": "integration-health-scene-spec.md", "title": "集成健康场景规范", "href": "/docs/integration-health" },
+    "policy-settings": { "specFile": "policy-settings-scene-spec.md", "title": "策略配置场景规范", "href": "/docs/policy-settings" }
+  },
+  "specific": {
+    "$note": "specific 场景默认无独立 md；primaryPatternId 指向的 pattern spec 作为参考规范",
+    "portal-home": { "specFile": null, "referencePatternId": "dashboard" },
+    "identity-access": { "specFile": null, "referencePatternId": null },
+    "empty-state-system": { "specFile": null, "referencePatternId": null },
+    "permission-denied": { "specFile": null, "referencePatternId": null },
+    "error-recovery": { "specFile": null, "referencePatternId": null },
+    "maintenance-announcement": { "specFile": null, "referencePatternId": null }
+  }
+}

@@ -1,0 +1,50 @@
+# 测试夹具：innate-fe-cli dev/prepare 计划的 profile 仓库。
+# 模拟 examples 仓的 profile 集（empty / admin / e2e / iframe-two / mixed），
+# 但 `from` 指向本夹具的 plugins/ 下最小插件——让 CLI 的 profile 解析接线
+# 可被测试，而不依赖已迁出的 examples/ 应用（现住在 innate-fe-examples 仓）。
+protocol: innate.web-plugin.packaging.v1
+version: 1
+defaultProfile: empty
+shell: shells/webshell
+
+profiles:
+  empty:
+    domains: []
+    iframes: []
+
+  iframe-one:
+    domains: []
+    iframes:
+      - id: web-showcase
+        from: plugins/web-showcase
+
+  admin:
+    domains:
+      - id: admin-tanstack
+        from: plugins/admin-tanstack
+    iframes: []
+
+  e2e:
+    domains:
+      - id: admin-tanstack
+        from: plugins/admin-tanstack
+      - id: order-admin
+        from: plugins/order-admin
+    iframes:
+      - id: example-external
+
+  iframe-two:
+    domains: []
+    iframes:
+      - id: web-showcase
+        from: plugins/web-showcase
+      - id: wandesk-ui
+        from: plugins/wandesk-ui
+
+  mixed:
+    domains:
+      - id: admin-tanstack
+        from: plugins/admin-tanstack
+    iframes:
+      - id: web-showcase
+        from: plugins/web-showcase

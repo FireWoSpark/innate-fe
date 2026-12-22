@@ -1,0 +1,46 @@
+name: CI
+
+# 门禁：typecheck → lint → test → CLI 自检 → 每个 profile 生成与开关校验 → 构建
+# 本地等价命令：pnpm ci:check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # pnpm 版本以根 package.json 的 packageManager 为准，这里不再重复指定
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          # pnpm 缓存依赖 pnpm-lock.yaml；lockfile 还没入库时自动关掉缓存，
+          # 等 lockfile 入库后这一步会自动启用。
+          cache: ${{ hashFiles('pnpm-lock.yaml') != '' && 'pnpm' || '' }}
+
+      # innate-fe-cli 是 bun 项目：gen / dev / registry 都要 bun
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      # lockfile 入库后用 --frozen-lockfile 保证可复现；还没入库时退回普通安装
+      - name: Install
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            echo "::warning::pnpm-lock.yaml 未入库，本次不使用 --frozen-lockfile"
+            pnpm install
+          fi
+
+      - name: CI check
+        run: pnpm ci:check

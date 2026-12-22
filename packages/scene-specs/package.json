@@ -1,0 +1,21 @@
+{
+  "name": "@innate/scene-specs",
+  "version": "0.1.3",
+  "private": true,
+  "description": "L3 scene specification markdown files for ToB pattern demos",
+  "exports": {
+    "./data/scenes.json": "./data/scenes.json",
+    "./data/scenes.yaml": "./data/scenes.yaml",
+    "./data/mappings.json": "./data/mappings.json",
+    "./data/mappings.yaml": "./data/mappings.yaml",
+    "./dashboard-scene-spec.md": "./dashboard-scene-spec.md",
+    "./workspace-list-scene-spec.md": "./workspace-list-scene-spec.md",
+    "./record-detail-scene-spec.md": "./record-detail-scene-spec.md",
+    "./reporting-wizard-scene-spec.md": "./reporting-wizard-scene-spec.md",
+    "./approval-review-scene-spec.md": "./approval-review-scene-spec.md",
+    "./integration-health-scene-spec.md": "./integration-health-scene-spec.md",
+    "./policy-settings-scene-spec.md": "./policy-settings-scene-spec.md",
+    "./TEMPLATE-scene-spec.md": "./TEMPLATE-scene-spec.md",
+    "./README.md": "./README.md"
+  }
+}

@@ -1,0 +1,85 @@
+# innate-fe 静态站部署模版（GitHub Pages）
+#
+# 用法：把本文件复制进消费方仓的 .github/workflows/deploy-static-site.yml，
+# 按需改 PROFILE（plugins.registry.yaml 里的 profile 名）与 PUBLIC_PATH
+# （部署到 https://<user>.github.io/<repo>/ 时必须是 /<repo>/）。
+# 产物是 `innate-fe-cli all` 组装出的 deploy/ 静态目录，直接铺到 Pages。
+#
+# 前置条件：
+# - 仓库里有 plugins.registry.yaml（profile 事实源），插件按 profile 打包
+# - 私有源依赖走 GitHub Packages 时，secrets 里要有 NPM_TOKEN（见下方注释）
+# - Pages 进入 Settings → Pages → Source: GitHub Actions
+
+name: deploy static site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  # ↓↓↓ 按项目修改 ↓↓↓
+  PROFILE: empty # plugins.registry.yaml 里的 profile 名
+  PUBLIC_PATH: / # Pages 用户站用 /，项目站用 /<repo>/
+  # ↑↑↑ 按项目修改 ↑↑↑
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # 消费方从私有源取 @innate/* 时打开（GitHub Packages 的 token 走 secrets）：
+      # - name: private registry auth
+      #   run: |
+      #     printf '@innate:registry=https://npm.pkg.github.com/\n//npm.pkg.github.com/:_authToken=${NPM_TOKEN}\n' >> .npmrc
+      #   env:
+      #     NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: install
+        run: pnpm install --frozen-lockfile
+
+      - name: assemble static site
+        env:
+          # Pages 项目站（github.io/<repo>/）要把壳与静态 iframe 都挂到 /<repo>/ 前缀下
+          PUBLIC_PATH: ${{ env.PUBLIC_PATH }}
+        run: |
+          if [ -d innate-fe-cli/src ]; then
+            # 基础仓 / 带基础仓检出：源码直跑
+            bun innate-fe-cli/src/index.ts all --profile "$PROFILE"
+          else
+            # 消费方：私有源安装的 CLI（@innate/innate-fe-cli devDependency）
+            pnpm exec innate-fe-cli all --profile "$PROFILE" --root .
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: deploy
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

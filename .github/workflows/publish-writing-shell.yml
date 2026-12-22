@@ -1,0 +1,56 @@
+name: Publish pages-kit
+
+# innate-fe-cli 的预编译二进制（linux-x64 / darwin-arm64）。
+#
+# 别和 pages-kit 的 UI 模板混淆：`pages pack` 需要的 writing-shell.zip 由**消费方仓**
+# 自己的 Pages 工作流产出（下载源是消费方 plugin.registry.yaml 里 template.repo 配的
+# 那个仓，见 docs/arch-design/innate-fe-cli-architecture.html）。本仓只发 CLI 二进制。
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "innate-fe-cli/**"
+      - ".github/workflows/publish-writing-shell.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      # pnpm 版本以根 package.json 的 packageManager 为准，这里不再重复指定
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Compile CLI
+        working-directory: innate-fe-cli
+        run: |
+          bun run build:exe:linux
+          bun run build:exe:mac
+
+      - name: Publish rolling release pages-kit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view pages-kit >/dev/null 2>&1 \
+            && gh release delete pages-kit --yes --cleanup-tag || true
+          gh release create pages-kit \
+            bin/innate-fe-cli-linux-x64 \
+            bin/innate-fe-cli-darwin-arm64 \
+            --title "pages-kit (CLI)" \
+            --notes "Prebuilt innate-fe-cli binaries (linux-x64 / darwin-arm64). The pages template (writing-shell.zip) is published by the consumer repo's own Pages workflow, not from here."

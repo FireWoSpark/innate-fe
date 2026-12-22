@@ -1,0 +1,49 @@
+{
+  "name": "@innate/webshell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun ../../innate-fe-cli/src/index.ts gen --profile empty --skip-apply && vite",
+    "dev:examples": "bun ../../innate-fe-cli/src/index.ts gen --profile examples-all && vite",
+    "dev:admin": "bun ../../innate-fe-cli/src/index.ts dev --profile admin",
+    "dev:iframe-apps": "bun ../../innate-fe-cli/src/index.ts dev --profile iframe-two",
+    "prepare:iframe-apps": "bun ../../innate-fe-cli/src/index.ts prepare --profile iframe-two",
+    "dev:apps": "bun ../../innate-fe-cli/src/index.ts dev --profile mixed",
+    "prepare:examples": "bun ../../innate-fe-cli/src/index.ts prepare --profile examples-all",
+    "build:examples": "bun ../../innate-fe-cli/src/index.ts all --profile examples-all",
+    "prebuild": "bun ../../innate-fe-cli/src/index.ts gen --profile empty --skip-apply",
+    "build": "vite build",
+    "gen": "bun ../../innate-fe-cli/src/index.ts gen",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src",
+    "test": "vitest run",
+    "test:e2e": "bun ../../innate-fe-cli/src/index.ts gen --profile e2e && vite build && playwright test"
+  },
+  "dependencies": {
+    "@innate/ink": "workspace:*",
+    "@innate/plugin-protocol": "workspace:*",
+    "@innate/ui": "workspace:*",
+    "@innate/web-domain": "workspace:*",
+    "@tanstack/react-router": "^1.170.46",
+    "lucide-react": "^0.577.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/vite": "^4.3.4",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^5.0.4",
+    "jsdom": "^27.0.0",
+    "tailwindcss": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^7.3.5",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.6"
+  }
+}

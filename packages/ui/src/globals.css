@@ -1,0 +1,17 @@
+/* Tailwind 入口(仓内消费):扫描范围 = 本包自身 + 共享组合件包 + 仓库 domain 插件的源码。
+   domains/ 在 vite root（apps/*）之外、且经 node_modules 软链引用，Tailwind 默认探测不会覆盖，
+   漏扫会导致插件里独有的工具类（如仅 domain 使用的 space-y-4）在壳产物中缺失。
+   admin-composites / scene-catalog 同理：它们的 className（duration-base、animate-fade-in-up、
+   ease-out-soft 等动效 utilities）在自身包里，不 @source 就不会生成对应规则。
+   token / 主题 / 变体 / base 层全部在 ./tokens.css（唯一事实源）。
+   外部消费方(registry 安装)不要 import 本文件:自己写入口,
+   @import "@innate/ui/tokens.css" 并自行 @source 本包 src。 */
+@source ".";
+@source "../../../packages/admin-composites/src";
+@source "../../../packages/ai-ui/src";
+@source "../../../packages/scene-catalog/src";
+@source "../../../domains";
+
+@import "tailwindcss";
+@import "./tokens.css";
+/* build-probe 1794390706 */

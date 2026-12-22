@@ -1,0 +1,51 @@
+- generic [ref=e3]:
+  - link "跳到主要内容" [ref=e4] [cursor=pointer]:
+    - /url: "#shell-main"
+  - complementary [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e9]: 工作台
+      - button "收起侧边栏" [expanded] [ref=e10]
+    - separator
+    - navigation [ref=e11]:
+      - link "首页" [ref=e12] [cursor=pointer]:
+        - /url: /
+      - separator
+      - generic [ref=e17]:
+        - link "Admin" [ref=e18] [cursor=pointer]:
+          - /url: /admin-tanstack
+        - link "Making" [ref=e25] [cursor=pointer]:
+          - /url: /making
+        - link "Admin Next" [ref=e29] [cursor=pointer]:
+          - /url: /plugins/admin-nextjs
+        - link "订单管理" [ref=e40] [cursor=pointer]:
+          - /url: /order-admin/orders
+        - link "项目管理" [ref=e44] [cursor=pointer]:
+          - /url: /project-management/projects
+        - link "学习手账" [ref=e48] [cursor=pointer]:
+          - /url: /edu-notes/schedule
+        - link "手绘学习乐园" [ref=e55] [cursor=pointer]:
+          - /url: /plugins/kids-playground-ui
+        - link "Innate Site" [ref=e63] [cursor=pointer]:
+          - /url: /plugins/innate-site
+        - link "UI Showcase" [ref=e71] [cursor=pointer]:
+          - /url: /plugins/web-showcase
+        - link "Wandesktop" [ref=e79] [cursor=pointer]:
+          - /url: /plugins/wandesk-ui
+        - link "Skel Lean UI" [ref=e87] [cursor=pointer]:
+          - /url: /plugins/skel-lean-ui
+      - generic [ref=e95]:
+        - generic [ref=e96]: Misc
+        - link "Awesome" [ref=e97] [cursor=pointer]:
+          - /url: /awesome
+        - link "SQLite" [ref=e101] [cursor=pointer]:
+          - /url: /sqlite-admin
+    - generic [ref=e105]: 13 个插件已启用
+    - separator "调整侧栏宽度" [ref=e106]
+  - generic [ref=e107]:
+    - banner [ref=e108]:
+      - generic [ref=e109]: 工作台
+      - generic [ref=e110]: 13 个插件
+      - generic [ref=e111]:
+        - button "选择语言" [ref=e112]
+        - button "选择主题" [ref=e114]
+    - main [ref=e116]

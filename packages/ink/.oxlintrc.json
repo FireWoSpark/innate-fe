@@ -1,0 +1,27 @@
+{
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "node": true
+  },
+  "overrides": [
+    {
+      // ink 引擎与组件整体收编自 looseleaf（MIT，ref/looseleaf），原样保留其
+      // hooks 写法（knobs params 的 key 稳定字符串依赖、渲染期 ref 读取等）。
+      // 这些写法运行时正确（上游有完整测试），改写反而制造与上游的 diff，
+      // 升级对齐成本高。此处豁免 react 插件的风格类规则，正确性类仍生效。
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "react-hooks/exhaustive-deps": "off",
+        "react/exhaustive-deps": "off",
+        "react/use-memo": "off",
+        "react/refs": "off",
+        "react/immutability": "off"
+      }
+    }
+  ]
+}

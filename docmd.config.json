@@ -1,0 +1,5 @@
+{
+  "title": "Innate FE 文档",
+  "src": "./docs",
+  "out": "./docs-site"
+}

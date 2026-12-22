@@ -1,0 +1,12 @@
+{
+  "extends": "@innate/tsconfig/base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "target": "ES2022",
+    "rootDir": ".",
+    "noEmit": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src", "data"]
+}

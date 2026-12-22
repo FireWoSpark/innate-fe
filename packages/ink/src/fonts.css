@@ -1,0 +1,99 @@
+/* @innate/ink 字体：Kevin Sans 手写体（MIT，源自 looseleaf）。
+   可选加载：import "@innate/ink/fonts.css"。
+   不加载时 ink.css 的 --font-hand 回退到 cursive 系统手写体，
+   引擎 SVG 文字（font-family: var(--font-hand, cursive)）照常渲染。 */
+
+@font-face {
+  font-family: "Kevin Sans";
+  src: url("./fonts/KevinSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Kevin Sans";
+  src: url("./fonts/KevinSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Kevin Sans Hand";
+  src: url("./fonts/KevinSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 88%;
+  ascent-override: 120.45%;
+  descent-override: 60.23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kevin Sans Hand";
+  src: url("./fonts/KevinSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 88%;
+  ascent-override: 120.45%;
+  descent-override: 60.23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kevin Sans Script";
+  src: url("./fonts/KevinSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 75%;
+  ascent-override: 128%;
+  descent-override: 40%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kevin Sans Script";
+  src: url("./fonts/KevinSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 75%;
+  ascent-override: 128%;
+  descent-override: 40%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kevin Sans Type";
+  src: url("./fonts/KevinSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 82%;
+  ascent-override: 85.37%;
+  descent-override: 36.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kevin Sans Type";
+  src: url("./fonts/KevinSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  size-adjust: 82%;
+  ascent-override: 85.37%;
+  descent-override: 36.59%;
+  line-gap-override: 0%;
+}
+
+/* ink 包的手写字阶（looseleaf 的 @theme 字体段，ink 组件 className 用） */
+:root {
+  --font-hand: "Kevin Sans Hand", "Kevin Sans", "Bradley Hand", cursive;
+  --font-script: "Kevin Sans Script", "Kevin Sans", "Bradley Hand", cursive;
+  --font-type: "Kevin Sans Type", "Kevin Sans", "Bradley Hand", cursive;
+}

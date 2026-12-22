@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>innate-fe 是什么 · 通俗版</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f7f5f0; --card:#fff; --ink:#14171e; --ink2:#3a4256; --muted:#7c7a72;
+    --line:#e9e3d6; --line-soft:#f1ece1;
+    --fe:#2f6f5e; --fe-soft:#eef4f1; --fe-line:#cfe1da;
+    --ex:#c97b3f; --ex-soft:#fbf1e6; --ex-line:#e8d3bb;
+    --shadow:0 2px 8px rgba(0,0,0,.04); --shadow2:0 4px 16px -2px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Outfit,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 26px}
+  section{padding:52px 0;border-top:1px solid var(--line);scroll-margin-top:52px}
+  section:first-of-type{border-top:0}
+  h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.005em;margin:0}
+  h1{font-size:clamp(32px,5.2vw,48px);line-height:1.2}
+  h2{font-size:clamp(24px,3.4vw,30px);line-height:1.3}
+  h3{font-size:18px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .lead{color:var(--ink2);font-size:18px;max-width:68ch;margin-top:16px}
+  .muted{color:var(--muted)}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:.88em}
+
+  /* 顶部版本条 */
+  .verbar{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .verbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+  .verbar .vt{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .verbar a{font-size:13px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;transition:.18s}
+  .verbar a:hover{border-color:var(--fe);color:var(--fe)}
+  .verbar a.on{background:var(--fe);border-color:var(--fe);color:#fff;font-weight:500}
+
+  header.wrap{padding-top:80px;padding-bottom:8px}
+
+  /* 三个承诺 */
+  .promises{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  .promise{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;box-shadow:var(--shadow)}
+  .promise .pn{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--fe);letter-spacing:.1em}
+  .promise h3{margin:8px 0 8px}
+  .promise p{font-size:14.5px;color:var(--ink2);margin:0;line-height:1.7}
+  .promise .badge{display:inline-block;margin-top:12px;font-size:12px;color:var(--muted);border:1px solid var(--line-soft);background:#fbf9f4;border-radius:999px;padding:2px 9px}
+
+  .toc{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  .toc a{font-size:13.5px;color:var(--ink2);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;transition:.18s}
+  .toc a:hover{border-color:var(--fe);color:var(--fe)}
+
+  .sec-head{margin-bottom:8px}
+  .note{color:var(--ink2);font-size:15.5px;max-width:74ch}
+  .small{font-size:13.5px;color:var(--muted)}
+
+  .diagram{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px;margin:22px 0 6px;overflow-x:auto}
+  .diagram svg{display:block;width:100%;min-width:640px;height:auto}
+  .cap{font-size:13px;color:var(--muted);margin-top:10px}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:18px 0 0}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.65}
+  th{font-weight:600;color:var(--ink2);font-size:13px;letter-spacing:.02em;border-bottom-color:var(--line);background:#fbf9f4}
+  tr:last-child td{border-bottom:0}
+  td .mono{font-size:13px}
+
+  /* 前后对比 */
+  .beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .ba{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+  .ba.old{background:#faf8f3}
+  .ba h3{font-size:15px;letter-spacing:.02em}
+  .ba.old h3{color:var(--muted)}
+  .ba.new h3{color:var(--fe)}
+  .ba ul{margin:10px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink2);line-height:1.8}
+  .ba li{margin-bottom:3px}
+
+  /* 步骤 */
+  .steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 22px 52px}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--fe);color:#fff;font-family:"JetBrains Mono",monospace;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .steps strong{display:block;font-size:16px;margin-bottom:2px}
+  .steps p{margin:0;font-size:14.5px;color:var(--ink2)}
+  .cmd{font-family:"JetBrains Mono",monospace;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;display:inline-block;margin-top:8px;color:var(--ink)}
+
+  /* 两条路 */
+  .routes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .route{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;box-shadow:var(--shadow)}
+  .route.a{border-top:3px solid var(--fe)}
+  .route.b{border-top:3px solid var(--ex)}
+  .route .rk{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .route.a .rk{color:var(--fe)} .route.b .rk{color:var(--ex)}
+  .route h3{margin:6px 0 8px;font-size:17px}
+  .route p{font-size:14.5px;color:var(--ink2);margin:0 0 8px}
+  .route ul{margin:8px 0 0;padding-left:19px;font-size:14px;color:var(--ink2);line-height:1.75}
+
+  .faq{margin-top:20px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:center;gap:9px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"+";font-family:"JetBrains Mono",monospace;color:var(--fe);font-size:17px;font-weight:400}
+  .faq details[open] summary::before{content:"–"}
+  .faq details p{margin:10px 0 0;font-size:14.5px;color:var(--ink2)}
+
+  .callout{background:var(--fe-soft);border:1px solid var(--fe-line);border-radius:14px;padding:16px 20px;margin:22px 0 0;font-size:14.5px;color:var(--ink2)}
+  .callout b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 60px;font-size:13.5px;color:var(--muted)}
+  footer a{color:var(--fe)}
+
+  @media (max-width:820px){
+    .promises{grid-template-columns:1fr}
+    .beforeafter{grid-template-columns:1fr}
+    .routes{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    header.wrap{padding-top:52px}
+    body{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="verbar">
+  <div class="wrap">
+    <span class="vt">选个版本</span>
+    <a class="on" href="plain.html">通俗版 · 这玩意能干什么</a>
+    <a href="index.html">技术版 · 我要照着搭</a>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="eyebrow">innate-fe · 通俗版 / Plain</div>
+  <h1>把「搭一个前端系统」<br/>从<b>求人排环境</b>变成<b>一条命令</b></h1>
+  <p class="lead">
+    这套东西做一件事：让做产品的人，不用先学一整套前端工具链，就能把一个真正能用的系统做出来。
+    环境有人帮你装好、样式有现成模板、连「怎么一步步做」都写成了说明书交给 AI 助手照着做。
+  </p>
+
+  <div class="promises">
+    <div class="promise">
+      <span class="pn">01</span>
+      <h3>环境一键装好</h3>
+      <p>新电脑、新同事、新项目，一行命令把该有的都装齐，顺手体检一遍告诉你还差什么。</p>
+      <span class="badge">不用再问「我这儿怎么跑不起来」</span>
+    </div>
+    <div class="promise">
+      <span class="pn">02</span>
+      <h3>按模板开发</h3>
+      <p>后台、数据管理、项目协作……每类东西都有能直接跑的样板，你只改里面那一块。</p>
+      <span class="badge">不从零起，也不从别人的老代码里扒</span>
+    </div>
+    <div class="promise">
+      <span class="pn">03</span>
+      <h3>照着说明书做新项目</h3>
+      <p>一份写清步骤和规矩的说明书（我们叫它 SKILL），AI 助手照着做，能单独做成一个系统，也能并进已有的工作台。</p>
+      <span class="badge">顺便验证一下：到底有多省事</span>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <a href="#promise">三个承诺</a>
+    <a href="#setup">一键装环境</a>
+    <a href="#templates">按模板开发</a>
+    <a href="#skill">照着说明书做</a>
+    <a href="#two">单独做 or 合并</a>
+    <a href="#start">怎么开始</a>
+    <a href="#faq">常见疑问</a>
+  </nav>
+</header>
+
+<!-- ── 1 三个承诺 ─────────────────────────────────────── -->
+<section id="promise" class="wrap">
+  <div class="sec-head"><div class="eyebrow">01 / 三个承诺</div><h2>它到底替你省掉了哪三件事</h2></div>
+  <p class="note">
+    做前端最费时间的往往不是写页面，而是<strong>把页面跑起来</strong>——装环境、装依赖、调构建、遇到报错逐个查。
+    这套东西把这三段最烦人的前置工作，提前变成了几条命令。
+  </p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 300" role="img" aria-label="三个承诺：环境一键装好、按模板开发、照着说明书做新项目">
+      <rect x="24" y="40" width="852" height="240" rx="18" fill="#fff" stroke="#e9e3d6"/>
+      <text x="48" y="72" font-family="JetBrains Mono,monospace" font-size="12" fill="#7c7a72">以前：每做一个新东西，都要重来一遍</text>
+
+      <rect x="48" y="88" width="240" height="76" rx="12" fill="#faf8f3" stroke="#f1ece1"/>
+      <text x="64" y="114" font-family="Outfit,sans-serif" font-size="13" font-weight="600" fill="#7c7a72">装环境</text>
+      <text x="64" y="134" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">翻文档 · 抄命令 · 装错版本</text>
+      <text x="64" y="152" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">换台电脑重来一次</text>
+
+      <rect x="330" y="88" width="240" height="76" rx="12" fill="#faf8f3" stroke="#f1ece1"/>
+      <text x="346" y="114" font-family="Outfit,sans-serif" font-size="13" font-weight="600" fill="#7c7a72">找模板</text>
+      <text x="346" y="134" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">从旧项目里扒代码</text>
+      <text x="346" y="152" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">带着一身技术债</text>
+
+      <rect x="612" y="88" width="240" height="76" rx="12" fill="#faf8f3" stroke="#f1ece1"/>
+      <text x="628" y="114" font-family="Outfit,sans-serif" font-size="13" font-weight="600" fill="#7c7a72">写页面</text>
+      <text x="628" y="134" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">不知道该用哪些组件</text>
+      <text x="628" y="152" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">样式各写各的</text>
+
+      <path d="M168 172 L168 196" stroke="#c97b3f" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M450 172 L450 196" stroke="#c97b3f" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M732 172 L732 196" stroke="#c97b3f" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+      <rect x="48" y="202" width="804" height="56" rx="12" fill="#eef4f1" stroke="#cfe1da"/>
+      <text x="68" y="226" font-family="Outfit,sans-serif" font-size="13" font-weight="600" fill="#2f6f5e">现在：一条命令装好环境，按模板起步，写法有说明书</text>
+      <text x="68" y="246" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">环境、模板、步骤三样都固化下来 —— 不是写在某个人的脑子里，是写在仓库里，谁 clone 下来都一样。</text>
+    </svg>
+  </div>
+  <div class="cap">图 1 — 三个承诺对应的就是三段最耗人的前置工作。</div>
+</section>
+
+<!-- ── 2 一键装环境 ───────────────────────────────────── -->
+<section id="setup" class="wrap">
+  <div class="sec-head"><div class="eyebrow">02 / 一键装环境</div><h2>新机器到「能跑起来」，中间不再靠人带</h2></div>
+  <p class="note">
+    装环境这件事的痛点是：<strong>步骤本身不难，难的是没人知道完整清单</strong>，
+    而且每台机器、每个版本都可能差一点。这里把清单写进了工具里。
+  </p>
+
+  <div class="beforeafter">
+    <div class="ba old">
+      <h3>以前</h3>
+      <ul>
+        <li>问同事要一份环境配置清单</li>
+        <li>照着装，装完发现版本不对</li>
+        <li>装依赖卡住，不知道在等什么</li>
+        <li>换台电脑，从头再来一遍</li>
+        <li>别人跑不起来，也说不清卡在哪一步</li>
+      </ul>
+    </div>
+    <div class="ba new">
+      <h3>现在</h3>
+      <ul>
+        <li>一条命令体检：缺什么当场列出来</li>
+        <li>一条命令装齐，每步都检查「已装好就跳过」</li>
+        <li>装依赖前先确认「包从哪儿来」通不通</li>
+        <li>装完自动再体检一遍，不对就点名</li>
+        <li>每一步装不上的话，直接告诉你怎么办</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>值得单独说的一点：</b>这套命令是<b>可重复执行</b>的。跑第二遍不会重复折腾你的机器，
+    已经满足要求的部分直接跳过。所以它既能当「新机器安装脚本」，也能当「每天开工前自检」。
+    而且它<b>不替你做危险的事</b>——最后一步只把产物放好、告诉你该发到哪儿，不擅自帮你上传。
+  </div>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 268" role="img" aria-label="一键装环境的七个步骤：node、pnpm、bun、全局命令、私有源、依赖、收尾体检">
+      <defs>
+        <marker id="pa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#2f6f5e"/>
+        </marker>
+      </defs>
+
+      <rect x="24" y="52" width="128" height="72" rx="12" fill="#fff" stroke="#e9e3d6"/>
+      <text x="40" y="78" font-family="Outfit,sans-serif" font-size="12.5" font-weight="600" fill="#14171e">① 体检</text>
+      <text x="40" y="98" font-family="Outfit,sans-serif" font-size="11" fill="#7c7a72">四层检查</text>
+      <text x="40" y="114" font-family="Outfit,sans-serif" font-size="11" fill="#7c7a72">只读，不动系统</text>
+
+      <path d="M152 88 L178 88" stroke="#2f6f5e" stroke-width="1.5" marker-end="url(#pa)"/>
+
+      <rect x="178" y="52" width="410" height="72" rx="12" fill="#eef4f1" stroke="#cfe1da"/>
+      <text x="194" y="76" font-family="Outfit,sans-serif" font-size="12.5" font-weight="600" fill="#2f6f5e">② 一键装齐（七步，每步幂等）</text>
+      <text x="194" y="98" font-family="Outfit,sans-serif" font-size="11" fill="#3a4256">① Node 运行时　② 包管理器（并记住它的缓存位置）</text>
+      <text x="194" y="114" font-family="Outfit,sans-serif" font-size="11" fill="#3a4256">③ 命令行工具　④ 全局命令　⑤ 包从哪儿来　⑥ 装依赖　⑦ 再体检一次</text>
+
+      <path d="M588 88 L614 88" stroke="#2f6f5e" stroke-width="1.5" marker-end="url(#pa)"/>
+
+      <rect x="614" y="52" width="262" height="72" rx="12" fill="#fff" stroke="#e9e3d6"/>
+      <text x="630" y="78" font-family="Outfit,sans-serif" font-size="12.5" font-weight="600" fill="#14171e">③ 建项目 / ④ 起服务 / ⑤ 发布</text>
+      <text x="630" y="98" font-family="Outfit,sans-serif" font-size="11" fill="#7c7a72">从「装好了」到「跑起来了」</text>
+      <text x="630" y="114" font-family="Outfit,sans-serif" font-size="11" fill="#7c7a72">也是命令，不用问人</text>
+
+      <rect x="24" y="156" width="852" height="84" rx="12" fill="#faf8f3" stroke="#f1ece1"/>
+      <text x="44" y="180" font-family="Outfit,sans-serif" font-size="12" font-weight="600" fill="#3a4256">体检会查四层，因为卡住的原因通常就在这四层：</text>
+      <text x="44" y="202" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">① 工具有没有、版本够不够　② 包从哪儿来能不能通（不通的话装依赖会一直干等）</text>
+      <text x="44" y="220" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">③ 当前目录是个能跑的项目吗　④ 依赖缓存是不是散在各处、拖慢一切</text>
+      <text x="44" y="236" font-family="Outfit,sans-serif" font-size="11" fill="#7c7a72">体检输出可以直接给机器读（JSON），所以能接进自动化流程。</text>
+    </svg>
+  </div>
+  <div class="cap">图 2 — 体检 → 装齐 → 建项目 / 起服务 / 发布。整条链路上的命令只有一条主线。</div>
+</section>
+
+<!-- ── 3 模板 ─────────────────────────────────────────── -->
+<section id="templates" class="wrap">
+  <div class="sec-head"><div class="eyebrow">03 / 按模板开发</div><h2>每类东西都有能直接跑的样板</h2></div>
+  <p class="note">
+    「按模板开发」的意思是：<strong>不从零起，也不从某个旧项目里扒</strong>。
+    有一批跑得起来、结构干净的例子放在仓库里，你挑最接近的那个，在它上面改。
+    每个模板都在回答一个具体问题——想知道「这类东西最少该长什么样」，直接看它。
+  </p>
+
+  <table>
+    <thead><tr><th style="width:170px">模板</th><th>它长什么样</th><th>什么时候拿它当起点</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>后台管理模板</b></td>
+        <td>仪表盘、列表、详情、表单、审批、设置——标准后台页面全套，配好统一的页面骨架。</td>
+        <td>你要做管理后台、工单系统、运营平台</td>
+      </tr>
+      <tr>
+        <td><b>数据管理模板</b></td>
+        <td>一个业务对象从列表到新建到详情到编辑的完整闭环，含筛选、分页、批量操作、数据层写法。</td>
+        <td>你要做订单、库存、审批这类「一条记录走完一生」的东西</td>
+      </tr>
+      <tr>
+        <td><b>项目协作模板</b></td>
+        <td>项目、任务、成员三个对象互相连着，带角色和权限。</td>
+        <td>你要做排期、协作、任务分派</td>
+      </tr>
+      <tr>
+        <td><b>手账质感模板</b></td>
+        <td>同一套组件，换成纸感手绘的视觉气质。</td>
+        <td>你要的不是一个正经后台，而是另一种调调</td>
+      </tr>
+      <tr>
+        <td><b>带自己后端的模板</b></td>
+        <td>能独立运行的完整应用，自带数据库和登录，做完就是一个能部署的东西。</td>
+        <td>你要交付一个真正上线的产品</td>
+      </tr>
+      <tr>
+        <td><b>最小模板</b></td>
+        <td>能跑的最小组件，只有骨架。</td>
+        <td>你从零搭，只想看最简结构</td>
+      </tr>
+      <tr>
+        <td><b>组件目录</b></td>
+        <td>一个能翻的样式册，每个组件都能点开看实际效果。</td>
+        <td>你在挑组件、想确认某个效果长什么样</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>模板不是拷贝粘贴的起点，是「对照着改」的参照物。</b>
+    流程上会明确禁止直接复制整个目录——因为那样会把旧项目的配置、缓存、构建产物一起带过来，
+    往往是「跑不起来」的第一原因。正确做法是按步骤建自己的，然后拿模板里的那份做对照。
+  </div>
+</section>
+
+<!-- ── 4 SKILL ────────────────────────────────────────── -->
+<section id="skill" class="wrap">
+  <div class="sec-head"><div class="eyebrow">04 / 照着说明书做</div><h2>SKILL：把「怎么做得对」写成一份说明书</h2></div>
+  <p class="note">
+    一份 SKILL 就是一份<strong>写给 AI 助手的施工说明书</strong>：什么时候该用它、要问清哪些信息、
+    按什么顺序做、每一步的验收标准是什么、哪些事绝对不能做。
+    它和普通文档的区别是——<strong>它是拿来执行的，不是拿来读的</strong>。
+  </p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 286" role="img" aria-label="SKILL 的三阶段：从零接入、实现功能、验证收口">
+      <defs>
+        <marker id="sa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#2f6f5e"/>
+        </marker>
+      </defs>
+
+      <rect x="24" y="56" width="256" height="118" rx="14" fill="#fff" stroke="#e9e3d6"/>
+      <text x="44" y="86" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2f6f5e">阶段一</text>
+      <text x="44" y="110" font-family="Outfit,sans-serif" font-size="15" font-weight="600" fill="#14171e">从零接入</text>
+      <text x="44" y="132" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">先问清三件事：用什么技术、</text>
+      <text x="44" y="150" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">照哪个模板、放进哪个位置。</text>
+      <text x="44" y="166" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">然后一步步建、逐步验收。</text>
+
+      <path d="M280 115 L312 115" stroke="#2f6f5e" stroke-width="1.6" marker-end="url(#sa)"/>
+
+      <rect x="312" y="56" width="256" height="118" rx="14" fill="#eef4f1" stroke="#cfe1da"/>
+      <text x="332" y="86" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2f6f5e">阶段二</text>
+      <text x="332" y="110" font-family="Outfit,sans-serif" font-size="15" font-weight="600" fill="#2f6f5e">实现功能</text>
+      <text x="332" y="132" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">先定「这是哪一类页面」，</text>
+      <text x="332" y="150" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">照那一类的规范写，</text>
+      <text x="332" y="166" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">拿现成例子对照着写。</text>
+
+      <path d="M568 115 L600 115" stroke="#2f6f5e" stroke-width="1.6" marker-end="url(#sa)"/>
+
+      <rect x="600" y="56" width="276" height="118" rx="14" fill="#fff" stroke="#e9e3d6"/>
+      <text x="620" y="86" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2f6f5e">阶段三</text>
+      <text x="620" y="110" font-family="Outfit,sans-serif" font-size="15" font-weight="600" fill="#14171e">验证收口</text>
+      <text x="620" y="132" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">按规矩跑一遍检查，</text>
+      <text x="620" y="150" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">出一份「哪步过、哪步没过」的报告。</text>
+      <text x="620" y="166" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">不许用「应该没问题」代替实跑。</text>
+
+      <rect x="24" y="196" width="852" height="70" rx="12" fill="#faf8f3" stroke="#f1ece1"/>
+      <text x="44" y="222" font-family="Outfit,sans-serif" font-size="12" font-weight="600" fill="#3a4256">三个阶段之外，还有一份「所有任务都要先过」的通用规矩</text>
+      <text x="44" y="242" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">它管的是：代码放哪、组件从哪来、依赖怎么加、什么不能做。写错了就纠正，不迁就。</text>
+      <text x="44" y="258" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">一共有 8 份说明书，各管一段；该用哪一份，路由表里写着，助手会自己判断。</text>
+    </svg>
+  </div>
+  <div class="cap">图 3 — SKILL 的三阶段模型。说明书不是建议，是执行步骤。</div>
+
+  <h3 style="margin-top:34px">为什么这能同时喂饱「小白」和「开发者」</h3>
+  <table>
+    <thead><tr><th style="width:150px">角色</th><th>从 SKILL 拿到什么</th><th>不需要懂什么</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>刚接手 / 不熟前端</td>
+        <td>每一步该做什么、按什么顺序、做完怎么确认自己没错。</td>
+        <td>不需要知道框架内部怎么实现，照着做就能出东西。</td>
+      </tr>
+      <tr>
+        <td>熟前端 / 要长期维护</td>
+        <td>统一的约定：代码放哪、组件从哪来、页面分几类、验收标准是什么。</td>
+        <td>不需要靠口口相传——规矩写在仓库里，换人接手不会走样。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>顺带一个用途：</b>你可以用这套说明书<b>做一个全新的小项目，专门验证「到底有多省事」</b>。
+    挑个最小模板，让助手按说明书建出来，然后看它能不能直接跑、能不能并进去。
+    这是检验这套东西好不好用最快的办法——<a href="../skill-test-plan.md">已经写好了测试计划</a>。
+  </div>
+</section>
+
+<!-- ── 5 两条路 ───────────────────────────────────────── -->
+<section id="two" class="wrap">
+  <div class="sec-head"><div class="eyebrow">05 / 单独做 or 合并</div><h2>同一份代码，两种活法</h2></div>
+  <p class="note">
+    这是最容易被误解的一点：<strong>「做一个新系统」不等于「必须自己扛一整套基础设施」</strong>。
+    同一份代码，可以选择自己单干，也可以选择挂进一个已经现成的工作台里。
+    差别只在「要不要跟别人共用外壳」这一件事。
+  </p>
+
+  <div class="routes">
+    <div class="route a">
+      <span class="rk">路线 A · 单独一个系统</span>
+      <h3>自己开门，独立跑</h3>
+      <p>有自己独立的地址和完整的页面结构，不依赖任何其他系统。</p>
+      <ul>
+        <li>自己启动、自己部署，给谁用都行</li>
+        <li>结构上跟别人完全隔离，改起来不牵动别的</li>
+        <li>适合：想先做个新东西试试水，或者它就是要单独交付</li>
+      </ul>
+    </div>
+    <div class="route b">
+      <span class="rk">路线 B · 和别的系统合并</span>
+      <h3>挂进现成的工作台</h3>
+      <p>工作台已经做好了导航、配色、登录和插件位置，你的新东西直接变成其中一块。</p>
+      <ul>
+        <li>共用导航和配色，看起来就是一个完整系统</li>
+        <li>别人不用学新东西，进去就看到你那一块</li>
+        <li>适合：它本来就是某个大系统里的一个模块</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 300" role="img" aria-label="同一份代码的两种用法：单独成一个系统，或挂进工作台和其他模块并列">
+      <defs>
+        <marker id="ta" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#7c7a72"/>
+        </marker>
+      </defs>
+
+      <!-- 左边：你的新东西 -->
+      <rect x="24" y="44" width="200" height="212" rx="16" fill="#eef4f1" stroke="#cfe1da"/>
+      <text x="44" y="72" font-family="Outfit,sans-serif" font-size="13" font-weight="600" fill="#2f6f5e">你的新东西</text>
+      <text x="44" y="92" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">（同一份代码）</text>
+      <rect x="44" y="108" width="160" height="40" rx="8" fill="#fff" stroke="#cfe1da"/>
+      <text x="58" y="126" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">页面</text>
+      <text x="58" y="142" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">样式 / 组件</text>
+      <rect x="44" y="158" width="160" height="40" rx="8" fill="#fff" stroke="#cfe1da"/>
+      <text x="58" y="176" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">数据逻辑</text>
+      <text x="58" y="192" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">交互规则</text>
+      <text x="44" y="226" font-family="Outfit,sans-serif" font-size="11" fill="#7c7a72">写一次，两种活法</text>
+
+      <!-- 分叉 -->
+      <path d="M224 108 L286 76" fill="none" stroke="#7c7a72" stroke-width="1.5" marker-end="url(#ta)"/>
+      <path d="M224 192 L286 224" fill="none" stroke="#7c7a72" stroke-width="1.5" marker-end="url(#ta)"/>
+
+      <!-- 右上：单独 -->
+      <rect x="292" y="30" width="284" height="98" rx="14" fill="#fff" stroke="#e9e3d6"/>
+      <text x="312" y="56" font-family="Outfit,sans-serif" font-size="13" font-weight="600" fill="#14171e">单独跑</text>
+      <text x="312" y="76" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">自己有地址、有启动命令</text>
+      <text x="312" y="94" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">别人不用装任何东西就能用</text>
+      <text x="312" y="112" font-family="Outfit,sans-serif" font-size="11.5" fill="#7c7a72">发布 = 构建出静态产物</text>
+
+      <!-- 右下：合并 -->
+      <rect x="292" y="176" width="584" height="104" rx="14" fill="#fbf1e6" stroke="#e8d3bb"/>
+      <text x="312" y="202" font-family="Outfit,sans-serif" font-size="13" font-weight="600" fill="#c97b3f">挂进工作台</text>
+      <text x="312" y="222" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">工作台已经做好了导航、配色、登录、插件位置</text>
+      <rect x="312" y="234" width="112" height="32" rx="8" fill="#fff" stroke="#e8d3bb"/>
+      <text x="330" y="254" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">订单管理</text>
+      <rect x="436" y="234" width="112" height="32" rx="8" fill="#fff" stroke="#e8d3bb"/>
+      <text x="454" y="254" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">项目管理</text>
+      <rect x="560" y="234" width="112" height="32" rx="8" fill="#eef4f1" stroke="#2f6f5e"/>
+      <text x="578" y="254" font-family="Outfit,sans-serif" font-size="11.5" fill="#2f6f5e" font-weight="600">你的新东西</text>
+      <rect x="684" y="234" width="112" height="32" rx="8" fill="#fff" stroke="#e8d3bb"/>
+      <text x="702" y="254" font-family="Outfit,sans-serif" font-size="11.5" fill="#3a4256">其它模块</text>
+      <text x="312" y="274" font-family="Outfit,sans-serif" font-size="11" fill="#7c7a72">「哪些模块一起打包」由一张清单决定，不改代码就能换组合。</text>
+    </svg>
+  </div>
+  <div class="cap">图 4 — 同一份代码，两种落点。要换路线，改的是清单，不是重写一遍。</div>
+
+  <p class="note" style="margin-top:24px">
+    还有第三种常见情况：<strong>你的新东西自带一整套后端和数据库</strong>。
+    这种也不需要硬改成另一种写法——它照样能被挂进工作台，只是以「自己独立跑」的方式嵌进去。
+    换句话说，<strong>「要不要合并」和「我用什么技术做的」是两件独立的事</strong>。
+  </p>
+</section>
+
+<!-- ── 6 怎么开始 ─────────────────────────────────────── -->
+<section id="start" class="wrap">
+  <div class="sec-head"><div class="eyebrow">06 / 怎么开始</div><h2>三步，跑起来</h2></div>
+  <p class="note">
+    下面是最小路径。每一步都有「如果出错了怎么办」的提示——不用去别处搜答案。
+  </p>
+
+  <ol class="steps">
+    <li>
+      <strong>先体检，看缺什么</strong>
+      <p>不会改你的机器任何东西，只是把你机器现在的状态列一遍：工具齐不齐、包源通不通、当前目录对不对、缓存散不散。</p>
+      <span class="cmd">innate-fe-cli doctor</span>
+    </li>
+    <li>
+      <strong>一键装齐</strong>
+      <p>把该装的装上。已经装好且版本够用的直接跳过；装不上的会告诉你原因和替代做法。</p>
+      <span class="cmd">innate-fe-cli setup --yes</span>
+    </li>
+    <li>
+      <strong>建项目，跑起来</strong>
+      <p>生成一个骨架，装完依赖就能构建；然后一条命令把工作台和你要的那几个模块一起起起来。</p>
+      <span class="cmd">innate-fe-cli init ~/work/my-app --name my-app</span>
+      <span class="cmd">pnpm dev</span>
+    </li>
+  </ol>
+
+  <div class="callout">
+    <b>想先看看现成的：</b>仓库里有一批示例，一条命令能全部起起来，
+    每类东西都能当场看到效果——先看着别人做出来的，再决定自己从哪儿起手，通常更快。
+  </div>
+</section>
+
+<!-- ── 7 FAQ ──────────────────────────────────────────── -->
+<section id="faq" class="wrap">
+  <div class="sec-head"><div class="eyebrow">07 / 常见疑问</div><h2>你大概会想问这些</h2></div>
+
+  <div class="faq">
+    <details>
+      <summary>我不会前端，能用吗？</summary>
+      <p>能用，但更准确的说法是：你需要能描述清楚「要什么」。装环境、按模板、改内容这三件事，
+      这套工具和说明书都帮你兜住了；真正需要你判断的是业务本身——哪些字段、哪些状态、什么算「完成」。</p>
+    </details>
+    <details>
+      <summary>这些示例是「假的数据」吗？会不会只能看不能学？</summary>
+      <p>它们是能真跑的完整实现，不是截图或者伪代码。里面既有最小的骨架，也有接近真实业务密度的多页面项目，
+      还刻意收了几个「走另一条路」的对照实现——用来判断你该走哪条。</p>
+    </details>
+    <details>
+      <summary>「挂进工作台」会不会把我的东西绑死？</summary>
+      <p>不会。工作台提供的是导航、配色、登录和插件位置，底下每块业务是可以单独拿走、
+      单独部署的。工作台升级也不需要你跟着改——两边通过公开约定打交道，不碰对方的内部实现。</p>
+    </details>
+    <details>
+      <summary>SKILL 会不会过时？</summary>
+      <p>说明书和真正的实现分开放：说明书只负责「说清怎么做」，具体的事实（有哪些命令、哪些组件）只链接、不复制。
+      另外有自动检查会盯着这件事：说明书里提到的路径、命令、清单跟仓库实际对不上时，检查会直接报出来。</p>
+    </details>
+    <details>
+      <summary>这套东西适合什么规模的项目？</summary>
+      <p>它解决的是「多个页面、多个模块、需要长期维护」这一档。
+      只有一个页面的东西用不上它；要做的是一个系统、而且以后还要有人接手加功能，它就合适。</p>
+    </details>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>
+    想看具体怎么搭（技术细节、目录结构、命令参数）→ 打开
+    <a href="index.html">技术版架构说明</a>。
+  </p>
+  <p style="margin-top:8px">
+    下面这几份是给技术同事看的，行文用词会比较「专业」：
+    <a href="../skill-review.md">这套说明书本身的质量评估</a> ·
+    <a href="../skill-test-plan.md">它的实测方案</a> ·
+    <a href="../use-cases/11-one-command-setup.md">命令手册</a>
+  </p>
+</footer>
+
+</body>
+</html>

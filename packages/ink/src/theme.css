@@ -1,0 +1,97 @@
+/* ── ink 专属色板 → Tailwind utilities（bg-ink / text-pencil-mark / bg-sticky-yellow…）。
+   只映射 looseleaf 自己的 ll-* 色，不碰 shadcn 语义段（--color-primary 等归 @innate/ui 主题）。
+   组件里的 bg-hi-select / decoration-marker / bg-sticky-yellow 等字面 class 依赖本段。
+   注意：本文件经包入口 fonts.css 导出，但 @theme 段只在 Tailwind 编译时生效——
+   消费方（webshell）需让 Tailwind 扫到本文件。ink.css 不放 @theme（它被 import
+   进已编译的产物时 @theme 不会再展开）。 */
+@theme inline {
+  --color-desk: var(--ll-desk);
+  --color-desk-deep: var(--ll-desk-deep);
+  --color-paper: var(--ll-paper);
+  --color-paper-shade: var(--ll-paper-shade);
+  --color-slip: var(--ll-slip);
+  --color-index-card: var(--ll-card);
+  --color-graph: var(--ll-graph);
+  --color-kraft: var(--ll-kraft);
+  --color-check: var(--ll-check);
+  --color-pad: var(--ll-pad);
+  --color-photo: var(--ll-photo);
+  --color-rule-blue: var(--ll-rule-blue);
+  --color-rule-red: var(--ll-rule-red);
+  --color-pad-rule: var(--ll-pad-rule);
+  --color-check-rule: var(--ll-check-rule);
+  --color-sticky-yellow: var(--ll-sticky-yellow);
+  --color-sticky-green: var(--ll-sticky-green);
+  --color-sticky-orange: var(--ll-sticky-orange);
+  --color-sticky-pink: var(--ll-sticky-pink);
+  --color-sticky-blue: var(--ll-sticky-blue);
+  --color-ink: var(--ll-ink);
+  --color-ink-soft: var(--ll-ink-soft);
+  --color-ink-muted: var(--ll-ink-muted);
+  --color-ink-you: var(--ll-ink-you);
+  --color-pencil: var(--ll-pencil);
+  --color-pencil-text: var(--ll-pencil-text);
+  --color-pencil-mark: var(--ll-pencil-mark);
+  --color-red: var(--ll-red);
+  --color-green: var(--ll-green);
+  --color-marker: var(--ll-marker);
+  --color-orange-text: var(--ll-orange-text);
+  --color-hi: var(--ll-hi);
+  --color-hi-deep: var(--ll-hi-deep);
+  --color-hi-select: var(--ll-hi-select);
+  --color-focus: var(--ll-focus);
+  --color-line: var(--ll-line);
+  --color-line-soft: var(--ll-line-soft);
+  --color-check-ink: var(--ll-check-ink);
+  --color-check-no: var(--ll-check-no);
+  --color-tomato: var(--ll-tomato);
+  --color-tangerine: var(--ll-tangerine);
+  --color-lemon: var(--ll-lemon);
+  --color-grass: var(--ll-grass);
+  --color-teal: var(--ll-teal);
+  --color-sky: var(--ll-sky);
+  --color-grape: var(--ll-grape);
+  --color-bubblegum: var(--ll-bubblegum);
+  --color-tape: var(--ll-tape);
+  --color-tape-edge: var(--ll-tape-edge);
+  --color-riso: var(--ll-riso);
+  /* 手写字体 token：Tailwind v4 从 --font-* token 生成 font-* utility
+     （font-hand / font-script / font-type）。字体面本身在 fonts.css 的
+     @font-face；这里不注册的话 utility 不会生成，字体永远 unloaded。 */
+  --font-hand: "Kevin Sans Hand", "Kevin Sans", "Bradley Hand", cursive;
+  --font-script: "Kevin Sans Script", "Kevin Sans", "Bradley Hand", cursive;
+  --font-type: "Kevin Sans Type", "Kevin Sans", "Bradley Hand", cursive;
+}
+
+/* ── 纸张 stock / tooth / sheet-shadow utilities（依赖 @theme 色板，须随 Tailwind 编译） ── */
+@utility ll-stock-* {
+  --ll-stock: --value(--color-*, [color]);
+}
+@utility ll-tooth-cold {
+  --ll-tex-paper:
+    var(--ll-tex-fibre), var(--ll-tex-relief), var(--ll-tex-cloud);
+  --ll-tex-paper-size: 240px 240px, 192px 192px, 720px 720px;
+}
+@utility ll-tooth-fine {
+  --ll-tex-paper: var(--ll-tex-fibre), var(--ll-tex-slip), var(--ll-tex-cloud);
+  --ll-tex-paper-size: 240px 240px, 128px 128px, 720px 720px;
+}
+@utility ll-tooth-kraft {
+  --ll-tex-paper: var(--ll-tex-fibre), var(--ll-tex-kraft), var(--ll-tex-cloud);
+  --ll-tex-paper-size: 240px 240px, 192px 96px, 720px 720px;
+}
+@utility ll-sheet-slip {
+  --ll-sheet-shadow: var(--ll-shadow-slip);
+}
+@utility ll-sheet-card {
+  --ll-sheet-shadow: var(--ll-shadow-card);
+}
+@utility ll-sheet-pad {
+  --ll-sheet-shadow: var(--ll-shadow-pad);
+}
+@utility ll-sheet-check {
+  --ll-sheet-shadow: var(--ll-shadow-check);
+}
+@utility ll-sheet-sticky {
+  --ll-sheet-shadow: var(--ll-shadow-sticky);
+}

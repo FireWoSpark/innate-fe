@@ -1,0 +1,130 @@
+{
+  "revenue": {
+    "title": "总收入",
+    "total": "$15,231.89",
+    "change": "+20.1%",
+    "changeHint": "较上月",
+    "series": [
+      { "month": "1月", "value": 4200 },
+      { "month": "2月", "value": 5800 },
+      { "month": "3月", "value": 5200 },
+      { "month": "4月", "value": 6800 },
+      { "month": "5月", "value": 5900 },
+      { "month": "6月", "value": 7200 },
+      { "month": "7月", "value": 6500 },
+      { "month": "8月", "value": 8100 },
+      { "month": "9月", "value": 7600 },
+      { "month": "10月", "value": 9200 },
+      { "month": "11月", "value": 8800 },
+      { "month": "12月", "value": 15231 }
+    ]
+  },
+  "subscriptions": {
+    "title": "订阅量",
+    "change": "+180.1%",
+    "changeHint": "较上月",
+    "series": [
+      { "week": "W1", "value": 240 },
+      { "week": "W2", "value": 300 },
+      { "week": "W3", "value": 200 },
+      { "week": "W4", "value": 278 },
+      { "week": "W5", "value": 189 },
+      { "week": "W6", "value": 239 },
+      { "week": "W7", "value": 278 },
+      { "week": "W8", "value": 189 }
+    ]
+  },
+  "exercise": {
+    "title": "运动时长",
+    "description": "您的运动时长超过了平均水平。",
+    "series": [
+      { "date": "1月", "primary": 38, "secondary": 30 },
+      { "date": "2月", "primary": 42, "secondary": 38 },
+      { "date": "3月", "primary": 28, "secondary": 45 },
+      { "date": "4月", "primary": 50, "secondary": 32 },
+      { "date": "5月", "primary": 60, "secondary": 28 },
+      { "date": "6月", "primary": 55, "secondary": 42 },
+      { "date": "7月", "primary": 65, "secondary": 36 },
+      { "date": "8月", "primary": 48, "secondary": 48 },
+      { "date": "9月", "primary": 70, "secondary": 35 },
+      { "date": "10月", "primary": 58, "secondary": 50 },
+      { "date": "11月", "primary": 72, "secondary": 40 },
+      { "date": "12月", "primary": 62, "secondary": 55 }
+    ]
+  },
+  "payments": [
+    { "id": "1", "customer": "Kenneth Thompson", "email": "ken99@yahoo.com", "amount": "$316.00", "status": "success" },
+    { "id": "2", "customer": "Abraham Lincoln", "email": "abe45@gmail.com", "amount": "$242.00", "status": "success" },
+    { "id": "3", "customer": "Monserrat Rodriguez", "email": "monserrat44@gmail.com", "amount": "$837.00", "status": "processing" },
+    { "id": "4", "customer": "Silas Johnson", "email": "silas22@gmail.com", "amount": "$874.00", "status": "success" },
+    { "id": "5", "customer": "Carmella DeVito", "email": "carmello@hotmail.com", "amount": "$721.00", "status": "failed" },
+    { "id": "6", "customer": "Maria Garcia", "email": "maria@gmail.com", "amount": "$529.00", "status": "success" },
+    { "id": "7", "customer": "James Wilson", "email": "james34@outlook.com", "amount": "$438.00", "status": "processing" },
+    { "id": "8", "customer": "Sarah Jones", "email": "sarah.j@yahoo.com", "amount": "$692.00", "status": "success" }
+  ],
+  "paymentStatusLabels": { "success": "成功", "processing": "处理中", "failed": "失败" },
+  "teamMembers": [
+    { "id": "1", "name": "Toby Belhome", "email": "contact@bundui.io", "role": "viewer" },
+    { "id": "2", "name": "Jackson Lee", "email": "pre@example.com", "role": "developer" },
+    { "id": "3", "name": "Hally Gray", "email": "hally@site.com", "role": "viewer" }
+  ],
+  "teamMemberRoleLabels": { "viewer": "查看者", "developer": "开发者", "admin": "管理员" },
+  "chat": {
+    "peer": { "name": "Sofia Davis", "email": "m@example.com", "initials": "SD" },
+    "messages": [
+      { "id": "1", "text": "您好，有什么可以帮您？", "from": "agent" },
+      { "id": "2", "text": "我的账户登录遇到了问题。", "from": "user" },
+      { "id": "3", "text": "请问具体是什么情况呢？", "from": "agent" },
+      { "id": "4", "text": "一直提示密码错误，但我确认密码是对的。", "from": "user" }
+    ]
+  },
+  "sectionCards": [
+    {
+      "label": "总收入",
+      "value": "$1,250.00",
+      "trend": "up",
+      "trendValue": "+12.5%",
+      "footerTitle": "本月呈上升趋势",
+      "footerDesc": "过去 6 个月的访客数据"
+    },
+    {
+      "label": "新增客户",
+      "value": "1,234",
+      "trend": "down",
+      "trendValue": "-20%",
+      "footerTitle": "本期下降 20%",
+      "footerDesc": "获客情况需引起关注"
+    },
+    {
+      "label": "活跃账户",
+      "value": "45,678",
+      "trend": "up",
+      "trendValue": "+12.5%",
+      "footerTitle": "用户留存良好",
+      "footerDesc": "参与度超出预期"
+    },
+    {
+      "label": "增长率",
+      "value": "4.5%",
+      "trend": "up",
+      "trendValue": "+4.5%",
+      "footerTitle": "表现稳步上升",
+      "footerDesc": "符合增长预测"
+    }
+  ],
+  "revenueBars": {
+    "title": "收入趋势",
+    "description": "过去 12 个月的收入变化",
+    "bars": [65, 78, 52, 89, 95, 72, 88, 91, 67, 82, 75, 96]
+  },
+  "recentTransactions": {
+    "title": "最近交易",
+    "description": "实时交易流水",
+    "headers": ["交易", "金额", "状态"],
+    "rows": [
+      ["订阅续费", "¥299.00", "成功"],
+      ["企业版升级", "¥2,999.00", "处理中"],
+      ["API 调用包", "¥199.00", "成功"]
+    ]
+  }
+}

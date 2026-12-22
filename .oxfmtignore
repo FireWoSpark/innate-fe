@@ -1,0 +1,20 @@
+node_modules
+.next
+dist
+.output
+*.tsbuildinfo
+packages/**/generated
+shells/webshell/src/gen/**
+pnpm-lock.yaml
+bun.lock
+.snowflake
+.v0-trash
+**/skills-archive/**
+innate-fe-cli/bin
+bin
+shells/webshell/public/wandesk-ui
+
+# 参考 registry 克隆
+innate-fe-examples
+# looseleaf 参考仓
+ref

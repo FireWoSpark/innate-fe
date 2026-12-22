@@ -1,0 +1,19 @@
+node_modules
+.next
+dist
+.output
+*.tsbuildinfo
+packages/**/generated
+shells/webshell/src/gen/**
+docs-site
+pnpm-lock.yaml
+bun.lock
+.snowflake
+.v0-trash
+**/skills-archive/**
+
+# 参考 registry 克隆（显式 --ignore-path 时 prettier 不回落 .gitignore，必须显式排除）
+innate-fe-examples
+
+# 第三方参考资产（如 ref/looseleaf，edu 主题设计参考），不做本仓格式化
+ref

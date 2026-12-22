@@ -1,0 +1,80 @@
+# v0 sandbox internal files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.v0-trash/
+.vercel/
+next.user-config.*
+
+# Environment variables — keep .env.example, never commit real secrets
+.env
+.env.*
+!.env.example
+
+# Local databases / SQLite (dev artifacts)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Common ignores
+node_modules/
+.next/
+.DS_Store
+apps/*/dist/
+apps/wandesk-ui/ui/dist/
+apps/wandesk-ui/tauri/target/
+apps/wandesk-ui/tauri/gen/
+
+# 空壳接缝已入库于 shells/webshell/src/gen/（modules.gen.ts / styles.gen.css / site-features.gen.ts）。
+# `pnpm run dev` 会重写成空接缝；demo 产物不要提交。
+domains/*/.innate-packaging.json
+*.staging
+shells/webshell/public/plugins/
+shells/webshell/public/embedded/
+domains/*/dist-standalone/
+domains/*/writing-shell.zip
+/deploy/
+/bin/
+
+# playwright
+shells/webshell/test-results/
+shells/webshell/playwright-report/
+
+# ===== ↑ 以上同步自 .gitignore（「从 .gitignore 同步」只重写以上部分）=====
+.git/
+.hg/
+.svn/
+bower_components/
+jspm_packages/
+__pycache__/
+site-packages/
+venv/
+coverage/
+htmlcov/
+lcov-report/
+cmakefiles/
+cmake-build-*/
+bazel-*/
+pods/
+deriveddata/
+storybook-static/
+playwright-report/
+test-results/
+allure-results/
+allure-report/
+cdk.out/
+*.egg-info/
+*.dist-info/
+eggs/
+pip-wheel-metadata/
+wheels/
+# ----- ↑ 以上为 ZCode 默认排除规则（自定义规则请写在本行下方，不会被同步/恢复改动）-----
+# 自定义规则写在下方（本行提示可删除）

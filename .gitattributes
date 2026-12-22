@@ -1,0 +1,22 @@
+# 统一换行符：仓库内存储 LF，检出时所有平台均为 LF
+# 避免 Windows 上 core.autocrlf 导致的 LF↔CRLF 转换警告
+* text=auto eol=lf
+
+# Windows 批处理文件必须使用 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件不做换行符转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.zip binary
+*.pdf binary

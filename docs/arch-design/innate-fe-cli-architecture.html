@@ -1,0 +1,1994 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>innate-fe-cli 架构图 · innate-fe</title>
+    <style>
+      :root {
+        --paper: #faf6ee;
+        --card: #fffdf8;
+        --ink: #27221a;
+        --muted: #6f665a;
+        --rule: #e4dcc9;
+        --accent: #9c4221;
+        --accent-soft: #f5e3d4;
+        --ok: #3f6b4f;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --serif:
+          "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+        --sans:
+          -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei",
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 48px 28px 64px;
+      }
+      header.hero {
+        border-bottom: 3px double var(--rule);
+        padding-bottom: 24px;
+        margin-bottom: 36px;
+      }
+      .kicker {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+      h1 {
+        font-family: var(--serif);
+        font-size: 34px;
+        line-height: 1.35;
+        margin: 10px 0 6px;
+        font-weight: 700;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0;
+      }
+      .meta {
+        margin-top: 14px;
+        font-size: 12.5px;
+        color: var(--muted);
+        font-family: var(--mono);
+        line-height: 1.9;
+      }
+      h2 {
+        font-family: var(--serif);
+        font-size: 23px;
+        margin: 52px 0 6px;
+        font-weight: 700;
+        border-left: 4px solid var(--accent);
+        padding-left: 12px;
+      }
+      h3 {
+        font-family: var(--serif);
+        font-size: 17px;
+        margin: 28px 0 4px;
+      }
+      p.lead {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+      .caption {
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid var(--rule);
+        margin-top: 10px;
+        padding-top: 8px;
+        line-height: 1.75;
+      }
+      .caption b {
+        color: var(--ink);
+      }
+      code {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        background: #f2ecdf;
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      .stat-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 20px 0 4px;
+      }
+      .stat {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        padding: 12px 18px;
+        min-width: 128px;
+        flex: 1;
+      }
+      .stat .num {
+        font-family: var(--serif);
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .stat .lbl {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      figure {
+        margin: 18px 0 0;
+      }
+      .fig-frame {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        padding: 14px;
+        overflow-x: auto;
+      }
+      svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        font-family: var(--sans);
+      }
+      /* SVG 通用样式 */
+      .layer-box {
+        fill: #fdf9f0;
+        stroke: var(--rule);
+        stroke-width: 1.2;
+        rx: 12;
+      }
+      .layer-title {
+        font-family: var(--serif);
+        font-size: 15px;
+        font-weight: 700;
+        fill: var(--ink);
+      }
+      .grp-box {
+        fill: #ffffff;
+        stroke: var(--rule);
+        stroke-width: 1;
+      }
+      .grp-label {
+        font-size: 12px;
+        font-weight: 600;
+        fill: var(--accent);
+      }
+      .node-name {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        font-weight: 700;
+        fill: var(--ink);
+      }
+      .node-meta {
+        font-size: 10.5px;
+        fill: var(--muted);
+      }
+      .node-line {
+        font-size: 11px;
+        fill: var(--ink);
+      }
+      .node-line tspan.path {
+        font-family: var(--mono);
+        fill: var(--accent);
+      }
+      .dep {
+        stroke: var(--accent);
+        stroke-width: 1.6;
+        fill: none;
+      }
+      .dep-dash {
+        stroke: var(--accent);
+        stroke-width: 1.3;
+        fill: none;
+        stroke-dasharray: 5 4;
+        opacity: 0.75;
+      }
+      .arrow-label {
+        font-size: 11px;
+        fill: var(--accent);
+        font-family: var(--mono);
+      }
+      .col-head {
+        font-family: var(--serif);
+        font-size: 14px;
+        font-weight: 700;
+        fill: var(--ink);
+      }
+      .star {
+        fill: #b4530a;
+        font-weight: 700;
+      }
+      /* 表格 */
+      table.mods {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        background: var(--card);
+      }
+      table.mods th {
+        text-align: left;
+        font-family: var(--serif);
+        font-size: 13.5px;
+        border-bottom: 2px solid var(--rule);
+        padding: 8px 10px;
+        color: var(--ink);
+      }
+      table.mods td {
+        border-bottom: 1px solid #efe8d8;
+        padding: 6px 10px;
+        vertical-align: middle;
+      }
+      table.mods td.n {
+        font-family: var(--mono);
+        white-space: nowrap;
+        font-size: 12.5px;
+      }
+      table.mods td.c {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .bench-track {
+        width: 220px;
+        height: 9px;
+        background: #efe8d8;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .bench-fill {
+        display: block;
+        height: 9px;
+        border-radius: 5px;
+        background: var(--accent);
+      }
+      .bench-fill.dim {
+        background: #c9a58f;
+      }
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .card {
+        flex: 1 1 300px;
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-top: 3px solid var(--accent);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .card h4 {
+        margin: 0 0 6px;
+        font-family: var(--serif);
+        font-size: 15.5px;
+      }
+      .card p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .card .ev {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--accent);
+        display: block;
+        margin-top: 8px;
+      }
+      .obs {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        padding: 16px 20px;
+      }
+      .obs ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+      .obs li {
+        margin-bottom: 8px;
+      }
+      footer {
+        margin-top: 56px;
+        border-top: 3px double var(--rule);
+        padding-top: 16px;
+        font-size: 12px;
+        color: var(--muted);
+        font-family: var(--mono);
+        line-height: 1.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="kicker">arch-diagram · issue #37 (3)</div>
+        <h1>innate-fe-cli 架构图<br />打包 / 编排 CLI 的分层与边界</h1>
+        <p class="subtitle">
+          仓根 <code>innate-fe-cli/</code>（bun，包名
+          <code>@innate/innate-fe-cli</code>）：profile 选包、gen
+          写接缝、静态导入、私有源分发。所有结构、连线与数字均读自源码，不采信
+          README 自述。
+        </p>
+        <div class="meta">
+          分析对象：分支 qdriven/innate-fe-cli-install-error 工作树（2026-11-02
+          快照）<br />
+          统计口径：wc -l · innate-fe-cli/{src,bin} 共 44 文件 9410 行 = 手写 TS
+          6490 + 测试 2726 + bin bundle 194；行数逐文件用 find+wc 复核<br />
+          清点工具：arch-diagram inventory 脚本 + 人工通读 index.ts / 全部 10
+          个命令 / 全部 13 个 lib 模块 / packages/plugin-protocol
+        </div>
+      </header>
+
+      <!-- ============================ 摘要 ============================ -->
+      <h2>0 · 一句话与关键数字</h2>
+      <p class="lead">
+        innate-fe-cli 是一个<b>五层单向依赖</b>的 bun CLI：入口路由 → 10
+        个命令模块 → 13 个 lib 纯逻辑模块 → 协议包
+        <code>plugin-protocol</code>（校验器，零 IO）→ 系统边界（文件 / 子进程 /
+        HTTP / 全局状态）。 命令层是唯一允许「伸手出去」的地方——spawn pnpm /
+        vite / verdaccio、fetch registry、写仓库产物； lib 层除
+        <code>packaging.ts</code> 的
+        <code>buildCommand</code> 外基本可纯函数测试。
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="num">16</div>
+          <div class="lbl">子命令（index.ts 路由）</div>
+        </div>
+        <div class="stat">
+          <div class="num">10</div>
+          <div class="lbl">命令模块 · 3873 行</div>
+        </div>
+        <div class="stat">
+          <div class="num">13</div>
+          <div class="lbl">lib 模块 · 2452 行</div>
+        </div>
+        <div class="stat">
+          <div class="num">698</div>
+          <div class="lbl">协议包行数（非测试）</div>
+        </div>
+        <div class="stat">
+          <div class="num">3</div>
+          <div class="lbl">协议常量（plugin / web-plugin / packaging）</div>
+        </div>
+        <div class="stat">
+          <div class="num">3</div>
+          <div class="lbl">外部进程族（pnpm · npx · gh/git）</div>
+        </div>
+      </div>
+
+      <!-- ============================ 图 A ============================ -->
+      <h2>1 · 分层框架：CLI 由哪几层组成，依赖朝哪边</h2>
+      <p class="lead">
+        依赖方向<b>自上而下、单向</b>：入口路由调命令，命令调 lib，lib
+        调协议校验器；IO 只发生在最底边界层。图中 ★
+        标记本分支（qdriven/innate-fe-cli-install-error）新增的行为。
+      </p>
+
+      <figure>
+        <div class="fig-frame">
+          <svg
+            viewBox="0 0 1200 1050"
+            role="img"
+            aria-label="innate-fe-cli 分层架构图"
+          >
+            <defs>
+              <marker
+                id="arr"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0,0 L10,5 L0,10 z" fill="#9c4221" />
+              </marker>
+            </defs>
+
+            <!-- L0 入口层 -->
+            <rect
+              class="layer-box"
+              x="40"
+              y="34"
+              width="1120"
+              height="120"
+              rx="12"
+            />
+            <text class="layer-title" x="64" y="62">
+              入口层 —— 2 个可执行形态 + 路由
+            </text>
+            <rect
+              class="grp-box"
+              x="64"
+              y="80"
+              width="290"
+              height="58"
+              rx="8"
+            />
+            <text class="node-name" x="80" y="102">bin/index.js</text>
+            <text class="node-meta" x="80" y="122">
+              bun build 产物 · 194 行 · package.json bin:
+              innate-fe-cli（发布的就是它）
+            </text>
+            <rect
+              class="grp-box"
+              x="378"
+              y="80"
+              width="396"
+              height="58"
+              rx="8"
+            />
+            <text class="node-name" x="394" y="102">src/index.ts</text>
+            <text class="node-meta" x="394" y="122">
+              子命令路由 · 87 行 · --root 全局参数 · 分发下述 16 个子命令
+            </text>
+            <rect
+              class="grp-box"
+              x="798"
+              y="80"
+              width="338"
+              height="58"
+              rx="8"
+            />
+            <text class="node-name" x="814" y="102">src/root.ts</text>
+            <text class="node-meta" x="814" y="122">
+              仓库根探测（向上找 plugins.registry.yaml）· paths() 约定路径 · 78
+              行
+            </text>
+
+            <!-- L1 命令层 -->
+            <rect
+              class="layer-box"
+              x="40"
+              y="196"
+              width="1120"
+              height="228"
+              rx="12"
+            />
+            <text class="layer-title" x="64" y="224">
+              命令层 src/commands/ —— 10 个模块 · 3873 行（不含测试）
+            </text>
+
+            <rect
+              class="grp-box"
+              x="64"
+              y="238"
+              width="316"
+              height="172"
+              rx="8"
+            />
+            <text class="grp-label" x="80" y="260">
+              编排（index.ts 未命中关键字 → runCli）
+            </text>
+            <text class="node-name" x="80" y="284">cli.ts · 524 行</text>
+            <text class="node-line" x="80" y="306">
+              scan · build · preview · import
+            </text>
+            <text class="node-line" x="80" y="326">
+              assemble · all（scan→gen→prepare→build）
+            </text>
+            <text class="node-meta" x="80" y="348">
+              step() 步骤器 + execSync 直接跑 pnpm / vite / git
+            </text>
+            <text class="node-meta" x="80" y="368">
+              all = 上面五步串联，产物 deploy/
+            </text>
+
+            <rect
+              class="grp-box"
+              x="398"
+              y="238"
+              width="470"
+              height="172"
+              rx="8"
+            />
+            <text class="grp-label" x="414" y="260">打包与开发</text>
+            <rect
+              class="grp-box"
+              x="414"
+              y="272"
+              width="142"
+              height="60"
+              rx="6"
+            />
+            <text class="node-name" x="426" y="292">gen.ts · 342</text>
+            <text class="node-meta" x="426" y="310">
+              选包 + 写 4 接缝 · --check/--watch
+            </text>
+            <rect
+              class="grp-box"
+              x="566"
+              y="272"
+              width="142"
+              height="60"
+              rx="6"
+            />
+            <text class="node-name" x="578" y="292">dev.ts · 273</text>
+            <text class="node-meta" x="578" y="310">
+              gen + 起壳 :4020 + iframe 进程
+            </text>
+            <rect
+              class="grp-box"
+              x="718"
+              y="272"
+              width="134"
+              height="60"
+              rx="6"
+            />
+            <text class="node-name" x="730" y="292">prepare.ts · 265</text>
+            <text class="node-meta" x="730" y="310">
+              同源静态 iframe build+import
+            </text>
+            <rect
+              class="grp-box"
+              x="414"
+              y="340"
+              width="142"
+              height="60"
+              rx="6"
+            />
+            <text class="node-name" x="426" y="360">verify-flags.ts · 77</text>
+            <text class="node-meta" x="426" y="378">
+              死开关对账（exit 1 拦 CI）
+            </text>
+            <rect
+              class="grp-box"
+              x="566"
+              y="340"
+              width="142"
+              height="60"
+              rx="6"
+            />
+            <text class="node-name" x="578" y="360">pages.ts · 276</text>
+            <text class="node-meta" x="578" y="378">
+              文稿仓 pages-kit → site/
+            </text>
+            <rect
+              class="grp-box"
+              x="718"
+              y="340"
+              width="134"
+              height="60"
+              rx="6"
+            />
+            <text class="node-name" x="730" y="360">shadcn.ts · 272</text>
+            <text class="node-meta" x="730" y="378">
+              npx shadcn 包一层 + 修 alias
+            </text>
+
+            <rect
+              class="grp-box"
+              x="888"
+              y="238"
+              width="272"
+              height="172"
+              rx="8"
+            />
+            <text class="grp-label" x="904" y="260">分发（本分支主题）</text>
+            <rect
+              class="grp-box"
+              x="904"
+              y="272"
+              width="240"
+              height="42"
+              rx="6"
+            />
+            <text class="node-name" x="916" y="290">registry.ts · 1207 行</text>
+            <text class="node-meta" x="916" y="306">
+              setup/start/stop/status/publish/migrate/init · ★发布 CLI 自己
+            </text>
+            <rect
+              class="grp-box"
+              x="904"
+              y="320"
+              width="240"
+              height="42"
+              rx="6"
+            />
+            <text class="node-name" x="916" y="338">install.ts · 531 行</text>
+            <text class="node-meta" x="916" y="354">
+              ★消费方一键接入：发布→.npmrc→改写→安装
+            </text>
+            <rect
+              class="grp-box"
+              x="904"
+              y="368"
+              width="240"
+              height="34"
+              rx="6"
+            />
+            <text class="node-name" x="916" y="384">fe-root.ts · 106 行</text>
+            <text class="node-meta" x="916" y="397">
+              show/set/unset 全局基础仓指针
+            </text>
+
+            <!-- L2 lib 层 -->
+            <rect
+              class="layer-box"
+              x="40"
+              y="464"
+              width="1120"
+              height="200"
+              rx="12"
+            />
+            <text class="layer-title" x="64" y="490">
+              lib 纯逻辑层 src/lib/ —— 13 个模块 · 2452 行（不含测试）
+            </text>
+
+            <rect
+              class="grp-box"
+              x="64"
+              y="502"
+              width="446"
+              height="148"
+              rx="8"
+            />
+            <text class="grp-label" x="78" y="522">选包与接缝</text>
+            <text class="node-line" x="78" y="544">
+              <tspan class="path">packaging.ts</tspan>
+              290 — yaml→协议校验 · applyProfile(from→domains/) · ★buildCommand
+            </text>
+            <text class="node-line" x="78" y="566">
+              <tspan class="path">registry.ts</tspan>
+              480 — scanDomains · 渲染 4 接缝（staging 原子写）· --check 对账
+            </text>
+            <text class="node-line" x="78" y="588">
+              <tspan class="path">catalog.ts</tspan>
+              217 — 扫 apps/*/plugin.json · from: 加载 · 转运行期清单
+            </text>
+            <text class="node-line" x="78" y="610">
+              <tspan class="path">plugin-files.ts</tspan>
+              114 — --plugin-file 增量选包（json/yaml）
+            </text>
+            <text class="node-line" x="78" y="632">
+              <tspan class="path">lockfile.ts</tspan>
+              62 — pnpm-lock importers ↔ domains/ 一致性
+            </text>
+
+            <rect
+              class="grp-box"
+              x="526"
+              y="502"
+              width="216"
+              height="148"
+              rx="8"
+            />
+            <text class="grp-label" x="540" y="522">规划与对账</text>
+            <text class="node-line" x="540" y="544">
+              <tspan class="path">dev-plan.ts</tspan>
+              314 — dev/prepare 纯规划不 spawn
+            </text>
+            <text class="node-line" x="540" y="566">
+              <tspan class="path">verify-flags.ts</tspan>
+              60 — packed ∪ overlay 对账
+            </text>
+            <text class="node-line" x="540" y="588">
+              <tspan class="path">overlay.ts</tspan>
+              14 — L2 overlay 纯函数副本
+            </text>
+            <text class="node-meta" x="540" y="620">
+              dev-plan 是「计划/执行」分离的支点：
+            </text>
+            <text class="node-meta" x="540" y="638">
+              --dry-run 只打印计划，零副作用
+            </text>
+
+            <rect
+              class="grp-box"
+              x="758"
+              y="502"
+              width="190"
+              height="148"
+              rx="8"
+            />
+            <text class="grp-label" x="772" y="522">静态导入</text>
+            <text class="node-line" x="772" y="544">
+              <tspan class="path">import-static.ts</tspan>
+              242
+            </text>
+            <text class="node-meta" x="772" y="562">
+              产物校验 + .trash 原子替换
+            </text>
+            <text class="node-meta" x="772" y="580">
+              → public/plugins/&lt;id&gt;/
+            </text>
+            <text class="node-line" x="772" y="608">
+              <tspan class="path">zip.ts</tspan>
+              195
+            </text>
+            <text class="node-meta" x="772" y="626">
+              纯 Node zlib 的 zip 读写
+            </text>
+
+            <rect
+              class="grp-box"
+              x="962"
+              y="502"
+              width="198"
+              height="148"
+              rx="8"
+            />
+            <text class="grp-label" x="976" y="522">全局状态 / 文稿站</text>
+            <text class="node-line" x="976" y="544">
+              <tspan class="path">registry-host.ts</tspan>
+              262
+            </text>
+            <text class="node-meta" x="976" y="562">
+              ~/.innate-fe-cli/verdaccio + 端口归属
+            </text>
+            <text class="node-line" x="976" y="590">
+              <tspan class="path">fe-root-config.ts</tspan>
+              48
+            </text>
+            <text class="node-meta" x="976" y="608">
+              ~/.innate-fe-cli.json 读写
+            </text>
+            <text class="node-line" x="976" y="632">
+              <tspan class="path">pages-registry.ts</tspan>
+              154
+            </text>
+
+            <!-- L3 协议层 -->
+            <rect
+              class="layer-box"
+              x="40"
+              y="704"
+              width="900"
+              height="106"
+              rx="12"
+            />
+            <text class="layer-title" x="64" y="730">
+              协议层 packages/plugin-protocol —— 698 行（非测试）· 零运行时依赖
+              · 只做校验，无 IO
+            </text>
+            <text class="node-line" x="64" y="756">
+              <tspan class="path">plugin.ts</tspan>
+              346 ·
+              <tspan class="path">packaging.ts</tspan>
+              231 ·
+              <tspan class="path">nav.ts</tspan>
+              52 ·
+              <tspan class="path">index.ts</tspan>
+              57 ·
+              <tspan class="path">util.ts</tspan>
+              12
+            </text>
+            <text class="node-meta" x="64" y="780">
+              innate.plugin.v1（plugin.json 校验）→
+              innate.web-plugin.v1（运行期清单）·
+              innate.web-plugin.packaging.v1（profile / from / ★buildCommand
+              校验）
+            </text>
+            <text class="node-meta" x="64" y="798">
+              CLI 用相对路径直接 import（root / packaging / registry / catalog /
+              plugin-files / gen 共 6 处），不走 workspace 包名；bun build
+              时整体打进 bin/index.js
+            </text>
+
+            <!-- L4 IO 边界 -->
+            <rect
+              class="layer-box"
+              x="40"
+              y="850"
+              width="1120"
+              height="150"
+              rx="12"
+            />
+            <text class="layer-title" x="64" y="876">
+              IO 边界 —— 命令层与 lib 层在此触达系统（唯一有副作用的一层）
+            </text>
+
+            <rect
+              class="grp-box"
+              x="64"
+              y="890"
+              width="306"
+              height="96"
+              rx="8"
+            />
+            <text class="grp-label" x="78" y="910">文件系统（仓库内）</text>
+            <text class="node-meta" x="78" y="930">
+              读：plugins.registry.yaml · apps/*/plugin.json · pnpm-lock.yaml
+            </text>
+            <text class="node-meta" x="78" y="950">
+              写：domains/&lt;id&gt; · shells/webshell/src/gen/ 四接缝
+            </text>
+            <text class="node-meta" x="78" y="970">
+              　　　public/plugins/&lt;id&gt;/ · deploy/ · site/
+            </text>
+
+            <rect
+              class="grp-box"
+              x="388"
+              y="890"
+              width="286"
+              height="96"
+              rx="8"
+            />
+            <text class="grp-label" x="402" y="910">
+              子进程（execSync / Bun.spawn）
+            </text>
+            <text class="node-meta" x="402" y="930">
+              pnpm install / publish / --filter &lt;pkg&gt; build|dev · vite
+              build|preview
+            </text>
+            <text class="node-meta" x="402" y="950">
+              npx verdaccio · npx shadcn@latest · gh release download
+            </text>
+            <text class="node-meta" x="402" y="970">
+              git clone --depth 1 · git rev-parse · ★bun run build（CLI
+              bundle）· lsof/ps vs netstat/wmic
+            </text>
+
+            <rect
+              class="grp-box"
+              x="692"
+              y="890"
+              width="212"
+              height="96"
+              rx="8"
+            />
+            <text class="grp-label" x="706" y="910">HTTP（fetch）</text>
+            <text class="node-meta" x="706" y="930">
+              Verdaccio：/-ping · /-user（注册登录）· /-whoami
+            </text>
+            <text class="node-meta" x="706" y="950">
+              包元数据 /&lt;name&gt;/&lt;ver&gt; 与 dist-tags 预检
+            </text>
+            <text class="node-meta" x="706" y="970">
+              dev 端口探测 http://127.0.0.1:&lt;port&gt;/
+            </text>
+
+            <rect
+              class="grp-box"
+              x="920"
+              y="890"
+              width="240"
+              height="96"
+              rx="8"
+            />
+            <text class="grp-label" x="934" y="910">
+              全局状态（系统级，跨检出共享）
+            </text>
+            <text class="node-meta" x="934" y="930">
+              ~/.innate-fe-cli/verdaccio/（config·htpasswd·
+            </text>
+            <text class="node-meta" x="934" y="950">
+              storage·pid·log·auth.json·npmrc）
+            </text>
+            <text class="node-meta" x="934" y="970">
+              ~/.innate-fe-cli.json（feRoot）· ~/.cache/innate-fe-cli/
+            </text>
+
+            <!-- 层间箭头 -->
+            <path class="dep" d="M 88,154 L 88,192" marker-end="url(#arr)" />
+            <text class="arrow-label" x="98" y="180">
+              switch 路由（16 个子命令）
+            </text>
+            <path class="dep" d="M 88,424 L 88,460" marker-end="url(#arr)" />
+            <text class="arrow-label" x="98" y="448">
+              import ×28（含命令间复用：dev→gen→prepare 等）
+            </text>
+            <path class="dep" d="M 88,664 L 88,700" marker-end="url(#arr)" />
+            <text class="arrow-label" x="98" y="688">
+              import ×6 文件（相对路径，非 workspace 协议）
+            </text>
+            <path
+              class="dep-dash"
+              d="M 1080,424 C 1120,560 1120,700 1080,846"
+              marker-end="url(#arr)"
+            />
+            <text class="arrow-label" x="1098" y="640">跨层直达 IO</text>
+            <path
+              class="dep-dash"
+              d="M 962,664 L 962,846"
+              marker-end="url(#arr)"
+            />
+            <text class="arrow-label" x="812" y="836">fs 写产物</text>
+          </svg>
+        </div>
+        <figcaption class="caption">
+          <b>这张图回答：CLI 分几层、依赖朝哪边。</b
+          >四条实线箭头是全部依赖方向（上层 import 下层）；两条虚线是「跨层直达
+          IO」—— 命令层直接 spawn 进程 / fetch（<code>cli.ts</code> 的
+          <code>run()</code>、<code>registry.ts</code> 的
+          <code>ping()</code>/<code>loginOrRegister()</code>、
+          <code>install.ts</code> 的 <code>pnpm install</code>），lib 层的
+          <code>import-static.ts</code>/<code>registry.ts</code>
+          直接写文件系统。 协议层被压在最底：它只校验对象形状，不做任何
+          IO。口径：模块行数为 wc -l 非测试文件；import 计数来自 inventory
+          脚本并逐文件人工核对。
+        </figcaption>
+      </figure>
+
+      <!-- ============================ 图 B ============================ -->
+      <h2>2 · 打包流水线：一次 build，数据从哪来、到哪去</h2>
+      <p class="lead">
+        以 <code>innate-fe-cli gen → prepare → build → assemble</code>（或
+        <code>all</code>）为主线：左列是事实源输入，中列是 CLI 阶段（标注所用
+        lib），右列是落盘产物。<code>pages</code> 是独立的文稿站线，附在底部。
+      </p>
+
+      <figure>
+        <div class="fig-frame">
+          <svg viewBox="0 0 1200 780" role="img" aria-label="打包流水线数据流">
+            <defs>
+              <marker
+                id="arr2"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0,0 L10,5 L0,10 z" fill="#9c4221" />
+              </marker>
+              <marker
+                id="arr3"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M0,0 L10,5 L0,10 z" fill="#8a7c68" />
+              </marker>
+            </defs>
+
+            <text class="col-head" x="48" y="40">输入（事实源）</text>
+            <text class="col-head" x="370" y="40">CLI 阶段（命令 → lib）</text>
+            <text class="col-head" x="880" y="40">产物（落盘）</text>
+
+            <!-- 输入列 -->
+            <rect
+              class="grp-box"
+              x="48"
+              y="58"
+              width="280"
+              height="100"
+              rx="8"
+            />
+            <text class="node-name" x="62" y="80">plugins.registry.yaml</text>
+            <text class="node-meta" x="62" y="100">
+              innate.web-plugin.packaging.v1 · version 1
+            </text>
+            <text class="node-meta" x="62" y="120">
+              profiles.*.domains[{id, from, ★buildCommand}]
+            </text>
+            <text class="node-meta" x="62" y="140">
+              profiles.*.iframes[{id, from, ★buildCommand}] · shell
+            </text>
+
+            <rect
+              class="grp-box"
+              x="48"
+              y="176"
+              width="280"
+              height="76"
+              rx="8"
+            />
+            <text class="node-name" x="62" y="198">apps/*/plugin.json</text>
+            <text class="node-meta" x="62" y="218">
+              innate.plugin.v1 · kind=domain|iframe
+            </text>
+            <text class="node-meta" x="62" y="238">
+              扫描根固定：apps/ + shells/webshell/e2e/fixtures/
+            </text>
+
+            <rect
+              class="grp-box"
+              x="48"
+              y="270"
+              width="280"
+              height="64"
+              rx="8"
+            />
+            <text class="node-name" x="62" y="292">from: 目录</text>
+            <text class="node-meta" x="62" y="312">
+              domain 源码 / iframe 清单的真实位置
+            </text>
+            <text class="node-meta" x="62" y="328">
+              （examples 仓 examples/&lt;id&gt;，相对 repo root）
+            </text>
+
+            <rect
+              class="grp-box"
+              x="48"
+              y="352"
+              width="280"
+              height="56"
+              rx="8"
+            />
+            <text class="node-name" x="62" y="374">
+              --plugin-file（可重复）
+            </text>
+            <text class="node-meta" x="62" y="394">
+              单插件 json/yaml 描述，与 profile 取并集
+            </text>
+
+            <!-- 阶段列 -->
+            <rect
+              class="grp-box"
+              x="370"
+              y="58"
+              width="440"
+              height="104"
+              rx="8"
+              style="stroke: #9c4221; stroke-width: 1.4"
+            />
+            <text class="node-name" x="386" y="80">
+              ① gen · applyProfile（lib/packaging.ts）
+            </text>
+            <text class="node-line" x="386" y="102">
+              from → domains/&lt;id&gt;：symlink 优先，失败兜底 copy +
+              .innate-packaging.json 标记
+            </text>
+            <text class="node-line" x="386" y="122">
+              <tspan class="star">★</tspan>
+              domain 条目的 buildCommand 先在 from
+              源目录执行（runPluginBuildCommand）
+            </text>
+            <text class="node-line" x="386" y="142">
+              pnpm install --no-frozen-lockfile 收敛 workspace（lib/lockfile.ts
+              对账 domains/* importer）
+            </text>
+
+            <rect
+              class="grp-box"
+              x="370"
+              y="180"
+              width="440"
+              height="92"
+              rx="8"
+            />
+            <text class="node-name" x="386" y="202">
+              ② gen · 写接缝（lib/registry.ts）
+            </text>
+            <text class="node-line" x="386" y="224">
+              scanDomains：包名 @innate/domain-* 且有 src/index.ts，pluginOrder
+              排序
+            </text>
+            <text class="node-line" x="386" y="244">
+              渲染 modules.gen.ts / styles.gen.css / site-features.gen.ts /
+              plugins.gen.ts
+            </text>
+            <text class="node-meta" x="386" y="264">
+              staging 写入 + rename 原子替换 · --check 只对账不写盘（exit 1 拦
+              CI）
+            </text>
+
+            <rect
+              class="grp-box"
+              x="370"
+              y="290"
+              width="440"
+              height="92"
+              rx="8"
+              style="stroke: #9c4221; stroke-width: 1.4"
+            />
+            <text class="node-name" x="386" y="312">
+              ③ prepare / dev · 同源静态 iframe（lib/dev-plan +
+              lib/import-static）
+            </text>
+            <text class="node-line" x="386" y="334">
+              <tspan class="star">★</tspan>
+              iframe 条目的 buildCommand 优先；缺省 pnpm --filter &lt;pkg&gt;
+              build
+            </text>
+            <text class="node-line" x="386" y="354">
+              产物校验（index.html / 拒 symlink / 拒逃逸）→ .staging → .trash
+              原子替换
+            </text>
+            <text class="node-meta" x="386" y="374">
+              登记 static-manifests.json，iframeSrc 带 PUBLIC_PATH 前缀 · dev
+              另起本机 URL 的 pnpm dev
+            </text>
+
+            <rect
+              class="grp-box"
+              x="370"
+              y="400"
+              width="440"
+              height="62"
+              rx="8"
+            />
+            <text class="node-name" x="386" y="422">
+              ④ build / preview（commands/cli.ts）
+            </text>
+            <text class="node-line" x="386" y="444">
+              在配置的 shell 目录直接 pnpm exec vite build（绕开 webshell
+              prebuild，防冲掉接缝）
+            </text>
+
+            <rect
+              class="grp-box"
+              x="370"
+              y="480"
+              width="440"
+              height="76"
+              rx="8"
+            />
+            <text class="node-name" x="386" y="502">
+              ⑤ assemble（commands/cli.ts）
+            </text>
+            <text class="node-line" x="386" y="524">
+              deploy/ ← webshell dist + plugins/ +（--bundle-domains）domain
+              dist-standalone
+            </text>
+            <text class="node-meta" x="386" y="544">
+              写 manifest.json（generatedAt · git rev-parse HEAD ·
+              域/静态插件清单）
+            </text>
+
+            <!-- 产物列 -->
+            <rect
+              class="grp-box"
+              x="880"
+              y="58"
+              width="272"
+              height="86"
+              rx="8"
+            />
+            <text class="node-name" x="894" y="80">
+              domains/&lt;id&gt;/ 打包面
+            </text>
+            <text class="node-meta" x="894" y="100">
+              pnpm workspace 成员目录 · 已 gitignore
+            </text>
+            <text class="node-meta" x="894" y="120">
+              入库 pnpm-lock.yaml 不得残留 domains/* importer
+            </text>
+
+            <rect
+              class="grp-box"
+              x="880"
+              y="160"
+              width="272"
+              height="104"
+              rx="8"
+            />
+            <text class="node-name" x="894" y="182">
+              shells/webshell/src/gen/（四接缝）
+            </text>
+            <text class="node-meta" x="894" y="202">
+              modules.gen.ts —— WebDomain[] 聚合 import
+            </text>
+            <text class="node-meta" x="894" y="222">
+              styles.gen.css —— 样式聚合 + @source
+            </text>
+            <text class="node-meta" x="894" y="242">
+              site-features.gen.ts（L1 全 true）· plugins.gen.ts
+            </text>
+
+            <rect
+              class="grp-box"
+              x="880"
+              y="280"
+              width="272"
+              height="86"
+              rx="8"
+            />
+            <text class="node-name" x="894" y="302">
+              public/plugins/&lt;id&gt;/ + static-manifests.json
+            </text>
+            <text class="node-meta" x="894" y="322">
+              iframe 静态产物 · origins=["self"]
+            </text>
+            <text class="node-meta" x="894" y="342">空壳入库只有空壳接缝</text>
+
+            <rect
+              class="grp-box"
+              x="880"
+              y="382"
+              width="272"
+              height="58"
+              rx="8"
+            />
+            <text class="node-name" x="894" y="404">shells/webshell/dist/</text>
+            <text class="node-meta" x="894" y="424">
+              vite 产物 · preview :4173 单端口起
+            </text>
+
+            <rect
+              class="grp-box"
+              x="880"
+              y="456"
+              width="272"
+              height="76"
+              rx="8"
+            />
+            <text class="node-name" x="894" y="478">deploy/ 静态站</text>
+            <text class="node-meta" x="894" y="498">
+              templates/deploy-static-site.yml 直接铺 GitHub Pages
+            </text>
+            <text class="node-meta" x="894" y="518">
+              （本分支新增模板，随 CLI 包 files 发布）
+            </text>
+
+            <!-- 底部独立线：pages -->
+            <rect
+              class="layer-box"
+              x="48"
+              y="576"
+              width="1104"
+              height="112"
+              rx="12"
+              style="stroke-dasharray: 6 4"
+            />
+            <text class="grp-label" x="64" y="600">
+              独立线 · pages pack|deploy（commands/pages.ts —— 与 webshell
+              打包无关）
+            </text>
+            <text class="node-line" x="64" y="626">
+              <tspan class="path">plugin.registry.yaml</tspan>
+              （innate.domain-pages.v1，文稿仓 innate-wip 根）
+            </text>
+            <text class="node-line" x="430" y="626">
+              → shell zip：
+              <tspan class="path">gh release download</tspan>
+              pages-kit（--shell / PAGES_SHELL_ZIP 可覆盖）
+            </text>
+            <text class="node-line" x="866" y="626">
+              →
+              <tspan class="path">lib/zip.ts</tspan>
+              自解压（Windows 无 unzip）
+            </text>
+            <text class="node-line" x="64" y="652">
+              → 叠 markdown（domains[].content → mount/）+ pages/home.md +
+              site.json → 产物
+              <tspan class="path">site/</tspan>
+              （pages.outDir，缺省 site）
+            </text>
+            <text class="node-meta" x="64" y="676">
+              缓存 ~/.cache/innate-fe-cli/pages-kit/ · 远端下载需
+              FE_TEMPLATES_TOKEN / GH_TOKEN · deploy 只提示上传 artifact（真正的
+              Pages 工作流在消费方仓）
+            </text>
+            <path class="dep" d="M 402,616 L 424,616" marker-end="url(#arr2)" />
+            <path class="dep" d="M 838,616 L 860,616" marker-end="url(#arr2)" />
+
+            <!-- 输入 → 阶段 -->
+            <path class="dep" d="M 328,100 L 366,100" marker-end="url(#arr2)" />
+            <path class="dep" d="M 328,296 L 366,296" marker-end="url(#arr2)" />
+            <path class="dep" d="M 328,208 L 366,224" marker-end="url(#arr2)" />
+            <path
+              class="dep-dash"
+              d="M 328,380 L 366,236"
+              marker-end="url(#arr)"
+            />
+            <!-- 阶段链 -->
+            <path class="dep" d="M 590,162 L 590,176" marker-end="url(#arr2)" />
+            <path class="dep" d="M 590,272 L 590,286" marker-end="url(#arr2)" />
+            <path class="dep" d="M 590,382 L 590,396" marker-end="url(#arr2)" />
+            <path class="dep" d="M 590,462 L 590,476" marker-end="url(#arr2)" />
+            <!-- 阶段 → 产物 -->
+            <path class="dep" d="M 810,110 L 876,100" marker-end="url(#arr2)" />
+            <path class="dep" d="M 810,226 L 876,212" marker-end="url(#arr2)" />
+            <path class="dep" d="M 810,336 L 876,322" marker-end="url(#arr2)" />
+            <path class="dep" d="M 810,428 L 876,410" marker-end="url(#arr2)" />
+            <path class="dep" d="M 810,514 L 876,494" marker-end="url(#arr2)" />
+          </svg>
+        </div>
+        <figcaption class="caption">
+          <b>这张图回答：一次打包，数据从哪来、到哪去。</b
+          >红框（★）是本分支新增的 <code>buildCommand</code> 两条执行点—— domain
+          在复制进打包面<b>之前</b>于 from
+          源目录执行（<code>lib/packaging.ts:180</code>），iframe 在 prepare
+          时替代默认构建（<code>commands/prepare.ts:125</code>）。 虚线箭头是
+          <code>--plugin-file</code> 与 profile 的并集关系。所有路径以
+          <code>paths()</code>（<code>src/root.ts</code>）推导，shell 目录可被
+          registry 的 <code>shell:</code> 覆盖。
+        </figcaption>
+      </figure>
+
+      <!-- ============================ 图 C ============================ -->
+      <h2>3 · 私有源分发闭环：CLI 与 @innate/* 包怎么到达消费方</h2>
+      <p class="lead">
+        这是 issue #37（install 链路）的主战场：<code>registry publish</code>
+        把基础仓（含 CLI 自己）发上私有源，<code>install</code>
+        在消费方项目里接上它；<code>fe-root</code> 管全局指针。★
+        标记本分支新增。
+      </p>
+
+      <figure>
+        <div class="fig-frame">
+          <svg viewBox="0 0 1200 760" role="img" aria-label="私有源分发闭环">
+            <defs>
+              <marker
+                id="arr4"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0,0 L10,5 L0,10 z" fill="#9c4221" />
+              </marker>
+            </defs>
+
+            <rect
+              class="layer-box"
+              x="380"
+              y="24"
+              width="440"
+              height="60"
+              rx="12"
+              style="stroke: #9c4221; stroke-width: 1.4"
+            />
+            <text class="layer-title" x="396" y="48">innate-fe-cli</text>
+            <text class="node-meta" x="396" y="70">
+              registry publish · install · fe-root —— 三个命令串成发布→安装闭环
+            </text>
+
+            <!-- 基础仓 -->
+            <rect
+              class="grp-box"
+              x="48"
+              y="128"
+              width="290"
+              height="184"
+              rx="8"
+            />
+            <text class="node-name" x="62" y="150">
+              基础仓 innate-fe（feRoot 指向的树）
+            </text>
+            <text class="node-line" x="62" y="176">
+              <tspan class="path">packages/*</tspan>
+              —— @innate/ui · web-domain
+            </text>
+            <text class="node-meta" x="78" y="194">
+              plugin-protocol · admin-composites …（private 也发）
+            </text>
+            <text class="node-line" x="62" y="220">
+              <tspan class="path">innate-fe-cli/</tspan>
+              —— @innate/innate-fe-cli
+            </text>
+            <text class="node-meta" x="78" y="238">
+              bin/index.js bundle · templates/ · README
+            </text>
+            <text class="node-meta" x="62" y="264">
+              判定标准（isPublishableFeRoot）：
+            </text>
+            <text class="node-meta" x="78" y="282">
+              同时有 plugins.registry.yaml 与 packages/
+            </text>
+            <text class="node-meta" x="62" y="304">
+              —— 消费方仓只有 yaml，不算
+            </text>
+
+            <!-- publish -->
+            <rect
+              class="grp-box"
+              x="380"
+              y="128"
+              width="440"
+              height="184"
+              rx="8"
+              style="stroke: #9c4221; stroke-width: 1.4"
+            />
+            <text class="node-name" x="396" y="150">
+              registry publish（commands/registry.ts · 1207 行）
+            </text>
+            <text class="node-line" x="396" y="176">
+              discoverRootPublishables = packages/* +
+              <tspan class="star">★</tspan>
+              <tspan>CLI 自己</tspan>
+            </text>
+            <text class="node-line" x="396" y="198">
+              <tspan class="star">★</tspan>
+              ensureCliBundle：缺 bin/index.js 先 bun run build（发布 bundle
+              非源码）
+            </text>
+            <text class="node-line" x="396" y="220">
+              topoSortPackages 拓扑序（被依赖者先发，成环报错）
+            </text>
+            <text class="node-line" x="396" y="242">
+              rewriteManifestForPublish：去 private · workspace:→^ver
+            </text>
+            <text class="node-meta" x="412" y="260">
+              · --publish-as @scope 改写 name 与内部依赖（GitHub Packages 场景）
+            </text>
+            <text class="node-line" x="396" y="286">
+              预检 versionExists / latestPublishedVersion：同版本跳过，落后提醒
+            </text>
+            <text class="node-meta" x="396" y="306">
+              临时改写 package.json，finally 还原 · pnpm publish --userconfig
+              隔离
+            </text>
+
+            <!-- 私有源 -->
+            <rect
+              class="grp-box"
+              x="380"
+              y="348"
+              width="440"
+              height="150"
+              rx="8"
+            />
+            <text class="node-name" x="396" y="370">私有源</text>
+            <text class="node-line" x="396" y="394">
+              本地全局 Verdaccio http://127.0.0.1:4873（--port/--host 可改）
+            </text>
+            <text class="node-meta" x="412" y="412">
+              npx verdaccio 按需拉起 · 端口归属探测（lsof/ss vs netstat/wmic）
+            </text>
+            <text class="node-meta" x="412" y="430">
+              认出旧 per-repo 实例 → migrate 搬状态后接管；认不出 → 报错换端口
+            </text>
+            <text class="node-line" x="396" y="456">
+              或 --url 远端私有库（如 GitHub Packages）+ --token / NPM_TOKEN
+            </text>
+            <text class="node-meta" x="412" y="476">
+              HTTP：/-ping · /-user 注册登录 · /-whoami 验 token · 包元数据
+            </text>
+
+            <!-- 全局状态 -->
+            <rect
+              class="grp-box"
+              x="48"
+              y="348"
+              width="290"
+              height="150"
+              rx="8"
+            />
+            <text class="node-name" x="62" y="370">
+              全局状态（系统级，所有检出共享）
+            </text>
+            <text class="node-meta" x="62" y="394">
+              ~/.innate-fe-cli/verdaccio/：config.yaml · htpasswd ·
+            </text>
+            <text class="node-meta" x="62" y="414">
+              storage/ · verdaccio.pid · verdaccio.log · auth.json · npmrc
+            </text>
+            <text class="node-meta" x="62" y="438">
+              ~/.innate-fe-cli.json：feRoot 指针
+            </text>
+            <text class="node-meta" x="62" y="462">
+              ← fe-root show / set &lt;dir&gt; / unset（写指针，避免发错树）
+            </text>
+
+            <!-- 消费方 -->
+            <rect
+              class="grp-box"
+              x="872"
+              y="128"
+              width="292"
+              height="370"
+              rx="8"
+              style="stroke: #9c4221; stroke-width: 1.4"
+            />
+            <text class="node-name" x="886" y="150">
+              消费方项目（install · commands/install.ts · 531 行）
+            </text>
+            <text class="node-line" x="886" y="178">
+              ① resolveFeRoot 定位基础仓（五级优先）：
+            </text>
+            <text class="node-meta" x="902" y="196">
+              --root &gt; INNATE_FE_ROOT &gt; 当前目录所在树 &gt; 配置文件
+            </text>
+            <text class="node-meta" x="902" y="214">
+              （消费方目录→~/.innate-fe-cli.json）&gt; 约定子路径自动发现
+            </text>
+            <text class="node-line" x="886" y="244">
+              ② publishPackages（--no-publish 可跳过）
+            </text>
+            <text class="node-line" x="886" y="270">
+              ③ 写 .npmrc：@innate:registry=… （远端加
+            </text>
+            <text class="node-meta" x="902" y="288">
+              ${NPM_TOKEN} 占位行，token 走环境变量不落盘）
+            </text>
+            <text class="node-line" x="886" y="316">
+              ④ package.json：workspace:→^版本（missing 即报错）
+            </text>
+            <text class="node-line" x="886" y="342">
+              <tspan class="star">★</tspan>
+              ⑤ @innate/innate-fe-cli 写进 devDependencies
+            </text>
+            <text class="node-meta" x="902" y="360">
+              （ensureCliDevDependency，清掉旧无 scope 键 innate-fe-cli）
+            </text>
+            <text class="node-line" x="886" y="390">
+              ⑥ pnpm install（--dev 顺手起 dev）
+            </text>
+            <rect
+              class="grp-box"
+              x="886"
+              y="410"
+              width="264"
+              height="70"
+              rx="8"
+              style="fill: #f5e3d4"
+            />
+            <text class="node-name" x="900" y="434">
+              node_modules/.bin/innate-fe-cli
+            </text>
+            <text class="node-meta" x="900" y="456">
+              消费方从此不依赖基础仓检出——基础仓在哪个目录都与它无关
+            </text>
+
+            <!-- 箭头 -->
+            <path class="dep" d="M 338,190 L 376,190" marker-end="url(#arr4)" />
+            <text class="arrow-label" x="300" y="182" style="font-size: 10px">
+              扫描
+            </text>
+            <path class="dep" d="M 600,312 L 600,344" marker-end="url(#arr4)" />
+            <text class="arrow-label" x="610" y="334">
+              pnpm publish（拓扑序）
+            </text>
+            <path
+              class="dep"
+              d="M 820,420 C 852,420 850,330 868,300"
+              marker-end="url(#arr4)"
+            />
+            <text class="arrow-label" x="812" y="352" style="font-size: 10px">
+              拉取
+            </text>
+            <path
+              class="dep"
+              d="M 570,470 C 500,520 380,540 250,520 C 150,504 120,430 130,316"
+              marker-end="url(#arr4)"
+              style="stroke-dasharray: 5 4"
+            />
+            <text class="arrow-label" x="150" y="530">fe-root 读写指针</text>
+            <path
+              class="dep"
+              d="M 868,445 C 700,620 480,640 340,560 C 220,496 180,420 186,316"
+              marker-end="url(#arr4)"
+              style="stroke-dasharray: 5 4"
+            />
+            <text class="arrow-label" x="430" y="650">
+              闭环：装好的 CLI 又能对新项目跑 install / all —— 分发自举
+            </text>
+          </svg>
+        </div>
+        <figcaption class="caption">
+          <b>这张图回答：CLI 与 @innate/* 包怎么到达消费方。</b
+          >三个红框是本分支改动的核心：<code>registry publish</code> 把 CLI
+          自己列为可发布包
+          （<code>discoverRootPublishables</code>，registry.ts:260）并保证
+          bundle 存在（<code>ensureCliBundle</code>，registry.ts:269）；
+          <code>install</code> 把 CLI 写进消费方
+          devDependencies（<code>ensureCliDevDependency</code>，install.ts:276）；
+          基础仓定位五级优先（<code>resolveFeRoot</code>，install.ts:110）。本地
+          Verdaccio 是<b>全局单实例</b>：状态在
+          <code>~/.innate-fe-cli/verdaccio/</code>，所有 worktree 共用同一份
+          storage / 账号（<code>lib/registry-host.ts</code> 头注）。
+        </figcaption>
+      </figure>
+
+      <!-- ============================ 图 D ============================ -->
+      <h2>4 · 模块清单：每个模块多大、干什么</h2>
+      <p class="lead">
+        行为模块行数（wc -l，非测试文件），条长按全表最大值（registry.ts 1207
+        行）归一。入口与协议包附在表后。
+      </p>
+      <figure>
+        <div class="fig-frame" style="padding: 18px">
+          <table class="mods">
+            <thead>
+              <tr>
+                <th style="width: 220px">模块</th>
+                <th style="width: 230px">规模</th>
+                <th style="width: 64px" class="c">行数</th>
+                <th>职责（读码归纳）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="n">commands/registry.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 100%"></span
+                  ></span>
+                </td>
+                <td class="c">1207</td>
+                <td>
+                  私有源全家桶：Verdaccio
+                  拉起/接管/迁移、拓扑序发布、--publish-as 改写、消费方 .npmrc
+                </td>
+              </tr>
+              <tr>
+                <td class="n">commands/install.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 44%"></span
+                  ></span>
+                </td>
+                <td class="c">531</td>
+                <td>
+                  消费方一键接入：定位基础仓 → 发布 → .npmrc → workspace: 改写 →
+                  CLI 进 devDeps → 安装
+                </td>
+              </tr>
+              <tr>
+                <td class="n">commands/cli.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 43%"></span
+                  ></span>
+                </td>
+                <td class="c">524</td>
+                <td>
+                  scan / build / preview / import / assemble / all 编排，步骤器
+                  + execSync
+                </td>
+              </tr>
+              <tr>
+                <td class="n">commands/gen.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 28%"></span
+                  ></span>
+                </td>
+                <td class="c">342</td>
+                <td>
+                  applyProfile → pnpm install 收敛 → 扫描 → 写 4
+                  接缝；--check/--watch/--plugin-file
+                </td>
+              </tr>
+              <tr>
+                <td class="n">commands/pages.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 23%"></span
+                  ></span>
+                </td>
+                <td class="c">276</td>
+                <td>文稿仓静态站：pages-kit zip + markdown 叠加 → site/</td>
+              </tr>
+              <tr>
+                <td class="n">commands/dev.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 23%"></span
+                  ></span>
+                </td>
+                <td class="c">273</td>
+                <td>
+                  按 planDev 执行：静态 prepare、iframe
+                  进程、gen、起壳；信号量统一清理
+                </td>
+              </tr>
+              <tr>
+                <td class="n">commands/shadcn.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 23%"></span
+                  ></span>
+                </td>
+                <td class="c">272</td>
+                <td>
+                  npx shadcn@latest 包装 + alias 修回相对路径 + 自研文件白名单
+                </td>
+              </tr>
+              <tr>
+                <td class="n">commands/prepare.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 22%"></span
+                  ></span>
+                </td>
+                <td class="c">265</td>
+                <td>
+                  同源静态 iframe：buildCommand 或 pnpm --filter build →
+                  import-static
+                </td>
+              </tr>
+              <tr>
+                <td class="n">commands/fe-root.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 9%"></span
+                  ></span>
+                </td>
+                <td class="c">106</td>
+                <td>show / set / unset 全局 feRoot 指针</td>
+              </tr>
+              <tr>
+                <td class="n">commands/verify-flags.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill" style="width: 6%"></span
+                  ></span>
+                </td>
+                <td class="c">77</td>
+                <td>
+                  动态 import site-features.gen.ts，对账 packed / overlay /
+                  打包面
+                </td>
+              </tr>
+              <tr>
+                <td class="n">lib/registry.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 40%"></span
+                  ></span>
+                </td>
+                <td class="c">480</td>
+                <td>
+                  domain 扫描（@innate/domain-* 约定）与 4 个生成文件的渲染 /
+                  对账
+                </td>
+              </tr>
+              <tr>
+                <td class="n">lib/dev-plan.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 26%"></span
+                  ></span>
+                </td>
+                <td class="c">314</td>
+                <td>
+                  dev / prepare 的纯规划（prepare-static / start-iframe / gen /
+                  start-webshell）
+                </td>
+              </tr>
+              <tr>
+                <td class="n">lib/packaging.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 24%"></span
+                  ></span>
+                </td>
+                <td class="c">290</td>
+                <td>
+                  yaml→协议校验；applyProfile / materializeDomain（symlink
+                  优先）★buildCommand
+                </td>
+              </tr>
+              <tr>
+                <td class="n">lib/registry-host.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 22%"></span
+                  ></span>
+                </td>
+                <td class="c">262</td>
+                <td>全局 Verdaccio 状态目录 + 跨平台端口归属探测 / 进程管理</td>
+              </tr>
+              <tr>
+                <td class="n">lib/import-static.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 20%"></span
+                  ></span>
+                </td>
+                <td class="c">242</td>
+                <td>
+                  静态产物安全导入：校验 + staging + .trash 原子替换；远端源需
+                  --trust-source
+                </td>
+              </tr>
+              <tr>
+                <td class="n">lib/catalog.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 18%"></span
+                  ></span>
+                </td>
+                <td class="c">217</td>
+                <td>
+                  plugin.json 扫描（apps/ + e2e fixtures）、from:
+                  加载、运行期清单转换
+                </td>
+              </tr>
+              <tr>
+                <td class="n">lib/zip.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 16%"></span
+                  ></span>
+                </td>
+                <td class="c">195</td>
+                <td>
+                  纯 Node zlib 的 zip 写（store）/
+                  读（store+deflate），拒路径逃逸
+                </td>
+              </tr>
+              <tr>
+                <td class="n">lib/pages-registry.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 13%"></span
+                  ></span>
+                </td>
+                <td class="c">154</td>
+                <td>innate.domain-pages.v1 文稿登记解析与 site manifest</td>
+              </tr>
+              <tr>
+                <td class="n">lib/plugin-files.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 9%"></span
+                  ></span>
+                </td>
+                <td class="c">114</td>
+                <td>
+                  --plugin-file 描述文件解析（复用协议校验器），同 id 后写覆盖
+                </td>
+              </tr>
+              <tr>
+                <td class="n">lib/lockfile.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 5%"></span
+                  ></span>
+                </td>
+                <td class="c">62</td>
+                <td>多 YAML 文档 lockfile 的 importers ↔ domains/ 集合比对</td>
+              </tr>
+              <tr>
+                <td class="n">lib/verify-flags.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 5%"></span
+                  ></span>
+                </td>
+                <td class="c">60</td>
+                <td>聚合 packed plugin ids；diffFlags 纯对账</td>
+              </tr>
+              <tr>
+                <td class="n">lib/fe-root-config.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 4%"></span
+                  ></span>
+                </td>
+                <td class="c">48</td>
+                <td>~/.innate-fe-cli.json 读 / 写 / 删键（保留其他键）</td>
+              </tr>
+              <tr>
+                <td class="n">lib/overlay.ts</td>
+                <td>
+                  <span class="bench-track"
+                    ><span class="bench-fill dim" style="width: 1.5%"></span
+                  ></span>
+                </td>
+                <td class="c">14</td>
+                <td>壳内 overlay 解析的纯函数副本（CLI 不 import 壳）</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="caption" style="border-top: none; margin-top: 12px">
+            入口与协议包：<code>src/index.ts</code> 87（路由）·
+            <code>src/root.ts</code> 78（根探测/paths）·
+            <code>bin/index.js</code> 194（bun build 产物）· 协议包
+            <code>packages/plugin-protocol</code> 698 行 = plugin 346 +
+            packaging 231 + index 57 + nav 52 + util 12。 深色条 =
+            命令层，浅色条 = lib 层。测试 2726
+            行与源码同目录旁置（*.test.ts），CLI 自带 bun test。
+          </p>
+        </div>
+        <figcaption class="caption">
+          <b>这张表回答：每个模块多大、干什么。</b>规模悬殊值得注意：<code
+            >commands/registry.ts</code
+          >
+          一个文件占命令层的 31%，因为它同时装着纯函数（渲染配置 / 改写 manifest
+          / 拓扑排序）与进程编排（拉起 Verdaccio / publish）——是后续拆分的候选。
+        </figcaption>
+      </figure>
+
+      <!-- ============================ 本分支新增 ============================ -->
+      <h2>5 · 本分支新增的三项能力（issue #37 语境）</h2>
+      <div class="cards">
+        <div class="card">
+          <h4>① registry publish 发布 CLI 自己</h4>
+          <p>
+            可发布集合 = <code>packages/*</code> ∪ 仓根
+            <code>innate-fe-cli/</code>；发布的是
+            <code>bin/index.js</code> bundle（缺了先
+            <code>bun run build</code>），不是 TS 源码。消费方装了它才有
+            <code>innate-fe-cli</code> 命令。
+          </p>
+          <span class="ev"
+            >commands/registry.ts:260 discoverRootPublishables · :269
+            ensureCliBundle · :56 CLI_PACKAGE_NAME</span
+          >
+        </div>
+        <div class="card">
+          <h4>② install 把 CLI 写进消费方 devDependencies</h4>
+          <p>
+            <code>@innate/innate-fe-cli@^ver</code> 随发布写入（--publish-as
+            时用改写后的名字），顺带清掉旧的无 scope 键
+            <code>innate-fe-cli</code>；幂等，键序稳定。
+          </p>
+          <span class="ev"
+            >commands/install.ts:276 ensureCliDevDependency · :269
+            LEGACY_CLI_PACKAGE_NAME · :489-497 调用点</span
+          >
+        </div>
+        <div class="card">
+          <h4>③ profile 条目支持 buildCommand</h4>
+          <p>
+            domain / iframe 选条目可声明构建命令：domain
+            在复制进打包面<b>前</b>于 from 目录执行；iframe 在 prepare
+            时替代默认 <code>pnpm --filter build</code>。字段由协议包校验保留。
+          </p>
+          <span class="ev"
+            >plugin-protocol/src/packaging.ts:16-39 DomainSelect/IframeSelect ·
+            lib/packaging.ts:180 · commands/prepare.ts:125 ·
+            lib/dev-plan.ts:180</span
+          >
+        </div>
+      </div>
+
+      <!-- ============================ 观察 ============================ -->
+      <h2>6 · 读码观察（图之外的事实）</h2>
+      <div class="obs">
+        <ul>
+          <li>
+            <b>协议依赖不走 workspace。</b>CLI 对
+            <code>plugin-protocol</code> 是 6 个文件的<b>相对路径 import</b>（如
+            <code>lib/packaging.ts:38</code> 的
+            <code>../../../packages/plugin-protocol/src/index.ts</code
+            >），package.json 里也没有该依赖——bun build 时整体打进
+            bundle，所以独立 bin 能跑；代价是 IDE / tsc 对包边界的感知弱于
+            workspace 协议。
+          </li>
+          <li>
+            <b>注释引用的协议文档已不存在。</b
+            ><code>lib/packaging.ts</code>、<code>lib/registry.ts</code>、<code
+              >lib/plugin-files.ts</code
+            >
+            头注都指向
+            <code>docs/specs/v1/innate.web-plugin.packaging.v1.md</code>，但
+            <code>docs/specs/</code>
+            目录已随旧文档归档删除——协议的事实源实际只剩
+            <code>packages/plugin-protocol</code> 源码本身。
+          </li>
+          <li>
+            <b>bin/index.js 是生成物但未 gitignore。</b>它是
+            <code>bun build src/index.ts</code> 的 minify 产物（194
+            行压缩行），入库且随包发布（<code>files: ["bin", ...]</code
+            >）；源码改动后须重跑 build 才会同步。
+          </li>
+          <li>
+            <b>全局单例是设计决定，不是巧合。</b>Verdaccio 状态、feRoot
+            指针都在系统级目录（<code>~/.innate-fe-cli/</code>），注释明确写着「所有检出共用」——多
+            worktree 并行开发时发布身份由 <code>fe-root set</code> 固定，<code
+              >resolveFeRoot</code
+            >
+            把「当前所在树」排在配置文件之前，优先发人正在改的那棵。
+          </li>
+          <li>
+            <b>计划 / 执行分离贯穿 dev 与 prepare。</b
+            ><code>lib/dev-plan.ts</code> 只产出计划（可
+            <code>--dry-run</code> 零副作用打印），spawn 全部留在命令层——这也是
+            lib 层能保持 2452 行里近七成有旁置测试的原因。
+          </li>
+        </ul>
+      </div>
+
+      <footer>
+        innate-fe-cli 架构图 · arch-diagram 技能产出 · 2026-11-02 · 分支
+        qdriven/innate-fe-cli-install-error<br />
+        清点：inventory 脚本 + 人工通读（index.ts / 10 命令 / 13 lib /
+        plugin-protocol / plugins.registry.yaml / package.json）· 行数 wc -l
+        逐文件复核<br />
+        渲染验证：headless Chrome 截图逐屏肉眼复核（无 CDN 依赖，离线可开）·
+        对应 GitHub issue #37 第 3 条
+      </footer>
+    </div>
+  </body>
+</html>

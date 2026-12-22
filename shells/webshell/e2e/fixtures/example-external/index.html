@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Example External Plugin</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        padding: 2rem;
+        margin: 0;
+      }
+      h1 {
+        font-size: 1.2rem;
+      }
+      #status {
+        color: #888;
+        font-size: 0.9rem;
+      }
+      #status.ready {
+        color: #16a34a;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Example External Plugin</h1>
+    <p id="status">bridge: waiting…</p>
+    <script>
+      // innate.web-plugin.v1 插件侧消息桥：向宿主发 hello，等待 shell:ack。
+      // 夹具的 targetOrigin 用 '*'（宿主端口不定）；真实插件应显式传宿主 origin，
+      // 宿主侧（shell）始终校验 event.origin 且绝不用 '*'（协议安全模型）。
+      parent.postMessage(
+        { source: "innate-plugin", v: 1, channel: "shell:hello" },
+        "*"
+      )
+      window.addEventListener("message", function (e) {
+        if (
+          e.data &&
+          e.data.source === "innate-shell" &&
+          e.data.channel === "shell:ack"
+        ) {
+          var el = document.getElementById("status")
+          el.textContent = "bridge: ready"
+          el.classList.add("ready")
+        }
+      })
+    </script>
+  </body>
+</html>

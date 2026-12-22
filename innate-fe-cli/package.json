@@ -1,0 +1,30 @@
+{
+  "name": "@innate/innate-fe-cli",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Innate FE packaging CLI: profile gen, flag verify, static import, assemble",
+  "bin": {
+    "innate-fe-cli": "bin/index.js"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "README.md"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "bun src/index.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "build": "bun -e \"try{require('fs').mkdirSync('bin',{recursive:true})}catch(e){}\" && bun build src/index.ts --outdir bin --target bun --minify && bun -e \"try{require('fs').chmodSync('bin/index.js',0o755)}catch(e){}\"",
+    "build:exe": "bun -e \"try{require('fs').mkdirSync('../bin',{recursive:true})}catch(e){}\" && bun build src/index.ts --compile --outfile ../bin/innate-fe-cli",
+    "build:exe:mac": "bun -e \"try{require('fs').mkdirSync('../bin',{recursive:true})}catch(e){}\" && bun build src/index.ts --compile --target bun-darwin-arm64 --outfile ../bin/innate-fe-cli-darwin-arm64",
+    "build:exe:linux": "bun -e \"try{require('fs').mkdirSync('../bin',{recursive:true})}catch(e){}\" && bun build src/index.ts --compile --target bun-linux-x64 --outfile ../bin/innate-fe-cli-linux-x64",
+    "build:exe:win": "bun -e \"try{require('fs').mkdirSync('../bin',{recursive:true})}catch(e){}\" && bun build src/index.ts --compile --target bun-windows-x64 --outfile ../bin/innate-fe-cli.exe",
+    "build:all": "bun run build && bun run build:exe"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.7.2"
+  }
+}

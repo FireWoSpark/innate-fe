@@ -1,0 +1,25 @@
+/* admin-demo —— 管理端示例（admin-tanstack / admin-nextjs）共享品牌覆盖。
+   不是 data-theme 全量主题：叠加在 default（tokens.css :root / .dark）之上，
+   消灭两个 app 各自复制的青绿 primary / chart / radius 覆盖。
+   若某处已挂 data-theme（edu 等），全量主题的选择器特异性更高，会盖过本文件。 */
+
+:root {
+  --primary: oklch(0.511 0.096 186.391);
+  --primary-foreground: oklch(0.984 0.014 180.72);
+  --chart-1: oklch(0.855 0.138 181.071);
+  --chart-2: oklch(0.704 0.14 182.503);
+  --chart-3: oklch(0.6 0.118 184.704);
+  --chart-4: oklch(0.511 0.096 186.391);
+  --chart-5: oklch(0.437 0.078 188.216);
+  --radius: 0.45rem;
+}
+
+.dark {
+  --primary: oklch(0.437 0.078 188.216);
+  --primary-foreground: oklch(0.984 0.014 180.72);
+  --chart-1: oklch(0.855 0.138 181.071);
+  --chart-2: oklch(0.704 0.14 182.503);
+  --chart-3: oklch(0.6 0.118 184.704);
+  --chart-4: oklch(0.511 0.096 186.391);
+  --chart-5: oklch(0.437 0.078 188.216);
+}

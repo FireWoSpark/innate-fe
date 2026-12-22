@@ -1,0 +1,20 @@
+# @innate/ai-ui — LLM index
+
+AI 工作台的 L2 组合件：外框、Dock、工具面板、输入框、起手页等。纯界面——不带路由、运行时和数据；组件保持纯展示，交互经回调交给调用方。
+
+## Components
+
+- **WorkspaceFrame** `@innate/ai-ui` — AI 工作台外框：画布 + 左栏 + 内容区 + 可选面板 + 右栏。不带断点，内容由各视图自定。 [intent=shell] data-slot=workspace-frame,workspace-content,workspace-panel-slot
+- **Dock** `@innate/ai-ui` — 竖排图标栏，左栏导航、右栏工具共用；tooltip、激活态、角标、分组细线。不带路由。 [intent=navigation] data-slot=dock,dock-leading,dock-items,dock-trailing,dock-item,dock-badge as=[nav|aside] tooltipSide=[left|right]
+- **ToolPanel** `@innate/ai-ui` — 内容区和右栏之间的可选面板：头部 + 可滚动主体 + 展开 / 关闭。 [intent=shell] data-slot=tool-panel,tool-panel-header,tool-panel-icon,tool-panel-body
+- **ModulePage** `@innate/ai-ui` — 单面板的视图页（页头 + 可滚动内容区）；页头可单用 ModuleHeader。 [intent=shell] data-slot=module-header,module-header-icon,module-page,module-page-content
+- **Composer** `@innate/ai-ui` — 对话输入框：包 PromptInput，补发送对象、模型选择、附加块和操作按钮。 [intent=ai] data-slot=composer,composer-action status=[ready|submitted|streaming|error] requires=@innate/ui
+- **PromptLauncher** `@innate/ai-ui` — 空会话时的起手页：一句话主张 + 提示卡 + 底部快捷入口（PromptLink）。 [intent=ai] data-slot=prompt-launcher,prompt-card,prompt-card-icon,prompt-launcher-footer,prompt-link
+- **AgentPicker** `@innate/ai-ui` — 选执行目标的原生下拉：发给谁、由谁执行。 [intent=form] data-slot=agent-picker
+- **StatusBadge** `@innate/ai-ui` — 带语义色的状态徽章；statusToneClass 供图标片、状态点复用。 [intent=data] data-slot=status-badge tone=[neutral|accent|success|warning|danger|info]
+- **WorkBrief** `@innate/ai-ui` — 开工前的澄清卡：问题 + 可直接点的建议回答。 [intent=ai] data-slot=work-brief,work-brief-suggestion
+- **useEscape** `@innate/ai-ui` — Esc 关闭当前面板并把焦点还给触发按钮；已处理过的 Esc 不接。 [intent=hook]
+
+## Relation to L1
+
+建立在 `@innate/ui` 的 AI Elements（PromptInput、Conversation、Message、Persona、Artifact）之上；清单见 `@innate/ui/docs/llms.txt`。分层：D0 token → L1 → L2 → 插件页。

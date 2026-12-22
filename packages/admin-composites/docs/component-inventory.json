@@ -1,0 +1,5336 @@
+{
+  "version": 2,
+  "generatedFrom": [
+    "packages/ui/src/metadata.json",
+    "packages/admin-composites/src/metadata.json",
+    "packages/ai-ui/src/metadata.json",
+    "packages/scene-specs/data/scenes.json"
+  ],
+  "layers": {
+    "L1": {
+      "package": "@innate/ui",
+      "components": [
+        {
+          "id": "accordion",
+          "name": "Accordion",
+          "intent": "disclosure",
+          "description": "垂直折叠面板组，展示分节内容。",
+          "dataSlots": [
+            "accordion"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "面板头焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "collapsible",
+              "description": "节展开/折叠",
+              "keys": [
+                "Enter",
+                "Space"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ],
+          "agentActions": [
+            "expand",
+            "collapse",
+            "toggle"
+          ]
+        },
+        {
+          "id": "alert",
+          "name": "Alert",
+          "intent": "feedback",
+          "description": "页内状态提示条（info/success/warning/destructive）。",
+          "dataSlots": [
+            "alert"
+          ],
+          "variants": {
+            "variant": [
+              "default",
+              "destructive"
+            ]
+          },
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "alert-dialog",
+          "name": "AlertDialog",
+          "intent": "dialog",
+          "description": "需确认的模态对话框，阻断式操作（删除/危险）。",
+          "dataSlots": [
+            "alert-dialog"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "模态确认浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "modal-focus-trap",
+              "description": "焦点陷阱与还原",
+              "keys": [
+                "Tab",
+                "Shift+Tab"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close"
+          ]
+        },
+        {
+          "id": "aspect-ratio",
+          "name": "AspectRatio",
+          "intent": "layout",
+          "description": "固定宽高比容器。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "autocomplete",
+          "name": "Autocomplete",
+          "intent": "input",
+          "description": "带建议列表的输入框（远程/本地过滤）。",
+          "dataSlots": [
+            "autocomplete-trigger",
+            "autocomplete-popup",
+            "autocomplete-list",
+            "autocomplete-item"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "建议列表浮层",
+              "keys": [
+                "Escape",
+                "ArrowDown",
+                "ArrowUp"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "typeahead",
+              "description": "输入过滤/首字母跳转",
+              "keys": [
+                "printable chars"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "roving-focus",
+              "description": "建议项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close",
+            "setValue",
+            "clear"
+          ]
+        },
+        {
+          "id": "attachment",
+          "name": "Attachment",
+          "intent": "ai",
+          "description": "AI 对话附件芯片/上传展示。",
+          "dataSlots": [
+            "attachment"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "avatar",
+          "name": "Avatar",
+          "intent": "identity",
+          "description": "用户/实体头像与占位。",
+          "dataSlots": [
+            "avatar"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "badge",
+          "name": "Badge",
+          "intent": "display",
+          "description": "状态/计数小标签。",
+          "dataSlots": [],
+          "variants": {
+            "variant": [
+              "default",
+              "secondary",
+              "outline",
+              "destructive"
+            ]
+          },
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "breadcrumb",
+          "name": "Breadcrumb",
+          "intent": "navigation",
+          "description": "层级路径导航。",
+          "dataSlots": [
+            "breadcrumb"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "bubble",
+          "name": "Bubble",
+          "intent": "ai",
+          "description": "对话气泡容器。",
+          "dataSlots": [
+            "bubble"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "button",
+          "name": "Button",
+          "intent": "action",
+          "description": "主操作按钮；状态走 CVA variant，图标 lucide + data-icon。",
+          "dataSlots": [
+            "button"
+          ],
+          "variants": {
+            "variant": [
+              "default",
+              "outline",
+              "secondary",
+              "ghost",
+              "destructive",
+              "link"
+            ],
+            "size": [
+              "default",
+              "sm",
+              "lg",
+              "icon",
+              "icon-xs",
+              "icon-sm",
+              "icon-lg"
+            ]
+          },
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "press",
+              "description": "按下反馈与 disabled",
+              "keys": [
+                "Enter",
+                "Space"
+              ],
+              "source": "native"
+            }
+          ],
+          "agentActions": [
+            "click"
+          ]
+        },
+        {
+          "id": "button-group",
+          "name": "ButtonGroup",
+          "intent": "action",
+          "description": "并排按钮组（工具栏/分段操作）。",
+          "dataSlots": [
+            "button-group"
+          ],
+          "variants": {},
+          "requires": [
+            "button"
+          ],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "组内按钮焦点循环",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "select"
+          ]
+        },
+        {
+          "id": "calendar",
+          "name": "Calendar",
+          "intent": "input",
+          "description": "日期选择日历。",
+          "dataSlots": [
+            "calendar"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "日期格焦点移动",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight",
+                "ArrowUp",
+                "ArrowDown",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "typeahead",
+              "description": "日期首字母跳转",
+              "keys": [
+                "printable chars"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "selectDate",
+            "setValue"
+          ]
+        },
+        {
+          "id": "card",
+          "name": "Card",
+          "intent": "container",
+          "description": "内容卡片容器（Header/Title/Description/Content）。",
+          "dataSlots": [
+            "card"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "carousel",
+          "name": "Carousel",
+          "intent": "display",
+          "description": "横向轮播。",
+          "dataSlots": [
+            "carousel"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "幻灯焦点/滚动",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight"
+              ],
+              "source": "base-ui"
+            }
+          ]
+        },
+        {
+          "id": "chart",
+          "name": "Chart",
+          "intent": "data",
+          "description": "Recharts 封装图表容器与 tooltip/legend。",
+          "dataSlots": [
+            "chart"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "command",
+          "name": "Command",
+          "intent": "input",
+          "description": "命令面板（cmdk）：搜索+快捷指令。",
+          "dataSlots": [
+            "command"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "typeahead",
+              "description": "命令过滤",
+              "keys": [
+                "printable chars"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "roving-focus",
+              "description": "命令项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "popup",
+              "description": "CommandDialog 浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close",
+            "execute"
+          ]
+        },
+        {
+          "id": "checkbox",
+          "name": "Checkbox",
+          "intent": "input",
+          "description": "复选框。",
+          "dataSlots": [
+            "checkbox"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "press",
+              "description": "勾选切换",
+              "keys": [
+                "Space"
+              ],
+              "source": "native"
+            }
+          ],
+          "agentActions": [
+            "toggle"
+          ]
+        },
+        {
+          "id": "checkbox-group",
+          "name": "CheckboxGroup",
+          "intent": "input",
+          "description": "复选框组（共享 label/校验）。",
+          "dataSlots": [
+            "checkbox-group"
+          ],
+          "variants": {},
+          "requires": [
+            "checkbox"
+          ],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "组内焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "toggle"
+          ]
+        },
+        {
+          "id": "code-block",
+          "name": "CodeBlock",
+          "intent": "display",
+          "description": "带高亮的代码块。",
+          "dataSlots": [
+            "code-block"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "collapsible",
+          "name": "Collapsible",
+          "intent": "disclosure",
+          "description": "单块折叠/展开。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "collapsible",
+              "description": "展开/折叠",
+              "keys": [
+                "Enter",
+                "Space"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ],
+          "agentActions": [
+            "toggle"
+          ]
+        },
+        {
+          "id": "combobox",
+          "name": "Combobox",
+          "intent": "input",
+          "description": "可搜索下拉选择。",
+          "dataSlots": [
+            "combobox-trigger",
+            "combobox-content",
+            "combobox-list",
+            "combobox-item"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "选项浮层",
+              "keys": [
+                "Escape",
+                "ArrowDown",
+                "ArrowUp"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "typeahead",
+              "description": "输入过滤",
+              "keys": [
+                "printable chars"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "roving-focus",
+              "description": "选项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close",
+            "setValue",
+            "clear"
+          ]
+        },
+        {
+          "id": "context-menu",
+          "name": "ContextMenu",
+          "intent": "menu",
+          "description": "右键上下文菜单。",
+          "dataSlots": [
+            "context-menu-content",
+            "context-menu-item"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "右键浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "typeahead",
+              "description": "菜单首字母跳转",
+              "keys": [
+                "printable chars"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "roving-focus",
+              "description": "菜单项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close",
+            "select"
+          ]
+        },
+        {
+          "id": "dialog",
+          "name": "Dialog",
+          "intent": "dialog",
+          "description": "模态对话框（表单/详情浮层）。",
+          "dataSlots": [
+            "dialog"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "锚定浮层 + portal + Esc 关闭",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "modal-focus-trap",
+              "description": "焦点陷阱与还原",
+              "keys": [
+                "Tab",
+                "Shift+Tab"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close"
+          ]
+        },
+        {
+          "id": "direction",
+          "name": "Direction",
+          "intent": "layout",
+          "description": "RTL/LTR 方向 Provider。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "domain-page-layout",
+          "name": "DomainPageLayout",
+          "intent": "layout",
+          "description": "插件二级导航两栏页布局（L1 布局 primitive）。",
+          "dataSlots": [
+            "domain-page-content"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "drawer",
+          "name": "Drawer",
+          "intent": "dialog",
+          "description": "底部/侧边抽屉浮层。",
+          "dataSlots": [
+            "drawer"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "抽屉浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "modal-focus-trap",
+              "description": "模态抽屉焦点陷阱",
+              "keys": [
+                "Tab",
+                "Shift+Tab"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close"
+          ]
+        },
+        {
+          "id": "dropdown-menu",
+          "name": "DropdownMenu",
+          "intent": "menu",
+          "description": "下拉菜单。",
+          "dataSlots": [
+            "dropdown-menu"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "下拉浮层",
+              "keys": [
+                "Escape",
+                "ArrowDown"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "typeahead",
+              "description": "菜单首字母跳转",
+              "keys": [
+                "printable chars"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "roving-focus",
+              "description": "菜单项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close",
+            "select"
+          ]
+        },
+        {
+          "id": "empty",
+          "name": "Empty",
+          "intent": "feedback",
+          "description": "空状态占位（图标+文案+动作）。",
+          "dataSlots": [
+            "empty"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "intent": "form",
+          "description": "表单字段包装（label/error/description）。",
+          "dataSlots": [
+            "field"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "fieldset",
+          "name": "Fieldset",
+          "intent": "form",
+          "description": "表单字段分组。",
+          "dataSlots": [
+            "fieldset"
+          ],
+          "variants": {},
+          "requires": [
+            "field"
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "form",
+          "name": "Form",
+          "intent": "form",
+          "description": "react-hook-form 集成表单。",
+          "dataSlots": [
+            "form-item",
+            "form-label",
+            "form-message"
+          ],
+          "variants": {},
+          "requires": [
+            "field"
+          ],
+          "behaviors": [],
+          "agentActions": [
+            "submit",
+            "reset"
+          ]
+        },
+        {
+          "id": "hover-card",
+          "name": "HoverCard",
+          "intent": "dialog",
+          "description": "悬停触发的预览卡。",
+          "dataSlots": [
+            "hover-card"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "悬停预览浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close"
+          ]
+        },
+        {
+          "id": "input",
+          "name": "Input",
+          "intent": "input",
+          "description": "单行文本输入。",
+          "dataSlots": [
+            "input"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "edit",
+              "description": "文本/值编辑与清空（input、textarea、select 值）",
+              "keys": [
+                "printable chars",
+                "Backspace",
+                "Delete"
+              ],
+              "source": "native",
+              "dataAttrs": [
+                "data-uncontrolled",
+                "value"
+              ]
+            }
+          ],
+          "agentActions": [
+            "setValue",
+            "clear"
+          ]
+        },
+        {
+          "id": "input-group",
+          "name": "InputGroup",
+          "intent": "input",
+          "description": "带前后缀的输入组合。",
+          "dataSlots": [
+            "input-group"
+          ],
+          "variants": {},
+          "requires": [
+            "input"
+          ],
+          "behaviors": []
+        },
+        {
+          "id": "input-otp",
+          "name": "InputOTP",
+          "intent": "input",
+          "description": "验证码分格输入。",
+          "dataSlots": [
+            "input-otp"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "分格焦点移动",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "setValue"
+          ]
+        },
+        {
+          "id": "item",
+          "name": "Item",
+          "intent": "display",
+          "description": "列表项通用行（图标+标题+动作）。",
+          "dataSlots": [
+            "item"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "kbd",
+          "name": "Kbd",
+          "intent": "display",
+          "description": "键盘按键展示。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "label",
+          "name": "Label",
+          "intent": "form",
+          "description": "表单标签。",
+          "dataSlots": [
+            "label"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "marker",
+          "name": "Marker",
+          "intent": "ai",
+          "description": "AI 引用/标注标记。",
+          "dataSlots": [
+            "marker-icon",
+            "marker-content"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "menubar",
+          "name": "Menubar",
+          "intent": "menu",
+          "description": "顶栏级联菜单。",
+          "dataSlots": [
+            "menubar"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "子菜单浮层",
+              "keys": [
+                "Escape",
+                "ArrowDown"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "typeahead",
+              "description": "菜单首字母跳转",
+              "keys": [
+                "printable chars"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "roving-focus",
+              "description": "菜单项焦点循环",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close",
+            "select"
+          ]
+        },
+        {
+          "id": "meter",
+          "name": "Meter",
+          "intent": "data",
+          "description": "度量条（容量/配额）。",
+          "dataSlots": [
+            "meter"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "message",
+          "name": "Message",
+          "intent": "ai",
+          "description": "AI 消息行（角色/内容/操作）。",
+          "dataSlots": [
+            "message"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "message-scroller",
+          "name": "MessageScroller",
+          "intent": "ai",
+          "description": "消息列表滚动容器（自动吸底）。",
+          "dataSlots": [
+            "message-scroller"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "navigation-menu",
+          "name": "NavigationMenu",
+          "intent": "navigation",
+          "description": "主导航菜单（含 mega 面板能力）。",
+          "dataSlots": [
+            "navigation-menu"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "内容面板浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "roving-focus",
+              "description": "触发器焦点循环",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            }
+          ]
+        },
+        {
+          "id": "number-field",
+          "name": "NumberField",
+          "intent": "input",
+          "description": "数字输入（步进/格式化）。",
+          "dataSlots": [
+            "number-field"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "步进焦点",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "increment",
+            "decrement",
+            "setValue"
+          ]
+        },
+        {
+          "id": "native-select",
+          "name": "NativeSelect",
+          "intent": "input",
+          "description": "原生 select 封装。",
+          "dataSlots": [
+            "native-select"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "edit",
+              "description": "文本/值编辑与清空（input、textarea、select 值）",
+              "keys": [
+                "printable chars",
+                "Backspace",
+                "Delete"
+              ],
+              "source": "native",
+              "dataAttrs": [
+                "data-uncontrolled",
+                "value"
+              ]
+            }
+          ],
+          "agentActions": [
+            "setValue"
+          ]
+        },
+        {
+          "id": "pagination",
+          "name": "Pagination",
+          "intent": "navigation",
+          "description": "分页控件。",
+          "dataSlots": [
+            "pagination"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "页码焦点循环",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "goToPage",
+            "next",
+            "previous"
+          ]
+        },
+        {
+          "id": "popover",
+          "name": "Popover",
+          "intent": "dialog",
+          "description": "锚定浮层（非模态）。",
+          "dataSlots": [
+            "popover"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "锚定非模态浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close"
+          ]
+        },
+        {
+          "id": "progress",
+          "name": "Progress",
+          "intent": "data",
+          "description": "进度条。",
+          "dataSlots": [
+            "progress"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "questionnaire",
+          "name": "Questionnaire",
+          "intent": "ai",
+          "description": "AI 问卷/结构化提问块。",
+          "dataSlots": [
+            "questionnaire"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "选项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown"
+              ],
+              "source": "base-ui"
+            }
+          ]
+        },
+        {
+          "id": "radio-group",
+          "name": "RadioGroup",
+          "intent": "input",
+          "description": "单选组。",
+          "dataSlots": [
+            "radio-group"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "单选焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown",
+                "ArrowLeft",
+                "ArrowRight"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "selection",
+              "description": "选中态",
+              "keys": [
+                "Space",
+                "Enter"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-checked"
+              ]
+            }
+          ],
+          "agentActions": [
+            "select"
+          ]
+        },
+        {
+          "id": "resizable",
+          "name": "Resizable",
+          "intent": "layout",
+          "description": "可拖拽分栏。",
+          "dataSlots": [
+            "resizable-panel-group",
+            "resizable-panel",
+            "resizable-handle"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "分栏把手焦点",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight",
+                "ArrowUp",
+                "ArrowDown"
+              ],
+              "source": "base-ui"
+            }
+          ]
+        },
+        {
+          "id": "scroll-area",
+          "name": "ScrollArea",
+          "intent": "layout",
+          "description": "自定义滚动区域。",
+          "dataSlots": [
+            "scroll-area"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "select",
+          "name": "Select",
+          "intent": "input",
+          "description": "下拉选择。",
+          "dataSlots": [
+            "select-trigger",
+            "select-content",
+            "select-item",
+            "select-value"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "选项浮层",
+              "keys": [
+                "Escape",
+                "ArrowDown",
+                "ArrowUp"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "typeahead",
+              "description": "首字母跳转选项",
+              "keys": [
+                "printable chars"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "roving-focus",
+              "description": "选项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close",
+            "setValue"
+          ]
+        },
+        {
+          "id": "separator",
+          "name": "Separator",
+          "intent": "layout",
+          "description": "分隔线。",
+          "dataSlots": [
+            "separator"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "sheet",
+          "name": "Sheet",
+          "intent": "dialog",
+          "description": "侧边抽屉面板（详情/筛选）。",
+          "dataSlots": [
+            "sheet"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "侧边抽屉浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            },
+            {
+              "name": "modal-focus-trap",
+              "description": "模态 Sheet 焦点陷阱",
+              "keys": [
+                "Tab",
+                "Shift+Tab"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "open",
+            "close"
+          ]
+        },
+        {
+          "id": "sidebar",
+          "name": "Sidebar",
+          "intent": "navigation",
+          "description": "管理面侧栏体系（Provider/Trigger/Inset/Menu…）。",
+          "dataSlots": [
+            "sidebar",
+            "sidebar-inset",
+            "sidebar-trigger",
+            "sidebar-menu",
+            "sidebar-content",
+            "sidebar-header"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "sidebar-collapse",
+              "description": "折叠/展开与移动端 drawer",
+              "source": "innate",
+              "dataAttrs": [
+                "data-collapsible",
+                "data-state"
+              ]
+            },
+            {
+              "name": "roving-focus",
+              "description": "菜单项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "collapse",
+            "expand",
+            "toggle"
+          ]
+        },
+        {
+          "id": "tabs",
+          "name": "Tabs",
+          "intent": "navigation",
+          "description": "选项卡（规范/例子等双视图切换）。",
+          "dataSlots": [
+            "tabs",
+            "tabs-list",
+            "tabs-trigger",
+            "tabs-content"
+          ],
+          "variants": {
+            "variant": [
+              "default",
+              "line"
+            ]
+          },
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "Tab 触发器焦点循环",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "selection",
+              "description": "选中面板切换",
+              "keys": [
+                "Enter",
+                "Space"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-selected",
+                "data-active"
+              ]
+            }
+          ],
+          "agentActions": [
+            "select"
+          ]
+        },
+        {
+          "id": "skeleton",
+          "name": "Skeleton",
+          "intent": "feedback",
+          "description": "加载骨架屏。",
+          "dataSlots": [
+            "skeleton"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "slider",
+          "name": "Slider",
+          "intent": "input",
+          "description": "滑块。",
+          "dataSlots": [
+            "slider"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "滑块焦点与步进",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight",
+                "ArrowUp",
+                "ArrowDown",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "selection",
+              "description": "拖拽取值",
+              "keys": [
+                "Space"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-active"
+              ]
+            }
+          ],
+          "agentActions": [
+            "setValue"
+          ]
+        },
+        {
+          "id": "sonner",
+          "name": "Toaster",
+          "intent": "feedback",
+          "description": "Toast 通知（sonner）。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "toast-queue",
+              "description": "Toast 队列与自动关闭",
+              "source": "innate"
+            }
+          ],
+          "agentActions": [
+            "dismiss",
+            "dismissAll"
+          ]
+        },
+        {
+          "id": "spinner",
+          "name": "Spinner",
+          "intent": "feedback",
+          "description": "加载指示器。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "switch",
+          "name": "Switch",
+          "intent": "input",
+          "description": "开关。",
+          "dataSlots": [
+            "switch"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "press",
+              "description": "开关切换",
+              "keys": [
+                "Space"
+              ],
+              "source": "native"
+            }
+          ],
+          "agentActions": [
+            "toggle"
+          ]
+        },
+        {
+          "id": "table",
+          "name": "Table",
+          "intent": "data",
+          "description": "数据表格（表头 sticky 已由 D0 提供）。",
+          "dataSlots": [
+            "table",
+            "table-container",
+            "table-header",
+            "table-row",
+            "table-cell"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "textarea",
+          "name": "Textarea",
+          "intent": "input",
+          "description": "多行文本输入。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "edit",
+              "description": "文本/值编辑与清空（input、textarea、select 值）",
+              "keys": [
+                "printable chars",
+                "Backspace",
+                "Delete"
+              ],
+              "source": "native",
+              "dataAttrs": [
+                "data-uncontrolled",
+                "value"
+              ]
+            }
+          ],
+          "agentActions": [
+            "setValue"
+          ]
+        },
+        {
+          "id": "theme-provider",
+          "name": "ThemeProvider",
+          "intent": "theme",
+          "description": "明暗/主题变体 Provider（next-themes 封装）。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "theme-selector",
+          "name": "ThemeSelector",
+          "intent": "theme",
+          "description": "主题切换选择器。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [
+            "theme-provider"
+          ],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "主题菜单浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "locale-provider",
+          "name": "LocaleProvider",
+          "intent": "i18n",
+          "description": "多语言 Provider。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "locale-selector",
+          "name": "LocaleSelector",
+          "intent": "i18n",
+          "description": "语言切换选择器。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [
+            "locale-provider"
+          ],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "语言菜单浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "toggle",
+          "name": "Toggle",
+          "intent": "action",
+          "description": "开关式按钮（工具栏）。",
+          "dataSlots": [
+            "toggle"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "press",
+              "description": "开关式按钮按下态",
+              "keys": [
+                "Enter",
+                "Space"
+              ],
+              "source": "native"
+            }
+          ],
+          "agentActions": [
+            "toggle"
+          ]
+        },
+        {
+          "id": "toggle-group",
+          "name": "ToggleGroup",
+          "intent": "action",
+          "description": "互斥/多选开关组。",
+          "dataSlots": [
+            "toggle-group"
+          ],
+          "variants": {},
+          "requires": [
+            "toggle"
+          ],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "组内焦点循环",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "selection",
+              "description": "互斥/多选",
+              "keys": [
+                "Enter",
+                "Space"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-pressed"
+              ]
+            }
+          ],
+          "agentActions": [
+            "select"
+          ]
+        },
+        {
+          "id": "tooltip",
+          "name": "Tooltip",
+          "intent": "feedback",
+          "description": "提示气泡。",
+          "dataSlots": [
+            "tooltip"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "popup",
+              "description": "提示浮层",
+              "keys": [
+                "Escape"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ],
+          "agentActions": [
+            "show",
+            "hide"
+          ]
+        },
+        {
+          "id": "toolbar",
+          "name": "Toolbar",
+          "intent": "action",
+          "description": "工具栏容器。",
+          "dataSlots": [
+            "toolbar"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "工具栏焦点循环",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "focus"
+          ]
+        },
+        {
+          "id": "trace",
+          "name": "Trace",
+          "intent": "ai",
+          "description": "Agent 执行轨迹展示。",
+          "dataSlots": [
+            "trace"
+          ],
+          "variants": {},
+          "requires": [],
+          "behaviors": [
+            {
+              "name": "collapsible",
+              "description": "轨迹节折叠",
+              "keys": [
+                "Enter",
+                "Space"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "use-mobile",
+          "name": "useMobile",
+          "intent": "hook",
+          "description": "移动端断点 hook。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "highlighter",
+          "name": "highlightCode",
+          "intent": "utility",
+          "description": "代码高亮工具（shiki）。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        },
+        {
+          "id": "cn",
+          "name": "cn",
+          "intent": "utility",
+          "description": "类名合并（clsx + tailwind-merge）。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [],
+          "behaviors": []
+        }
+      ],
+      "aiElements": [
+        {
+          "id": "artifact",
+          "name": "Artifact",
+          "intent": "ai",
+          "description": "产物卡：对话或面板里的一件交付物（文档、标注、文件）。"
+        },
+        {
+          "id": "chain-of-thought",
+          "name": "ChainOfThought",
+          "intent": "ai",
+          "description": "思维链展示。"
+        },
+        {
+          "id": "chat",
+          "name": "Chat",
+          "intent": "ai",
+          "description": "对话主界面组合。"
+        },
+        {
+          "id": "checkpoint",
+          "name": "Checkpoint",
+          "intent": "ai",
+          "description": "对话检查点/回退。"
+        },
+        {
+          "id": "confirmation",
+          "name": "Confirmation",
+          "intent": "ai",
+          "description": "操作确认块。"
+        },
+        {
+          "id": "context",
+          "name": "Context",
+          "intent": "ai",
+          "description": "上下文展示块。"
+        },
+        {
+          "id": "file-tree",
+          "name": "FileTree",
+          "intent": "ai",
+          "description": "文件树。"
+        },
+        {
+          "id": "inline-citation",
+          "name": "InlineCitation",
+          "intent": "ai",
+          "description": "行内引用。"
+        },
+        {
+          "id": "model-selector",
+          "name": "ModelSelector",
+          "intent": "ai",
+          "description": "模型选择器。"
+        },
+        {
+          "id": "persona",
+          "name": "Persona",
+          "intent": "ai",
+          "description": "Agent / Team 的身份头像，按色调区分；附 personaToneFor / personaToneClass。"
+        },
+        {
+          "id": "plan",
+          "name": "Plan",
+          "intent": "ai",
+          "description": "执行计划展示。"
+        },
+        {
+          "id": "prompt-input",
+          "name": "PromptInput",
+          "intent": "ai",
+          "description": "提示词输入区。"
+        },
+        {
+          "id": "queue",
+          "name": "Queue",
+          "intent": "ai",
+          "description": "消息队列展示。"
+        },
+        {
+          "id": "reasoning",
+          "name": "Reasoning",
+          "intent": "ai",
+          "description": "推理过程折叠展示。"
+        },
+        {
+          "id": "sources",
+          "name": "Sources",
+          "intent": "ai",
+          "description": "来源列表。"
+        },
+        {
+          "id": "stack-trace",
+          "name": "StackTrace",
+          "intent": "ai",
+          "description": "堆栈/错误轨迹。"
+        },
+        {
+          "id": "subagent",
+          "name": "Subagent",
+          "intent": "ai",
+          "description": "子代理状态块。"
+        },
+        {
+          "id": "suggestion",
+          "name": "Suggestion",
+          "intent": "ai",
+          "description": "建议芯片。"
+        },
+        {
+          "id": "task",
+          "name": "Task",
+          "intent": "ai",
+          "description": "任务卡片。"
+        },
+        {
+          "id": "terminal",
+          "name": "Terminal",
+          "intent": "ai",
+          "description": "终端输出块。"
+        },
+        {
+          "id": "test-results",
+          "name": "TestResults",
+          "intent": "ai",
+          "description": "测试结果展示。"
+        },
+        {
+          "id": "tool",
+          "name": "Tool",
+          "intent": "ai",
+          "description": "工具调用展示。"
+        }
+      ]
+    },
+    "L2": {
+      "package": "@innate/admin-composites",
+      "components": [
+        {
+          "id": "page-container",
+          "name": "PageContainer",
+          "intent": "layout",
+          "description": "列表/详情页骨架容器（标题+内容区）。与 DomainPageLayout 职责不同，勿混用。",
+          "dataSlots": [
+            "page-container"
+          ],
+          "variants": {},
+          "requires": []
+        },
+        {
+          "id": "spec-page-shell",
+          "name": "SpecPageShell",
+          "intent": "shell",
+          "description": "管理面整页壳：SidebarProvider + header/sidebar 插槽 + 内容区。两 admin 唯一壳实现。",
+          "dataSlots": [
+            "spec-page-content"
+          ],
+          "variants": {
+            "contentWidth": [
+              "default",
+              "wide"
+            ]
+          },
+          "requires": [
+            "@innate/ui/sidebar"
+          ]
+        },
+        {
+          "id": "section-cards",
+          "name": "SectionCards",
+          "intent": "data",
+          "description": "仪表盘 KPI 卡片组。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [
+            "@innate/ui/card"
+          ]
+        },
+        {
+          "id": "chart-area-interactive",
+          "name": "ChartAreaInteractive",
+          "intent": "data",
+          "description": "可交互面积图（演示）。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [
+            "@innate/ui/chart"
+          ]
+        },
+        {
+          "id": "data-table",
+          "name": "DataTable",
+          "intent": "data",
+          "description": "TanStack Table 演示封装。",
+          "dataSlots": [
+            "table"
+          ],
+          "variants": {},
+          "requires": [
+            "@innate/ui/table"
+          ]
+        },
+        {
+          "id": "dynamic-ssr",
+          "name": "dynamicSSR",
+          "intent": "utility",
+          "description": "SSR 安全动态导入辅助。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": []
+        },
+        {
+          "id": "markdown-content",
+          "name": "MarkdownContent",
+          "intent": "display",
+          "description": "场景规范 mini markdown 渲染（heading/paragraph/list/code）。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": []
+        },
+        {
+          "id": "nav-secondary",
+          "name": "NavSecondary",
+          "intent": "navigation",
+          "description": "侧栏次级导航；pathname 与 renderLink 由 app 注入（路由无关）。",
+          "dataSlots": [
+            "sidebar-menu"
+          ],
+          "variants": {},
+          "requires": [
+            "@innate/ui/sidebar"
+          ],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "菜单项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown"
+              ],
+              "source": "base-ui"
+            }
+          ],
+          "agentActions": [
+            "navigate"
+          ]
+        },
+        {
+          "id": "nav-specific-scenes",
+          "name": "NavSpecificScenes",
+          "intent": "navigation",
+          "description": "分区场景导航；支持 section 折叠；路由适配同 NavSecondary。",
+          "dataSlots": [
+            "sidebar-menu"
+          ],
+          "variants": {
+            "collapsibleSections": [
+              "true",
+              "false"
+            ]
+          },
+          "requires": [
+            "@innate/ui/sidebar"
+          ],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "菜单项焦点循环",
+              "keys": [
+                "ArrowUp",
+                "ArrowDown"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "collapsible",
+              "description": "section 折叠（collapsibleSections=true）",
+              "keys": [
+                "Enter",
+                "Space"
+              ],
+              "source": "innate",
+              "dataAttrs": [
+                "data-open"
+              ]
+            }
+          ],
+          "agentActions": [
+            "navigate",
+            "toggleSection"
+          ]
+        },
+        {
+          "id": "site-header",
+          "name": "SiteHeader",
+          "intent": "shell",
+          "description": "管理面顶栏：触发器+标题+ThemeSelector+文档/扩展位。",
+          "dataSlots": [
+            "site-header"
+          ],
+          "variants": {},
+          "requires": [
+            "@innate/ui/sidebar"
+          ]
+        },
+        {
+          "id": "scene-spec-example-tabs",
+          "name": "SceneSpecExampleTabs",
+          "intent": "scene",
+          "description": "基准 Demo 双 Tab：规范 + 例子。",
+          "dataSlots": [
+            "tabs"
+          ],
+          "variants": {
+            "defaultValue": [
+              "example",
+              "spec"
+            ]
+          },
+          "requires": [
+            "@innate/ui/tabs"
+          ],
+          "behaviors": [
+            {
+              "name": "roving-focus",
+              "description": "Tab 触发器焦点循环",
+              "keys": [
+                "ArrowLeft",
+                "ArrowRight",
+                "Home",
+                "End"
+              ],
+              "source": "base-ui"
+            },
+            {
+              "name": "selection",
+              "description": "规范/例子面板切换",
+              "keys": [
+                "Enter",
+                "Space"
+              ],
+              "source": "base-ui",
+              "dataAttrs": [
+                "data-active"
+              ]
+            }
+          ],
+          "agentActions": [
+            "selectTab"
+          ]
+        },
+        {
+          "id": "pattern-scene-page-body",
+          "name": "PatternScenePageBody",
+          "intent": "scene",
+          "description": "7 个基准 Pattern 页体：注入 specContent + example。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": [
+            "scene-spec-example-tabs",
+            "markdown-content"
+          ]
+        }
+      ]
+    },
+    "L2-ai": {
+      "package": "@innate/ai-ui",
+      "components": [
+        {
+          "id": "workspace-frame",
+          "name": "WorkspaceFrame",
+          "intent": "shell",
+          "description": "AI 工作台外框：画布 + 左栏 + 内容区 + 可选面板 + 右栏。不带断点，内容由各视图自定。",
+          "dataSlots": [
+            "workspace-frame",
+            "workspace-content",
+            "workspace-panel-slot"
+          ],
+          "variants": {},
+          "requires": []
+        },
+        {
+          "id": "dock",
+          "name": "Dock",
+          "intent": "navigation",
+          "description": "竖排图标栏，左栏导航、右栏工具共用；tooltip、激活态、角标、分组细线。不带路由。",
+          "dataSlots": [
+            "dock",
+            "dock-leading",
+            "dock-items",
+            "dock-trailing",
+            "dock-item",
+            "dock-badge"
+          ],
+          "variants": {
+            "as": [
+              "nav",
+              "aside"
+            ],
+            "tooltipSide": [
+              "left",
+              "right"
+            ]
+          },
+          "requires": []
+        },
+        {
+          "id": "tool-panel",
+          "name": "ToolPanel",
+          "intent": "shell",
+          "description": "内容区和右栏之间的可选面板：头部 + 可滚动主体 + 展开 / 关闭。",
+          "dataSlots": [
+            "tool-panel",
+            "tool-panel-header",
+            "tool-panel-icon",
+            "tool-panel-body"
+          ],
+          "variants": {},
+          "requires": []
+        },
+        {
+          "id": "module-page",
+          "name": "ModulePage",
+          "intent": "shell",
+          "description": "单面板的视图页（页头 + 可滚动内容区）；页头可单用 ModuleHeader。",
+          "dataSlots": [
+            "module-header",
+            "module-header-icon",
+            "module-page",
+            "module-page-content"
+          ],
+          "variants": {},
+          "requires": []
+        },
+        {
+          "id": "composer",
+          "name": "Composer",
+          "intent": "ai",
+          "description": "对话输入框：包 PromptInput，补发送对象、模型选择、附加块和操作按钮。",
+          "dataSlots": [
+            "composer",
+            "composer-action"
+          ],
+          "variants": {
+            "status": [
+              "ready",
+              "submitted",
+              "streaming",
+              "error"
+            ]
+          },
+          "requires": [
+            "@innate/ui"
+          ]
+        },
+        {
+          "id": "prompt-launcher",
+          "name": "PromptLauncher",
+          "intent": "ai",
+          "description": "空会话时的起手页：一句话主张 + 提示卡 + 底部快捷入口（PromptLink）。",
+          "dataSlots": [
+            "prompt-launcher",
+            "prompt-card",
+            "prompt-card-icon",
+            "prompt-launcher-footer",
+            "prompt-link"
+          ],
+          "variants": {},
+          "requires": []
+        },
+        {
+          "id": "agent-picker",
+          "name": "AgentPicker",
+          "intent": "form",
+          "description": "选执行目标的原生下拉：发给谁、由谁执行。",
+          "dataSlots": [
+            "agent-picker"
+          ],
+          "variants": {},
+          "requires": []
+        },
+        {
+          "id": "status-badge",
+          "name": "StatusBadge",
+          "intent": "data",
+          "description": "带语义色的状态徽章；statusToneClass 供图标片、状态点复用。",
+          "dataSlots": [
+            "status-badge"
+          ],
+          "variants": {
+            "tone": [
+              "neutral",
+              "accent",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "requires": []
+        },
+        {
+          "id": "work-brief",
+          "name": "WorkBrief",
+          "intent": "ai",
+          "description": "开工前的澄清卡：问题 + 可直接点的建议回答。",
+          "dataSlots": [
+            "work-brief",
+            "work-brief-suggestion"
+          ],
+          "variants": {},
+          "requires": []
+        },
+        {
+          "id": "use-escape",
+          "name": "useEscape",
+          "intent": "hook",
+          "description": "Esc 关闭当前面板并把焦点还给触发按钮；已处理过的 Esc 不接。",
+          "dataSlots": [],
+          "variants": {},
+          "requires": []
+        }
+      ]
+    }
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_accordion",
+        "description": "[L1] 垂直折叠面板组，展示分节内容。 行为: roving-focus, collapsible。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "expand",
+                "collapse",
+                "toggle"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "accordion",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "disclosure",
+        "dataSlots": [
+          "accordion"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown",
+              "Home",
+              "End"
+            ]
+          },
+          {
+            "name": "collapsible",
+            "source": "base-ui",
+            "keys": [
+              "Enter",
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "expand",
+          "collapse",
+          "toggle"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          },
+          {
+            "name": "collapsible",
+            "runtimeModule": "@base-ui/react/collapsible + accordion"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_alert-dialog",
+        "description": "[L1] 需确认的模态对话框，阻断式操作（删除/危险）。 行为: popup, modal-focus-trap。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "alert-dialog",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "dialog",
+        "dataSlots": [
+          "alert-dialog"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape"
+            ]
+          },
+          {
+            "name": "modal-focus-trap",
+            "source": "base-ui",
+            "keys": [
+              "Tab",
+              "Shift+Tab"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "modal-focus-trap",
+            "runtimeModule": "@base-ui/react/dialog (modal)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_autocomplete",
+        "description": "[L1] 带建议列表的输入框（远程/本地过滤）。 行为: popup, typeahead, roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close",
+                "setValue",
+                "clear"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "autocomplete",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "autocomplete-trigger",
+          "autocomplete-popup",
+          "autocomplete-list",
+          "autocomplete-item"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape",
+              "ArrowDown",
+              "ArrowUp"
+            ]
+          },
+          {
+            "name": "typeahead",
+            "source": "base-ui",
+            "keys": [
+              "printable chars"
+            ]
+          },
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown",
+              "Home",
+              "End"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close",
+          "setValue",
+          "clear"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "typeahead",
+            "runtimeModule": "@base-ui/react (typeahead)"
+          },
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_button",
+        "description": "[L1] 主操作按钮；状态走 CVA variant，图标 lucide + data-icon。 行为: press。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "click"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "button",
+              "description": "组件标识"
+            },
+            "variant": {
+              "type": "string",
+              "enum": [
+                "default",
+                "outline",
+                "secondary",
+                "ghost",
+                "destructive",
+                "link"
+              ],
+              "description": "CVA variant: variant"
+            },
+            "size": {
+              "type": "string",
+              "enum": [
+                "default",
+                "sm",
+                "lg",
+                "icon",
+                "icon-xs",
+                "icon-sm",
+                "icon-lg"
+              ],
+              "description": "CVA variant: size"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "action",
+        "dataSlots": [
+          "button"
+        ],
+        "behaviors": [
+          {
+            "name": "press",
+            "source": "native",
+            "keys": [
+              "Enter",
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "click"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "press",
+            "runtimeModule": "native button/input + CVA active: styles"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_button-group",
+        "description": "[L1] 并排按钮组（工具栏/分段操作）。 行为: roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "select"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "button-group",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "action",
+        "dataSlots": [
+          "button-group"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight"
+            ]
+          }
+        ],
+        "agentActions": [
+          "select"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_calendar",
+        "description": "[L1] 日期选择日历。 行为: roving-focus, typeahead。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "selectDate",
+                "setValue"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "calendar",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "calendar"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight",
+              "ArrowUp",
+              "ArrowDown",
+              "Home",
+              "End"
+            ]
+          },
+          {
+            "name": "typeahead",
+            "source": "base-ui",
+            "keys": [
+              "printable chars"
+            ]
+          }
+        ],
+        "agentActions": [
+          "selectDate",
+          "setValue"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          },
+          {
+            "name": "typeahead",
+            "runtimeModule": "@base-ui/react (typeahead)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_command",
+        "description": "[L1] 命令面板（cmdk）：搜索+快捷指令。 行为: typeahead, roving-focus, popup。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close",
+                "execute"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "command",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "command"
+        ],
+        "behaviors": [
+          {
+            "name": "typeahead",
+            "source": "base-ui",
+            "keys": [
+              "printable chars"
+            ]
+          },
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown"
+            ]
+          },
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close",
+          "execute"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "typeahead",
+            "runtimeModule": "@base-ui/react (typeahead)"
+          },
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          },
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_checkbox",
+        "description": "[L1] 复选框。 行为: press。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "toggle"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "checkbox",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "checkbox"
+        ],
+        "behaviors": [
+          {
+            "name": "press",
+            "source": "native",
+            "keys": [
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "toggle"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "press",
+            "runtimeModule": "native button/input + CVA active: styles"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_checkbox-group",
+        "description": "[L1] 复选框组（共享 label/校验）。 行为: roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "toggle"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "checkbox-group",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "checkbox-group"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown"
+            ]
+          }
+        ],
+        "agentActions": [
+          "toggle"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_collapsible",
+        "description": "[L1] 单块折叠/展开。 行为: collapsible。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "toggle"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "collapsible",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "disclosure",
+        "dataSlots": [],
+        "behaviors": [
+          {
+            "name": "collapsible",
+            "source": "base-ui",
+            "keys": [
+              "Enter",
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "toggle"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "collapsible",
+            "runtimeModule": "@base-ui/react/collapsible + accordion"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_combobox",
+        "description": "[L1] 可搜索下拉选择。 行为: popup, typeahead, roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close",
+                "setValue",
+                "clear"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "combobox",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "combobox-trigger",
+          "combobox-content",
+          "combobox-list",
+          "combobox-item"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape",
+              "ArrowDown",
+              "ArrowUp"
+            ]
+          },
+          {
+            "name": "typeahead",
+            "source": "base-ui",
+            "keys": [
+              "printable chars"
+            ]
+          },
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown",
+              "Home",
+              "End"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close",
+          "setValue",
+          "clear"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "typeahead",
+            "runtimeModule": "@base-ui/react (typeahead)"
+          },
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_context-menu",
+        "description": "[L1] 右键上下文菜单。 行为: popup, typeahead, roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close",
+                "select"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "context-menu",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "menu",
+        "dataSlots": [
+          "context-menu-content",
+          "context-menu-item"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape"
+            ]
+          },
+          {
+            "name": "typeahead",
+            "source": "base-ui",
+            "keys": [
+              "printable chars"
+            ]
+          },
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown",
+              "Home",
+              "End"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close",
+          "select"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "typeahead",
+            "runtimeModule": "@base-ui/react (typeahead)"
+          },
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_dialog",
+        "description": "[L1] 模态对话框（表单/详情浮层）。 行为: popup, modal-focus-trap。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "dialog",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "dialog",
+        "dataSlots": [
+          "dialog"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape"
+            ]
+          },
+          {
+            "name": "modal-focus-trap",
+            "source": "base-ui",
+            "keys": [
+              "Tab",
+              "Shift+Tab"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "modal-focus-trap",
+            "runtimeModule": "@base-ui/react/dialog (modal)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_drawer",
+        "description": "[L1] 底部/侧边抽屉浮层。 行为: popup, modal-focus-trap。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "drawer",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "dialog",
+        "dataSlots": [
+          "drawer"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape"
+            ]
+          },
+          {
+            "name": "modal-focus-trap",
+            "source": "base-ui",
+            "keys": [
+              "Tab",
+              "Shift+Tab"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "modal-focus-trap",
+            "runtimeModule": "@base-ui/react/dialog (modal)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_dropdown-menu",
+        "description": "[L1] 下拉菜单。 行为: popup, typeahead, roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close",
+                "select"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "dropdown-menu",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "menu",
+        "dataSlots": [
+          "dropdown-menu"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape",
+              "ArrowDown"
+            ]
+          },
+          {
+            "name": "typeahead",
+            "source": "base-ui",
+            "keys": [
+              "printable chars"
+            ]
+          },
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown",
+              "Home",
+              "End"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close",
+          "select"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "typeahead",
+            "runtimeModule": "@base-ui/react (typeahead)"
+          },
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_form",
+        "description": "[L1] react-hook-form 集成表单。 行为: 无。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "submit",
+                "reset"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "form",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "form",
+        "dataSlots": [
+          "form-item",
+          "form-label",
+          "form-message"
+        ],
+        "behaviors": [],
+        "agentActions": [
+          "submit",
+          "reset"
+        ],
+        "behaviorRuntime": []
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_hover-card",
+        "description": "[L1] 悬停触发的预览卡。 行为: popup。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "hover-card",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "dialog",
+        "dataSlots": [
+          "hover-card"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_input",
+        "description": "[L1] 单行文本输入。 行为: edit。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setValue",
+                "clear"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "input",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "input"
+        ],
+        "behaviors": [
+          {
+            "name": "edit",
+            "source": "native",
+            "keys": [
+              "printable chars",
+              "Backspace",
+              "Delete"
+            ]
+          }
+        ],
+        "agentActions": [
+          "setValue",
+          "clear"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "edit",
+            "runtimeModule": "native input/textarea + controlled value"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_input-otp",
+        "description": "[L1] 验证码分格输入。 行为: roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setValue"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "input-otp",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "input-otp"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight",
+              "Home",
+              "End"
+            ]
+          }
+        ],
+        "agentActions": [
+          "setValue"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_menubar",
+        "description": "[L1] 顶栏级联菜单。 行为: popup, typeahead, roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close",
+                "select"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "menubar",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "menu",
+        "dataSlots": [
+          "menubar"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape",
+              "ArrowDown"
+            ]
+          },
+          {
+            "name": "typeahead",
+            "source": "base-ui",
+            "keys": [
+              "printable chars"
+            ]
+          },
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight",
+              "Home",
+              "End"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close",
+          "select"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "typeahead",
+            "runtimeModule": "@base-ui/react (typeahead)"
+          },
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_number-field",
+        "description": "[L1] 数字输入（步进/格式化）。 行为: roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "increment",
+                "decrement",
+                "setValue"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "number-field",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "number-field"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown"
+            ]
+          }
+        ],
+        "agentActions": [
+          "increment",
+          "decrement",
+          "setValue"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_native-select",
+        "description": "[L1] 原生 select 封装。 行为: edit。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setValue"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "native-select",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "native-select"
+        ],
+        "behaviors": [
+          {
+            "name": "edit",
+            "source": "native",
+            "keys": [
+              "printable chars",
+              "Backspace",
+              "Delete"
+            ]
+          }
+        ],
+        "agentActions": [
+          "setValue"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "edit",
+            "runtimeModule": "native input/textarea + controlled value"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_pagination",
+        "description": "[L1] 分页控件。 行为: roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "goToPage",
+                "next",
+                "previous"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "pagination",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "navigation",
+        "dataSlots": [
+          "pagination"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight"
+            ]
+          }
+        ],
+        "agentActions": [
+          "goToPage",
+          "next",
+          "previous"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_popover",
+        "description": "[L1] 锚定浮层（非模态）。 行为: popup。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "popover",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "dialog",
+        "dataSlots": [
+          "popover"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_radio-group",
+        "description": "[L1] 单选组。 行为: roving-focus, selection。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "select"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "radio-group",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "radio-group"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown",
+              "ArrowLeft",
+              "ArrowRight"
+            ]
+          },
+          {
+            "name": "selection",
+            "source": "base-ui",
+            "keys": [
+              "Space",
+              "Enter"
+            ]
+          }
+        ],
+        "agentActions": [
+          "select"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          },
+          {
+            "name": "selection",
+            "runtimeModule": "@base-ui/react (selection group)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_select",
+        "description": "[L1] 下拉选择。 行为: popup, typeahead, roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close",
+                "setValue"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "select",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "select-trigger",
+          "select-content",
+          "select-item",
+          "select-value"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape",
+              "ArrowDown",
+              "ArrowUp"
+            ]
+          },
+          {
+            "name": "typeahead",
+            "source": "base-ui",
+            "keys": [
+              "printable chars"
+            ]
+          },
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown",
+              "Home",
+              "End"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close",
+          "setValue"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "typeahead",
+            "runtimeModule": "@base-ui/react (typeahead)"
+          },
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_sheet",
+        "description": "[L1] 侧边抽屉面板（详情/筛选）。 行为: popup, modal-focus-trap。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "sheet",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "dialog",
+        "dataSlots": [
+          "sheet"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape"
+            ]
+          },
+          {
+            "name": "modal-focus-trap",
+            "source": "base-ui",
+            "keys": [
+              "Tab",
+              "Shift+Tab"
+            ]
+          }
+        ],
+        "agentActions": [
+          "open",
+          "close"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          },
+          {
+            "name": "modal-focus-trap",
+            "runtimeModule": "@base-ui/react/dialog (modal)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_sidebar",
+        "description": "[L1] 管理面侧栏体系（Provider/Trigger/Inset/Menu…）。 行为: sidebar-collapse, roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "collapse",
+                "expand",
+                "toggle"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "sidebar",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "navigation",
+        "dataSlots": [
+          "sidebar",
+          "sidebar-inset",
+          "sidebar-trigger",
+          "sidebar-menu",
+          "sidebar-content",
+          "sidebar-header"
+        ],
+        "behaviors": [
+          {
+            "name": "sidebar-collapse",
+            "source": "innate",
+            "keys": []
+          },
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown"
+            ]
+          }
+        ],
+        "agentActions": [
+          "collapse",
+          "expand",
+          "toggle"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "sidebar-collapse",
+            "runtimeModule": "@innate/ui/sidebar (SidebarProvider)"
+          },
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_tabs",
+        "description": "[L1] 选项卡（规范/例子等双视图切换）。 行为: roving-focus, selection。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "select"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "tabs",
+              "description": "组件标识"
+            },
+            "variant": {
+              "type": "string",
+              "enum": [
+                "default",
+                "line"
+              ],
+              "description": "CVA variant: variant"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "navigation",
+        "dataSlots": [
+          "tabs",
+          "tabs-list",
+          "tabs-trigger",
+          "tabs-content"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight",
+              "Home",
+              "End"
+            ]
+          },
+          {
+            "name": "selection",
+            "source": "base-ui",
+            "keys": [
+              "Enter",
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "select"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          },
+          {
+            "name": "selection",
+            "runtimeModule": "@base-ui/react (selection group)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_slider",
+        "description": "[L1] 滑块。 行为: roving-focus, selection。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setValue"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "slider",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "slider"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight",
+              "ArrowUp",
+              "ArrowDown",
+              "Home",
+              "End"
+            ]
+          },
+          {
+            "name": "selection",
+            "source": "base-ui",
+            "keys": [
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "setValue"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          },
+          {
+            "name": "selection",
+            "runtimeModule": "@base-ui/react (selection group)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_sonner",
+        "description": "[L1] Toast 通知（sonner）。 行为: toast-queue。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "dismiss",
+                "dismissAll"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "sonner",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "feedback",
+        "dataSlots": [],
+        "behaviors": [
+          {
+            "name": "toast-queue",
+            "source": "innate",
+            "keys": []
+          }
+        ],
+        "agentActions": [
+          "dismiss",
+          "dismissAll"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "toast-queue",
+            "runtimeModule": "sonner (Toaster)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_switch",
+        "description": "[L1] 开关。 行为: press。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "toggle"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "switch",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [
+          "switch"
+        ],
+        "behaviors": [
+          {
+            "name": "press",
+            "source": "native",
+            "keys": [
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "toggle"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "press",
+            "runtimeModule": "native button/input + CVA active: styles"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_textarea",
+        "description": "[L1] 多行文本输入。 行为: edit。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setValue"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "textarea",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "input",
+        "dataSlots": [],
+        "behaviors": [
+          {
+            "name": "edit",
+            "source": "native",
+            "keys": [
+              "printable chars",
+              "Backspace",
+              "Delete"
+            ]
+          }
+        ],
+        "agentActions": [
+          "setValue"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "edit",
+            "runtimeModule": "native input/textarea + controlled value"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_toggle",
+        "description": "[L1] 开关式按钮（工具栏）。 行为: press。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "toggle"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "toggle",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "action",
+        "dataSlots": [
+          "toggle"
+        ],
+        "behaviors": [
+          {
+            "name": "press",
+            "source": "native",
+            "keys": [
+              "Enter",
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "toggle"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "press",
+            "runtimeModule": "native button/input + CVA active: styles"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_toggle-group",
+        "description": "[L1] 互斥/多选开关组。 行为: roving-focus, selection。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "select"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "toggle-group",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "action",
+        "dataSlots": [
+          "toggle-group"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight"
+            ]
+          },
+          {
+            "name": "selection",
+            "source": "base-ui",
+            "keys": [
+              "Enter",
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "select"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          },
+          {
+            "name": "selection",
+            "runtimeModule": "@base-ui/react (selection group)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_tooltip",
+        "description": "[L1] 提示气泡。 行为: popup。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "show",
+                "hide"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "tooltip",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "feedback",
+        "dataSlots": [
+          "tooltip"
+        ],
+        "behaviors": [
+          {
+            "name": "popup",
+            "source": "base-ui",
+            "keys": [
+              "Escape"
+            ]
+          }
+        ],
+        "agentActions": [
+          "show",
+          "hide"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "popup",
+            "runtimeModule": "@base-ui/react/popup + Portal"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_toolbar",
+        "description": "[L1] 工具栏容器。 行为: roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "focus"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "toolbar",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L1",
+        "package": "@innate/ui",
+        "intent": "action",
+        "dataSlots": [
+          "toolbar"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight",
+              "Home",
+              "End"
+            ]
+          }
+        ],
+        "agentActions": [
+          "focus"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_nav-secondary",
+        "description": "[L2] 侧栏次级导航；pathname 与 renderLink 由 app 注入（路由无关）。 行为: roving-focus。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "navigate"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "nav-secondary",
+              "description": "组件标识"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L2",
+        "package": "@innate/admin-composites",
+        "intent": "navigation",
+        "dataSlots": [
+          "sidebar-menu"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown"
+            ]
+          }
+        ],
+        "agentActions": [
+          "navigate"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_nav-specific-scenes",
+        "description": "[L2] 分区场景导航；支持 section 折叠；路由适配同 NavSecondary。 行为: roving-focus, collapsible。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "navigate",
+                "toggleSection"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "nav-specific-scenes",
+              "description": "组件标识"
+            },
+            "collapsibleSections": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "CVA variant: collapsibleSections"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L2",
+        "package": "@innate/admin-composites",
+        "intent": "navigation",
+        "dataSlots": [
+          "sidebar-menu"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowUp",
+              "ArrowDown"
+            ]
+          },
+          {
+            "name": "collapsible",
+            "source": "innate",
+            "keys": [
+              "Enter",
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "navigate",
+          "toggleSection"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          },
+          {
+            "name": "collapsible",
+            "runtimeModule": "@base-ui/react/collapsible + accordion"
+          }
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "innate_ui_scene-spec-example-tabs",
+        "description": "[L2] 基准 Demo 双 Tab：规范 + 例子。 行为: roving-focus, selection。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "selectTab"
+              ],
+              "description": "要执行的组件动作"
+            },
+            "componentId": {
+              "type": "string",
+              "const": "scene-spec-example-tabs",
+              "description": "组件标识"
+            },
+            "defaultValue": {
+              "type": "string",
+              "enum": [
+                "example",
+                "spec"
+              ],
+              "description": "CVA variant: defaultValue"
+            }
+          },
+          "required": [
+            "action",
+            "componentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "metadata": {
+        "layer": "L2",
+        "package": "@innate/admin-composites",
+        "intent": "scene",
+        "dataSlots": [
+          "tabs"
+        ],
+        "behaviors": [
+          {
+            "name": "roving-focus",
+            "source": "base-ui",
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight",
+              "Home",
+              "End"
+            ]
+          },
+          {
+            "name": "selection",
+            "source": "base-ui",
+            "keys": [
+              "Enter",
+              "Space"
+            ]
+          }
+        ],
+        "agentActions": [
+          "selectTab"
+        ],
+        "behaviorRuntime": [
+          {
+            "name": "roving-focus",
+            "runtimeModule": "@base-ui/react (roving focus internals)"
+          },
+          {
+            "name": "selection",
+            "runtimeModule": "@base-ui/react (selection group)"
+          }
+        ]
+      }
+    }
+  ],
+  "scenes": {
+    "patterns": [
+      {
+        "id": "dashboard",
+        "title": "仪表盘",
+        "route": "/specific/dashboard",
+        "docHref": "/docs/dashboard",
+        "docName": "dashboard-scene-spec.md",
+        "category": "dashboard",
+        "intent": "monitor",
+        "description": "指标总览、趋势对比、结构分析和异常下钻。",
+        "icon": "LayoutDashboardIcon",
+        "status": "Stable",
+        "authoritativeView": "@innate/scene-catalog/scene-views#DashboardSceneView"
+      },
+      {
+        "id": "workspace-list",
+        "title": "工作台列表",
+        "route": "/workspace-list",
+        "docHref": "/docs/workspace-list",
+        "docName": "workspace-list-scene-spec.md",
+        "category": "list",
+        "intent": "act",
+        "description": "适合台账、工单、订单、资产等列表工作台。",
+        "icon": "Rows3Icon",
+        "status": "Stable",
+        "authoritativeView": "@innate/scene-catalog/scene-views#WorkspaceListSceneView"
+      },
+      {
+        "id": "record-detail",
+        "title": "记录详情",
+        "route": "/record-detail",
+        "docHref": "/docs/record-detail",
+        "docName": "record-detail-scene-spec.md",
+        "category": "detail",
+        "intent": "decide",
+        "description": "适合单条记录详情、摘要、风险和审计信息查看。",
+        "icon": "ScanSearchIcon",
+        "status": "Stable",
+        "authoritativeView": "@innate/scene-catalog/scene-views#RecordDetailSceneView"
+      },
+      {
+        "id": "reporting-wizard",
+        "title": "填报向导",
+        "route": "/reporting-wizard",
+        "docHref": "/docs/reporting-wizard",
+        "docName": "reporting-wizard-scene-spec.md",
+        "category": "wizard",
+        "intent": "act",
+        "description": "适合填报、建模、初始化配置等多步骤流程。",
+        "icon": "FileSpreadsheetIcon",
+        "status": "Stable",
+        "authoritativeView": "@innate/scene-catalog/scene-views#ReportingWizardSceneView"
+      },
+      {
+        "id": "approval-review",
+        "title": "审批审核",
+        "route": "/approval-review",
+        "docHref": "/docs/approval-review",
+        "docName": "approval-review-scene-spec.md",
+        "category": "approval",
+        "intent": "govern",
+        "description": "适合提交审核、差异比对、意见流转和审批决策。",
+        "icon": "ClipboardCheckIcon",
+        "status": "Stable",
+        "authoritativeView": "@innate/scene-catalog/scene-views#ApprovalReviewSceneView"
+      },
+      {
+        "id": "integration-health",
+        "title": "集成健康",
+        "route": "/integration-health",
+        "docHref": "/docs/integration-health",
+        "docName": "integration-health-scene-spec.md",
+        "category": "integration",
+        "intent": "integrate",
+        "description": "适合 IoT、ERP、第三方系统同步健康与异常处理。",
+        "icon": "PlugZapIcon",
+        "status": "Stable",
+        "authoritativeView": "@innate/scene-catalog/scene-views#IntegrationHealthSceneView"
+      },
+      {
+        "id": "policy-settings",
+        "title": "策略配置",
+        "route": "/policy-settings",
+        "docHref": "/docs/policy-settings",
+        "docName": "policy-settings-scene-spec.md",
+        "category": "settings",
+        "intent": "configure",
+        "description": "适合组织级策略、单位规则、锁定规则和通知策略。",
+        "icon": "Settings2Icon",
+        "status": "Stable",
+        "authoritativeView": "@innate/scene-catalog/scene-views#PolicySettingsSceneView"
+      }
+    ],
+    "specificCount": 79,
+    "apps": {
+      "admin-tanstack": {
+        "shell": "src/components/admin-layout.tsx",
+        "patterns": {
+          "dashboard": {
+            "route": "/specific/dashboard",
+            "page": "src/pages/specific/dashboard/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#DashboardSceneView",
+            "specSource": "packages/scene-specs/dashboard-scene-spec.md"
+          },
+          "workspace-list": {
+            "route": "/workspace-list",
+            "page": "src/pages/workspace-list/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#WorkspaceListSceneView",
+            "specSource": "packages/scene-specs/workspace-list-scene-spec.md"
+          },
+          "record-detail": {
+            "route": "/record-detail",
+            "page": "src/pages/record-detail/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#RecordDetailSceneView",
+            "specSource": "packages/scene-specs/record-detail-scene-spec.md"
+          },
+          "reporting-wizard": {
+            "route": "/reporting-wizard",
+            "page": "src/pages/reporting-wizard/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#ReportingWizardSceneView",
+            "specSource": "packages/scene-specs/reporting-wizard-scene-spec.md"
+          },
+          "approval-review": {
+            "route": "/approval-review",
+            "page": "src/pages/approval-review/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#ApprovalReviewSceneView",
+            "specSource": "packages/scene-specs/approval-review-scene-spec.md"
+          },
+          "integration-health": {
+            "route": "/integration-health",
+            "page": "src/pages/integration-health/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#IntegrationHealthSceneView",
+            "specSource": "packages/scene-specs/integration-health-scene-spec.md"
+          },
+          "policy-settings": {
+            "route": "/policy-settings",
+            "page": "src/pages/policy-settings/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#PolicySettingsSceneView",
+            "specSource": "packages/scene-specs/policy-settings-scene-spec.md"
+          }
+        },
+        "specific": {
+          "routePattern": "/specific/:sceneId",
+          "page": "src/pages/specific/[sceneId]/page.tsx",
+          "pageBody": "src/components/specific-scene-page-body.tsx",
+          "example": "src/components/specific-scene-example.tsx",
+          "exampleDispatch": "scene.id 专用 Demo 优先（notification-center → NotificationCenterSceneView），否则 primaryPatternId → @innate/scene-catalog/scene-views"
+        }
+      },
+      "admin-nextjs": {
+        "shell": "src/components/dashboard-shell/index.tsx",
+        "patterns": {
+          "dashboard": {
+            "route": "/specific/dashboard",
+            "page": "src/app/specific/dashboard/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#DashboardSceneView",
+            "specSource": "packages/scene-specs/dashboard-scene-spec.md"
+          },
+          "workspace-list": {
+            "route": "/workspace-list",
+            "page": "src/app/workspace-list/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#WorkspaceListSceneView",
+            "specSource": "packages/scene-specs/workspace-list-scene-spec.md"
+          },
+          "record-detail": {
+            "route": "/record-detail",
+            "page": "src/app/record-detail/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#RecordDetailSceneView",
+            "specSource": "packages/scene-specs/record-detail-scene-spec.md"
+          },
+          "reporting-wizard": {
+            "route": "/reporting-wizard",
+            "page": "src/app/reporting-wizard/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#ReportingWizardSceneView",
+            "specSource": "packages/scene-specs/reporting-wizard-scene-spec.md"
+          },
+          "approval-review": {
+            "route": "/approval-review",
+            "page": "src/app/approval-review/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#ApprovalReviewSceneView",
+            "specSource": "packages/scene-specs/approval-review-scene-spec.md"
+          },
+          "integration-health": {
+            "route": "/integration-health",
+            "page": "src/app/integration-health/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#IntegrationHealthSceneView",
+            "specSource": "packages/scene-specs/integration-health-scene-spec.md"
+          },
+          "policy-settings": {
+            "route": "/policy-settings",
+            "page": "src/app/policy-settings/page.tsx",
+            "exampleImport": "@innate/scene-catalog/scene-views#PolicySettingsSceneView",
+            "specSource": "packages/scene-specs/policy-settings-scene-spec.md"
+          }
+        },
+        "specific": {
+          "routePattern": "/specific/:sceneId",
+          "page": "src/app/specific/[sceneId]/page.tsx",
+          "pageBody": "src/components/specific-scene-page-body.tsx",
+          "example": "src/components/specific-scene-example.tsx",
+          "exampleDispatch": "scene.id 专用 Demo 优先（notification-center → NotificationCenterSceneView），否则 primaryPatternId → @innate/scene-catalog/scene-views"
+        }
+      }
+    }
+  }
+}

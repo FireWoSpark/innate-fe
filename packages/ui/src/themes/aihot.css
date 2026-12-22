@@ -1,0 +1,165 @@
+/* aihot —— 纸感编辑风（源自 innate-feeds 的 AIHot 调色板，锚 references/AIHOT app.css）。
+   差异化锚点：暖纸底 + teal 主色 + 低饱和灰绿边框 + 大圆角；暗色为墨蓝底 + 荧光青主色。
+   除 shadcn 核心 token 外，同时携带 @innate/ui 的扩展 token（surface/code/selection/
+   success/warning/info）与编辑风 ink/hot/rank 调色层（后者需消费方自行 @theme 映射）。
+   色值统一 oklch（与仓内其余主题一致，数值与原 hex/rgba 等价换算，也进 hue 门禁覆盖）。 */
+
+:root[data-theme="aihot"] {
+  --background: oklch(0.982 0.004 92);
+  --foreground: oklch(0.278 0.018 234.7);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.278 0.018 234.7);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.278 0.018 234.7);
+  --primary: oklch(0.485 0.077 207.1);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.942 0.007 146.5);
+  --secondary-foreground: oklch(0.348 0.019 229.7);
+  --muted: oklch(0.963 0.005 107.2);
+  --muted-foreground: oklch(0.499 0.018 229.4);
+  --accent: oklch(0.942 0.007 146.5);
+  --accent-foreground: oklch(0.278 0.018 234.7);
+  --destructive: oklch(0.529 0.154 32.9);
+  --border: oklch(0.882 0.01 155.7);
+  --input: oklch(0.882 0.01 155.7);
+  --ring: oklch(0.485 0.077 207.1);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.963 0.005 107.2);
+  --sidebar-foreground: oklch(0.278 0.018 234.7);
+  --sidebar-primary: oklch(0.485 0.077 207.1);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.942 0.007 146.5);
+  --sidebar-accent-foreground: oklch(0.278 0.018 234.7);
+  --sidebar-border: oklch(0.914 0.007 161.1);
+  --sidebar-ring: oklch(0.485 0.077 207.1);
+  /* 编辑风排版密度 */
+  --spacing-page: 1.5rem;
+  --spacing-section: 1.25rem;
+  --spacing-block: 0.75rem;
+  --surface: oklch(0.963 0.005 107.2);
+  --surface-foreground: oklch(0.278 0.018 234.7);
+  --code: oklch(0.963 0.005 107.2);
+  --code-foreground: oklch(0.278 0.018 234.7);
+  --selection: oklch(0.485 0.077 207.1 / 0.18);
+  --selection-foreground: oklch(0.278 0.018 234.7);
+  --success: oklch(0.529 0.106 154.4);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.563 0.106 58.1);
+  --warning-foreground: oklch(1 0 0);
+  --info: oklch(0.485 0.077 207.1);
+  --info-foreground: oklch(1 0 0);
+  /* Agent 身份色调：身份色跨主题共用一套，值与默认主题一致。 */
+  --agent-blue: oklch(0.955 0.03 255);
+  --agent-blue-foreground: oklch(0.5 0.17 258);
+  --agent-orange: oklch(0.96 0.035 65);
+  --agent-orange-foreground: oklch(0.63 0.16 50);
+  --agent-yellow: oklch(0.97 0.045 95);
+  --agent-yellow-foreground: oklch(0.6 0.13 75);
+  --agent-cyan: oklch(0.955 0.03 215);
+  --agent-cyan-foreground: oklch(0.55 0.11 220);
+  --agent-pink: oklch(0.96 0.025 10);
+  --agent-pink-foreground: oklch(0.58 0.19 10);
+  /* 编辑风产品密度：紧凑，light/dark 同档 */
+  --spacing-page: 1.5rem;
+  --spacing-section: 1.5rem;
+  --spacing-block: 0.75rem;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 编辑风强调层（热搜 / 排名 / 墨色文字） */
+  --ink: oklch(0.278 0.018 234.7);
+  --ink-2: oklch(0.348 0.019 229.7);
+  --ink-3: oklch(0.428 0.018 235.9);
+  --ink-4: oklch(0.479 0.02 242.8);
+  --hot: oklch(0.529 0.154 32.9);
+  --hot-soft: oklch(0.529 0.154 32.9 / 0.08);
+  --rank-1: oklch(0.529 0.154 32.9);
+  --rank-2: oklch(0.563 0.106 58.1);
+  --rank-3: oklch(0.57 0.095 78.4);
+  --rank-rest: oklch(0.509 0.025 252.7);
+  --font-sans:
+    "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui,
+    sans-serif;
+}
+
+.dark[data-theme="aihot"] {
+  --background: oklch(0.209 0.011 229.6);
+  --foreground: oklch(0.939 0.006 184.2);
+  --card: oklch(0.246 0.014 229.7);
+  --card-foreground: oklch(0.939 0.006 184.2);
+  --popover: oklch(0.265 0.016 224.3);
+  --popover-foreground: oklch(0.939 0.006 184.2);
+  --primary: oklch(0.77 0.129 202.5);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.278 0.017 229.8);
+  --secondary-foreground: oklch(0.882 0.009 197.6);
+  --muted: oklch(0.237 0.014 229.8);
+  --muted-foreground: oklch(0.749 0.013 216.1);
+  --accent: oklch(0.278 0.017 229.8);
+  --accent-foreground: oklch(0.939 0.006 184.2);
+  --destructive: oklch(0.65 0.144 33.6);
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.08);
+  --ring: oklch(0.77 0.129 202.5);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.237 0.014 229.8);
+  --sidebar-foreground: oklch(0.939 0.006 184.2);
+  --sidebar-primary: oklch(0.77 0.129 202.5);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.278 0.017 229.8);
+  --sidebar-accent-foreground: oklch(0.939 0.006 184.2);
+  --sidebar-border: oklch(1 0 0 / 0.08);
+  --sidebar-ring: oklch(0.77 0.129 202.5);
+  --surface: oklch(0.278 0.017 229.8);
+  --surface-foreground: oklch(0.939 0.006 184.2);
+  --code: oklch(0.237 0.014 229.8);
+  --code-foreground: oklch(0.939 0.006 184.2);
+  --selection: oklch(0.77 0.129 202.5 / 0.22);
+  --selection-foreground: oklch(0.939 0.006 184.2);
+  --success: oklch(0.636 0.106 155.7);
+  --success-foreground: oklch(0.201 0.026 159.5);
+  --warning: oklch(0.696 0.105 52);
+  --warning-foreground: oklch(0.191 0.024 68.9);
+  --info: oklch(0.77 0.129 202.5);
+  --info-foreground: oklch(0 0 0);
+  --agent-blue: oklch(0.29 0.06 258);
+  --agent-blue-foreground: oklch(0.78 0.12 255);
+  --agent-orange: oklch(0.29 0.05 55);
+  --agent-orange-foreground: oklch(0.8 0.12 65);
+  --agent-yellow: oklch(0.29 0.05 88);
+  --agent-yellow-foreground: oklch(0.84 0.12 90);
+  --agent-cyan: oklch(0.28 0.04 215);
+  --agent-cyan-foreground: oklch(0.78 0.1 205);
+  --agent-pink: oklch(0.29 0.05 10);
+  --agent-pink-foreground: oklch(0.78 0.13 10);
+  /* 编辑风产品密度：紧凑，light/dark 同档 */
+  --spacing-page: 1.5rem;
+  --spacing-section: 1.5rem;
+  --spacing-block: 0.75rem;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 编辑风强调层 — 暗色 */
+  --ink: oklch(0.939 0.006 184.2);
+  --ink-2: oklch(0.882 0.009 197.6);
+  --ink-3: oklch(0.749 0.013 216.1);
+  --ink-4: oklch(0.667 0.018 225.5);
+  --hot: oklch(0.65 0.144 33.6);
+  --hot-soft: oklch(0.65 0.144 33.6 / 0.12);
+  --rank-1: oklch(0.65 0.144 33.6);
+  --rank-2: oklch(0.696 0.105 52);
+  --rank-3: oklch(0.777 0.099 85.5);
+  --rank-rest: oklch(0.618 0.033 262.4);
+}

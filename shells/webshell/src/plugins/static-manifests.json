@@ -1,0 +1,60 @@
+{
+  "plugins": [
+    {
+      "protocol": "innate.web-plugin.v1",
+      "id": "kids-playground-ui",
+      "name": "手绘学习乐园",
+      "runtime": "iframe",
+      "iframeSrc": "/plugins/kids-playground-ui/index.html",
+      "origins": [
+        "self"
+      ],
+      "nav": {
+        "label": "手绘学习乐园",
+        "order": 50
+      }
+    },
+    {
+      "protocol": "innate.web-plugin.v1",
+      "id": "wandesk-ui",
+      "name": "Wandesktop",
+      "runtime": "iframe",
+      "iframeSrc": "/plugins/wandesk-ui/index.html",
+      "origins": [
+        "self"
+      ],
+      "nav": {
+        "label": "Wandesktop",
+        "order": 50
+      }
+    },
+    {
+      "protocol": "innate.web-plugin.v1",
+      "id": "web-showcase",
+      "name": "UI Showcase",
+      "runtime": "iframe",
+      "iframeSrc": "/plugins/web-showcase/index.html",
+      "origins": [
+        "self"
+      ],
+      "nav": {
+        "label": "UI Showcase",
+        "order": 50
+      }
+    },
+    {
+      "protocol": "innate.web-plugin.v1",
+      "id": "innate-site",
+      "name": "Innate Site",
+      "runtime": "iframe",
+      "iframeSrc": "/plugins/innate-site/index.html",
+      "origins": [
+        "self"
+      ],
+      "nav": {
+        "label": "Innate Site",
+        "order": 50
+      }
+    }
+  ]
+}

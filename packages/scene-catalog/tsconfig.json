@@ -1,0 +1,8 @@
+{
+  "extends": "@innate/tsconfig/react-library.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "noEmit": true
+  },
+  "include": ["src"]
+}

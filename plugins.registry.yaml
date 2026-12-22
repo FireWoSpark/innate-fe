@@ -1,0 +1,139 @@
+# innate.web-plugin.packaging.v1
+# 选包事实源：profile 决定这次 build 带哪些 domain / iframe。
+#
+# 框架仓现在只是**空壳 base**：默认 profile 是 empty（只有壳，没有业务）。
+# 示例应用（admin-tanstack / web-showcase / wandesk-ui / order-admin 等）
+# 已迁出到 innate-fe-examples 仓，它们自带的 plugins.registry.yaml 里保留了全部
+# 具名 profile（domain / iframe / mixed）。要构建示例，去 examples 仓跑 CLI；
+# 本仓的 orders profile 是参考 registry 的场景测试（见 docs/use-cases/10）。
+#
+# 约定：
+# - domain：源码在 `from` 指定的目录，gen 时 copy 进 `domains/<id>`（打包面）；
+#           不写 `from` 则视为就地 domain，源码已在 `domains/<id>`。
+# - iframe：清单来自 `from` 指定目录下的 plugin.json（innate.plugin.v1）。
+protocol: innate.web-plugin.packaging.v1
+version: 1
+defaultProfile: empty
+shell: shells/webshell
+
+# 参考 registry：不克隆进 git（不用 submodule），gitignore 兜底。
+# clone 脚本幂等：目标已是匹配的 git 检出则跳过；--update 拉最新（脏树拒绝）；
+# --check 只验存在。
+references:
+  innate-fe-examples:
+    repo: https://github.com/qdriven/innate-fe-examples.git # 必填：git URL
+    path: innate-fe-examples # 选填：相对仓根的目标目录，缺省 = 键名
+    ref: main # 选填：分支或 tag（不支持 commit SHA），缺省 main
+    depth: 1 # 选填：浅克隆深度，0 = 完整克隆，缺省 1
+  # looseleaf 参考仓（MIT 手绘 shadcn 组件库）：edu 主题的色板与 Phase 2（ink
+  # 引擎）素材源。只是参考指针，不参与选包；目录 gitignore，全新检出后手动
+  # `bun scripts/clone-reference.mjs` 克隆（已在本机检出则跳过）。
+  looseleaf:
+    repo: https://github.com/kevintngo/looseleaf.git
+    path: ref/looseleaf
+    ref: main
+    depth: 1
+
+profiles:
+  # ── UC1 空壳 ───────────────────────────────────────────────
+  # 只有壳，没有业务：侧栏只有壳自己的入口，首页没有插件卡片。
+  # 文档：docs/use-cases/01-empty-shell.md
+  empty:
+    domains: []
+    iframes: []
+
+  # ── UC10 参考 registry 场景测试 ────────────────────────────
+  # 源码住在 gitignored 的参考克隆 innate-fe-examples/ 里
+  # （bun scripts/clone-reference.mjs），不参与日常空壳构建。
+  # 文档：docs/use-cases/10-reference-registry.md
+  orders:
+    domains:
+      - id: order-admin
+        from: innate-fe-examples/examples/order-admin
+    iframes: []
+
+  # ── UC11 教育场景模板（edu 主题 + ink 装饰层，源在并列检出的 examples 仓）──
+  # 与 examples 仓的 edu profile 同名同源：本机改 examples 立即生效。
+  edu:
+    domains:
+      - id: edu-notes
+        from: innate-fe-examples/examples/edu-notes
+    iframes: []
+
+  # ── 并列检出（junction）的全部示例 ─────────────────────────
+  # 本机把 examples 仓 junction 到仓根 innate-fe-examples/ 时，以下 profile
+  # 直接消费并列检出的源码（本机改 examples 立即生效；CI 上则由 clone 脚本
+  # 克隆同名目录，路径一致）。gen 会把 domain **复制**进 domains/ 打包面——
+  # 不要手工往 domains/ 放软链：gen 会拆除链接（见 innate-fe-cli lib/packaging.ts
+  # 的注释：链接破坏 pnpm frozen-lockfile 校验），domains/ 只认复制物。
+  #
+  # 全部 domain 示例（轨道 A）：
+  examples-domains:
+    domains:
+      - id: admin-tanstack
+        from: innate-fe-examples/examples/admin-tanstack
+      - id: order-admin
+        from: innate-fe-examples/examples/order-admin
+      - id: making
+        from: innate-fe-examples/examples/making
+      - id: awesome
+        from: innate-fe-examples/examples/awesome
+      - id: sqlite-admin
+        from: innate-fe-examples/examples/sqlite-admin
+    iframes: []
+
+  # 静态 iframe 示例（轨道 B，同源）：prepare 时在插件目录执行 buildCommand——
+  # 必须显式写：缺省的 `pnpm --filter <包名> build` 以框架仓为 workspace 根，
+  # 解析不到 examples 的包。Next.js 静态导出必须带 PLUGIN_BASE_PATH 让资产
+  # 挂到 /plugins/<id>/ 子路径，否则 iframe 内资源请求落到壳根被 SPA fallback
+  # 拦截（MIME 不符 → 无样式）。
+  examples-iframes:
+    domains: []
+    iframes:
+      - id: web-showcase
+        from: innate-fe-examples/examples/web-showcase
+        buildCommand: PLUGIN_BASE_PATH=/plugins/web-showcase pnpm build
+      - id: wandesk-ui
+        from: innate-fe-examples/examples/wandesk-ui
+        buildCommand: pnpm build
+
+  # 大满贯：6 domain + 2 静态 iframe + 2 live iframe。
+  # skel-lean-ui / admin-nextjs 是 live iframe（要自己的 server）：先起
+  #   examples 仓 `pnpm --filter skel-lean-ui dev`（:4011）
+  #   examples 仓 `pnpm --filter admin-nextjs dev`（:4012，需 prisma db push + .env）
+  # 再用本 profile；服务没起时插件页显示壳的失败态（可重试）。
+  examples-all:
+    domains:
+      - id: admin-tanstack
+        from: innate-fe-examples/examples/admin-tanstack
+      - id: order-admin
+        from: innate-fe-examples/examples/order-admin
+      - id: making
+        from: innate-fe-examples/examples/making
+      - id: awesome
+        from: innate-fe-examples/examples/awesome
+      - id: sqlite-admin
+        from: innate-fe-examples/examples/sqlite-admin
+      - id: edu-notes
+        from: innate-fe-examples/examples/edu-notes
+      - id: project-management
+        from: innate-fe-examples/examples/project-management
+    iframes:
+      - id: web-showcase
+        from: innate-fe-examples/examples/web-showcase
+        buildCommand: PLUGIN_BASE_PATH=/plugins/web-showcase pnpm build
+      - id: wandesk-ui
+        from: innate-fe-examples/examples/wandesk-ui
+        buildCommand: pnpm build
+      - id: admin-nextjs
+        from: innate-fe-examples/examples/admin-nextjs
+      - id: skel-lean-ui
+        from: innate-fe-examples/examples/skel-lean-ui
+
+  # ── Skill Hub（SKILL 精选站，源码在 try-catch/skill-hub/domain）──────
+  # CLONE-GUIDE 精选目录的 innate-fe 重构；from 用绝对路径指向插件真实位置
+  skill-hub:
+    domains:
+      - id: skill-hub
+        from: /Users/patrick/innate/innate-apps/try-catch/skill-hub/domain
+    iframes: []

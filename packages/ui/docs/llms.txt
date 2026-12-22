@@ -1,0 +1,232 @@
+# @innate/ui — LLM index
+
+Innate FE L1 primitives（shadcn + Tailwind v4 + Base UI）。唯一 primitive 来源；app/domain 禁止新建 components/ui/ 拷贝。
+
+## Conventions
+- 类名合并用 `cn()`；状态变体走 CVA `variant`；图标 lucide + `data-icon`
+- 样式只用语义 token（bg-primary / text-muted-foreground），禁硬编码色
+- 选型顺序：@innate/ui → L2 admin-composites → 插件 wrapper → 仓库级新 primitive 走 fe-ui
+- 行为描述见 `behaviors[]`（defineBehaviorMeta / behavior-meta.ts）；运行时仍在 Base UI，本层只做机读声明
+
+## Components
+
+### intent: action
+- **Button** `@innate/ui` — 主操作按钮；状态走 CVA variant，图标 lucide + data-icon。 [intent=action] data-slot=button variant=[default|outline|secondary|ghost|destructive|link] size=[default|sm|lg|icon|icon-xs|icon-sm|icon-lg] behaviors: press(native) keys=[Enter|Space] actions=[click]
+- **ButtonGroup** `@innate/ui` — 并排按钮组（工具栏/分段操作）。 [intent=action] data-slot=button-group requires=button behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight] actions=[select]
+- **Toggle** `@innate/ui` — 开关式按钮（工具栏）。 [intent=action] data-slot=toggle behaviors: press(native) keys=[Enter|Space] actions=[toggle]
+- **ToggleGroup** `@innate/ui` — 互斥/多选开关组。 [intent=action] data-slot=toggle-group requires=toggle behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight], selection(base-ui) keys=[Enter|Space] actions=[select]
+- **Toolbar** `@innate/ui` — 工具栏容器。 [intent=action] data-slot=toolbar behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight|Home|End] actions=[focus]
+
+### intent: ai
+- **Attachment** `@innate/ui` — AI 对话附件芯片/上传展示。 [intent=ai] data-slot=attachment
+- **Bubble** `@innate/ui` — 对话气泡容器。 [intent=ai] data-slot=bubble
+- **Marker** `@innate/ui` — AI 引用/标注标记。 [intent=ai] data-slot=marker-icon,marker-content
+- **Message** `@innate/ui` — AI 消息行（角色/内容/操作）。 [intent=ai] data-slot=message
+- **MessageScroller** `@innate/ui` — 消息列表滚动容器（自动吸底）。 [intent=ai] data-slot=message-scroller
+- **Questionnaire** `@innate/ui` — AI 问卷/结构化提问块。 [intent=ai] data-slot=questionnaire behaviors: roving-focus(base-ui) keys=[ArrowUp|ArrowDown]
+- **Trace** `@innate/ui` — Agent 执行轨迹展示。 [intent=ai] data-slot=trace behaviors: collapsible(base-ui) keys=[Enter|Space]
+
+### intent: container
+- **Card** `@innate/ui` — 内容卡片容器（Header/Title/Description/Content）。 [intent=container] data-slot=card
+
+### intent: data
+- **Chart** `@innate/ui` — Recharts 封装图表容器与 tooltip/legend。 [intent=data] data-slot=chart
+- **Meter** `@innate/ui` — 度量条（容量/配额）。 [intent=data] data-slot=meter
+- **Progress** `@innate/ui` — 进度条。 [intent=data] data-slot=progress
+- **Table** `@innate/ui` — 数据表格（表头 sticky 已由 D0 提供）。 [intent=data] data-slot=table,table-container,table-header,table-row,table-cell
+
+### intent: dialog
+- **AlertDialog** `@innate/ui` — 需确认的模态对话框，阻断式操作（删除/危险）。 [intent=dialog] data-slot=alert-dialog behaviors: popup(base-ui) keys=[Escape], modal-focus-trap(base-ui) keys=[Tab|Shift+Tab] actions=[open|close]
+- **Dialog** `@innate/ui` — 模态对话框（表单/详情浮层）。 [intent=dialog] data-slot=dialog behaviors: popup(base-ui) keys=[Escape], modal-focus-trap(base-ui) keys=[Tab|Shift+Tab] actions=[open|close]
+- **Drawer** `@innate/ui` — 底部/侧边抽屉浮层。 [intent=dialog] data-slot=drawer behaviors: popup(base-ui) keys=[Escape], modal-focus-trap(base-ui) keys=[Tab|Shift+Tab] actions=[open|close]
+- **HoverCard** `@innate/ui` — 悬停触发的预览卡。 [intent=dialog] data-slot=hover-card behaviors: popup(base-ui) keys=[Escape] actions=[open|close]
+- **Popover** `@innate/ui` — 锚定浮层（非模态）。 [intent=dialog] data-slot=popover behaviors: popup(base-ui) keys=[Escape] actions=[open|close]
+- **Sheet** `@innate/ui` — 侧边抽屉面板（详情/筛选）。 [intent=dialog] data-slot=sheet behaviors: popup(base-ui) keys=[Escape], modal-focus-trap(base-ui) keys=[Tab|Shift+Tab] actions=[open|close]
+
+### intent: disclosure
+- **Accordion** `@innate/ui` — 垂直折叠面板组，展示分节内容。 [intent=disclosure] data-slot=accordion behaviors: roving-focus(base-ui) keys=[ArrowUp|ArrowDown|Home|End], collapsible(base-ui) keys=[Enter|Space] actions=[expand|collapse|toggle]
+- **Collapsible** `@innate/ui` — 单块折叠/展开。 [intent=disclosure] behaviors: collapsible(base-ui) keys=[Enter|Space] actions=[toggle]
+
+### intent: display
+- **Badge** `@innate/ui` — 状态/计数小标签。 [intent=display] variant=[default|secondary|outline|destructive]
+- **Carousel** `@innate/ui` — 横向轮播。 [intent=display] data-slot=carousel behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight]
+- **CodeBlock** `@innate/ui` — 带高亮的代码块。 [intent=display] data-slot=code-block
+- **Item** `@innate/ui` — 列表项通用行（图标+标题+动作）。 [intent=display] data-slot=item
+- **Kbd** `@innate/ui` — 键盘按键展示。 [intent=display]
+
+### intent: feedback
+- **Alert** `@innate/ui` — 页内状态提示条（info/success/warning/destructive）。 [intent=feedback] data-slot=alert variant=[default|destructive]
+- **Empty** `@innate/ui` — 空状态占位（图标+文案+动作）。 [intent=feedback] data-slot=empty
+- **Skeleton** `@innate/ui` — 加载骨架屏。 [intent=feedback] data-slot=skeleton
+- **Toaster** `@innate/ui` — Toast 通知（sonner）。 [intent=feedback] behaviors: toast-queue(innate) actions=[dismiss|dismissAll]
+- **Spinner** `@innate/ui` — 加载指示器。 [intent=feedback]
+- **Tooltip** `@innate/ui` — 提示气泡。 [intent=feedback] data-slot=tooltip behaviors: popup(base-ui) keys=[Escape] actions=[show|hide]
+
+### intent: form
+- **Field** `@innate/ui` — 表单字段包装（label/error/description）。 [intent=form] data-slot=field
+- **Fieldset** `@innate/ui` — 表单字段分组。 [intent=form] data-slot=fieldset requires=field
+- **Form** `@innate/ui` — react-hook-form 集成表单。 [intent=form] data-slot=form-item,form-label,form-message requires=field actions=[submit|reset]
+- **Label** `@innate/ui` — 表单标签。 [intent=form] data-slot=label
+
+### intent: hook
+- **useMobile** `@innate/ui` — 移动端断点 hook。 [intent=hook]
+
+### intent: i18n
+- **LocaleProvider** `@innate/ui` — 多语言 Provider。 [intent=i18n]
+- **LocaleSelector** `@innate/ui` — 语言切换选择器。 [intent=i18n] requires=locale-provider behaviors: popup(base-ui) keys=[Escape]
+
+### intent: identity
+- **Avatar** `@innate/ui` — 用户/实体头像与占位。 [intent=identity] data-slot=avatar
+
+### intent: input
+- **Autocomplete** `@innate/ui` — 带建议列表的输入框（远程/本地过滤）。 [intent=input] data-slot=autocomplete-trigger,autocomplete-popup,autocomplete-list,autocomplete-item behaviors: popup(base-ui) keys=[Escape|ArrowDown|ArrowUp], typeahead(base-ui) keys=[printable chars], roving-focus(base-ui) keys=[ArrowUp|ArrowDown|Home|End] actions=[open|close|setValue|clear]
+- **Calendar** `@innate/ui` — 日期选择日历。 [intent=input] data-slot=calendar behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight|ArrowUp|ArrowDown|Home|End], typeahead(base-ui) keys=[printable chars] actions=[selectDate|setValue]
+- **Command** `@innate/ui` — 命令面板（cmdk）：搜索+快捷指令。 [intent=input] data-slot=command behaviors: typeahead(base-ui) keys=[printable chars], roving-focus(base-ui) keys=[ArrowUp|ArrowDown], popup(base-ui) keys=[Escape] actions=[open|close|execute]
+- **Checkbox** `@innate/ui` — 复选框。 [intent=input] data-slot=checkbox behaviors: press(native) keys=[Space] actions=[toggle]
+- **CheckboxGroup** `@innate/ui` — 复选框组（共享 label/校验）。 [intent=input] data-slot=checkbox-group requires=checkbox behaviors: roving-focus(base-ui) keys=[ArrowUp|ArrowDown] actions=[toggle]
+- **Combobox** `@innate/ui` — 可搜索下拉选择。 [intent=input] data-slot=combobox-trigger,combobox-content,combobox-list,combobox-item behaviors: popup(base-ui) keys=[Escape|ArrowDown|ArrowUp], typeahead(base-ui) keys=[printable chars], roving-focus(base-ui) keys=[ArrowUp|ArrowDown|Home|End] actions=[open|close|setValue|clear]
+- **Input** `@innate/ui` — 单行文本输入。 [intent=input] data-slot=input behaviors: edit(native) keys=[printable chars|Backspace|Delete] actions=[setValue|clear]
+- **InputGroup** `@innate/ui` — 带前后缀的输入组合。 [intent=input] data-slot=input-group requires=input
+- **InputOTP** `@innate/ui` — 验证码分格输入。 [intent=input] data-slot=input-otp behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight|Home|End] actions=[setValue]
+- **NumberField** `@innate/ui` — 数字输入（步进/格式化）。 [intent=input] data-slot=number-field behaviors: roving-focus(base-ui) keys=[ArrowUp|ArrowDown] actions=[increment|decrement|setValue]
+- **NativeSelect** `@innate/ui` — 原生 select 封装。 [intent=input] data-slot=native-select behaviors: edit(native) keys=[printable chars|Backspace|Delete] actions=[setValue]
+- **RadioGroup** `@innate/ui` — 单选组。 [intent=input] data-slot=radio-group behaviors: roving-focus(base-ui) keys=[ArrowUp|ArrowDown|ArrowLeft|ArrowRight], selection(base-ui) keys=[Space|Enter] actions=[select]
+- **Select** `@innate/ui` — 下拉选择。 [intent=input] data-slot=select-trigger,select-content,select-item,select-value behaviors: popup(base-ui) keys=[Escape|ArrowDown|ArrowUp], typeahead(base-ui) keys=[printable chars], roving-focus(base-ui) keys=[ArrowUp|ArrowDown|Home|End] actions=[open|close|setValue]
+- **Slider** `@innate/ui` — 滑块。 [intent=input] data-slot=slider behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight|ArrowUp|ArrowDown|Home|End], selection(base-ui) keys=[Space] actions=[setValue]
+- **Switch** `@innate/ui` — 开关。 [intent=input] data-slot=switch behaviors: press(native) keys=[Space] actions=[toggle]
+- **Textarea** `@innate/ui` — 多行文本输入。 [intent=input] behaviors: edit(native) keys=[printable chars|Backspace|Delete] actions=[setValue]
+
+### intent: layout
+- **AspectRatio** `@innate/ui` — 固定宽高比容器。 [intent=layout]
+- **Direction** `@innate/ui` — RTL/LTR 方向 Provider。 [intent=layout]
+- **DomainPageLayout** `@innate/ui` — 插件二级导航两栏页布局（L1 布局 primitive）。 [intent=layout] data-slot=domain-page-content
+- **Resizable** `@innate/ui` — 可拖拽分栏。 [intent=layout] data-slot=resizable-panel-group,resizable-panel,resizable-handle behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight|ArrowUp|ArrowDown]
+- **ScrollArea** `@innate/ui` — 自定义滚动区域。 [intent=layout] data-slot=scroll-area
+- **Separator** `@innate/ui` — 分隔线。 [intent=layout] data-slot=separator
+
+### intent: menu
+- **ContextMenu** `@innate/ui` — 右键上下文菜单。 [intent=menu] data-slot=context-menu-content,context-menu-item behaviors: popup(base-ui) keys=[Escape], typeahead(base-ui) keys=[printable chars], roving-focus(base-ui) keys=[ArrowUp|ArrowDown|Home|End] actions=[open|close|select]
+- **DropdownMenu** `@innate/ui` — 下拉菜单。 [intent=menu] data-slot=dropdown-menu behaviors: popup(base-ui) keys=[Escape|ArrowDown], typeahead(base-ui) keys=[printable chars], roving-focus(base-ui) keys=[ArrowUp|ArrowDown|Home|End] actions=[open|close|select]
+- **Menubar** `@innate/ui` — 顶栏级联菜单。 [intent=menu] data-slot=menubar behaviors: popup(base-ui) keys=[Escape|ArrowDown], typeahead(base-ui) keys=[printable chars], roving-focus(base-ui) keys=[ArrowLeft|ArrowRight|Home|End] actions=[open|close|select]
+
+### intent: navigation
+- **Breadcrumb** `@innate/ui` — 层级路径导航。 [intent=navigation] data-slot=breadcrumb
+- **NavigationMenu** `@innate/ui` — 主导航菜单（含 mega 面板能力）。 [intent=navigation] data-slot=navigation-menu behaviors: popup(base-ui) keys=[Escape], roving-focus(base-ui) keys=[ArrowLeft|ArrowRight|Home|End]
+- **Pagination** `@innate/ui` — 分页控件。 [intent=navigation] data-slot=pagination behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight] actions=[goToPage|next|previous]
+- **Sidebar** `@innate/ui` — 管理面侧栏体系（Provider/Trigger/Inset/Menu…）。 [intent=navigation] data-slot=sidebar,sidebar-inset,sidebar-trigger,sidebar-menu,sidebar-content,sidebar-header behaviors: sidebar-collapse(innate), roving-focus(base-ui) keys=[ArrowUp|ArrowDown] actions=[collapse|expand|toggle]
+- **Tabs** `@innate/ui` — 选项卡（规范/例子等双视图切换）。 [intent=navigation] data-slot=tabs,tabs-list,tabs-trigger,tabs-content variant=[default|line] behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight|Home|End], selection(base-ui) keys=[Enter|Space] actions=[select]
+
+### intent: theme
+- **ThemeProvider** `@innate/ui` — 明暗/主题变体 Provider（next-themes 封装）。 [intent=theme]
+- **ThemeSelector** `@innate/ui` — 主题切换选择器。 [intent=theme] requires=theme-provider behaviors: popup(base-ui) keys=[Escape]
+
+### intent: utility
+- **highlightCode** `@innate/ui` — 代码高亮工具（shiki）。 [intent=utility]
+- **cn** `@innate/ui` — 类名合并（clsx + tailwind-merge）。 [intent=utility]
+
+## AI Elements
+
+- **Artifact** `@innate/ui` — 产物卡：对话或面板里的一件交付物（文档、标注、文件）。 [intent=ai]
+- **ChainOfThought** `@innate/ui` — 思维链展示。 [intent=ai]
+- **Chat** `@innate/ui` — 对话主界面组合。 [intent=ai]
+- **Checkpoint** `@innate/ui` — 对话检查点/回退。 [intent=ai]
+- **Confirmation** `@innate/ui` — 操作确认块。 [intent=ai]
+- **Context** `@innate/ui` — 上下文展示块。 [intent=ai]
+- **FileTree** `@innate/ui` — 文件树。 [intent=ai]
+- **InlineCitation** `@innate/ui` — 行内引用。 [intent=ai]
+- **ModelSelector** `@innate/ui` — 模型选择器。 [intent=ai]
+- **Persona** `@innate/ui` — Agent / Team 的身份头像，按色调区分；附 personaToneFor / personaToneClass。 [intent=ai]
+- **Plan** `@innate/ui` — 执行计划展示。 [intent=ai]
+- **PromptInput** `@innate/ui` — 提示词输入区。 [intent=ai]
+- **Queue** `@innate/ui` — 消息队列展示。 [intent=ai]
+- **Reasoning** `@innate/ui` — 推理过程折叠展示。 [intent=ai]
+- **Sources** `@innate/ui` — 来源列表。 [intent=ai]
+- **StackTrace** `@innate/ui` — 堆栈/错误轨迹。 [intent=ai]
+- **Subagent** `@innate/ui` — 子代理状态块。 [intent=ai]
+- **Suggestion** `@innate/ui` — 建议芯片。 [intent=ai]
+- **Task** `@innate/ui` — 任务卡片。 [intent=ai]
+- **Terminal** `@innate/ui` — 终端输出块。 [intent=ai]
+- **TestResults** `@innate/ui` — 测试结果展示。 [intent=ai]
+- **Tool** `@innate/ui` — 工具调用展示。 [intent=ai]
+
+## Agent tools (from agentActions)
+
+机读完整定义见 `docs/component-inventory.json` → `tools[]`。下列为名称与动作摘要。
+
+- `innate_ui_accordion` actions=[expand|collapse|toggle] — [L1] 垂直折叠面板组，展示分节内容。 行为: roving-focus, collapsible。…
+- `innate_ui_alert-dialog` actions=[open|close] — [L1] 需确认的模态对话框，阻断式操作（删除/危险）。 行为: popup, modal-focus-trap。…
+- `innate_ui_autocomplete` actions=[open|close|setValue|clear] — [L1] 带建议列表的输入框（远程/本地过滤）。 行为: popup, typeahead, roving-focus。…
+- `innate_ui_button` actions=[click] — [L1] 主操作按钮；状态走 CVA variant，图标 lucide + data-icon。 行为: press。…
+- `innate_ui_button-group` actions=[select] — [L1] 并排按钮组（工具栏/分段操作）。 行为: roving-focus。…
+- `innate_ui_calendar` actions=[selectDate|setValue] — [L1] 日期选择日历。 行为: roving-focus, typeahead。…
+- `innate_ui_command` actions=[open|close|execute] — [L1] 命令面板（cmdk）：搜索+快捷指令。 行为: typeahead, roving-focus, popup。…
+- `innate_ui_checkbox` actions=[toggle] — [L1] 复选框。 行为: press。…
+- `innate_ui_checkbox-group` actions=[toggle] — [L1] 复选框组（共享 label/校验）。 行为: roving-focus。…
+- `innate_ui_collapsible` actions=[toggle] — [L1] 单块折叠/展开。 行为: collapsible。…
+- `innate_ui_combobox` actions=[open|close|setValue|clear] — [L1] 可搜索下拉选择。 行为: popup, typeahead, roving-focus。…
+- `innate_ui_context-menu` actions=[open|close|select] — [L1] 右键上下文菜单。 行为: popup, typeahead, roving-focus。…
+- `innate_ui_dialog` actions=[open|close] — [L1] 模态对话框（表单/详情浮层）。 行为: popup, modal-focus-trap。…
+- `innate_ui_drawer` actions=[open|close] — [L1] 底部/侧边抽屉浮层。 行为: popup, modal-focus-trap。…
+- `innate_ui_dropdown-menu` actions=[open|close|select] — [L1] 下拉菜单。 行为: popup, typeahead, roving-focus。…
+- `innate_ui_form` actions=[submit|reset] — [L1] react-hook-form 集成表单。 行为: 无。…
+- `innate_ui_hover-card` actions=[open|close] — [L1] 悬停触发的预览卡。 行为: popup。…
+- `innate_ui_input` actions=[setValue|clear] — [L1] 单行文本输入。 行为: edit。…
+- `innate_ui_input-otp` actions=[setValue] — [L1] 验证码分格输入。 行为: roving-focus。…
+- `innate_ui_menubar` actions=[open|close|select] — [L1] 顶栏级联菜单。 行为: popup, typeahead, roving-focus。…
+- `innate_ui_number-field` actions=[increment|decrement|setValue] — [L1] 数字输入（步进/格式化）。 行为: roving-focus。…
+- `innate_ui_native-select` actions=[setValue] — [L1] 原生 select 封装。 行为: edit。…
+- `innate_ui_pagination` actions=[goToPage|next|previous] — [L1] 分页控件。 行为: roving-focus。…
+- `innate_ui_popover` actions=[open|close] — [L1] 锚定浮层（非模态）。 行为: popup。…
+- `innate_ui_radio-group` actions=[select] — [L1] 单选组。 行为: roving-focus, selection。…
+- `innate_ui_select` actions=[open|close|setValue] — [L1] 下拉选择。 行为: popup, typeahead, roving-focus。…
+- `innate_ui_sheet` actions=[open|close] — [L1] 侧边抽屉面板（详情/筛选）。 行为: popup, modal-focus-trap。…
+- `innate_ui_sidebar` actions=[collapse|expand|toggle] — [L1] 管理面侧栏体系（Provider/Trigger/Inset/Menu…）。 行为: sidebar-collapse, roving-focus。…
+- `innate_ui_tabs` actions=[select] — [L1] 选项卡（规范/例子等双视图切换）。 行为: roving-focus, selection。…
+- `innate_ui_slider` actions=[setValue] — [L1] 滑块。 行为: roving-focus, selection。…
+- `innate_ui_sonner` actions=[dismiss|dismissAll] — [L1] Toast 通知（sonner）。 行为: toast-queue。…
+- `innate_ui_switch` actions=[toggle] — [L1] 开关。 行为: press。…
+- `innate_ui_textarea` actions=[setValue] — [L1] 多行文本输入。 行为: edit。…
+- `innate_ui_toggle` actions=[toggle] — [L1] 开关式按钮（工具栏）。 行为: press。…
+- `innate_ui_toggle-group` actions=[select] — [L1] 互斥/多选开关组。 行为: roving-focus, selection。…
+- `innate_ui_tooltip` actions=[show|hide] — [L1] 提示气泡。 行为: popup。…
+- `innate_ui_toolbar` actions=[focus] — [L1] 工具栏容器。 行为: roving-focus。…
+
+## Scenes (cross-package)
+
+## Scene mappings (pattern demos)
+
+一规范一实现：权威 example 在 `@innate/scene-catalog/scene-views`；页体双 Tab 见 L2 `PatternScenePageBody` / `SceneSpecExampleTabs`。
+
+| id | title | route | authoritativeView | specFile |
+|----|-------|-------|-------------------|----------|
+| dashboard | 仪表盘 | /specific/dashboard | `@innate/scene-catalog/scene-views#DashboardSceneView` | dashboard-scene-spec.md |
+| workspace-list | 工作台列表 | /workspace-list | `@innate/scene-catalog/scene-views#WorkspaceListSceneView` | workspace-list-scene-spec.md |
+| record-detail | 记录详情 | /record-detail | `@innate/scene-catalog/scene-views#RecordDetailSceneView` | record-detail-scene-spec.md |
+| reporting-wizard | 填报向导 | /reporting-wizard | `@innate/scene-catalog/scene-views#ReportingWizardSceneView` | reporting-wizard-scene-spec.md |
+| approval-review | 审批审核 | /approval-review | `@innate/scene-catalog/scene-views#ApprovalReviewSceneView` | approval-review-scene-spec.md |
+| integration-health | 集成健康 | /integration-health | `@innate/scene-catalog/scene-views#IntegrationHealthSceneView` | integration-health-scene-spec.md |
+| policy-settings | 策略配置 | /policy-settings | `@innate/scene-catalog/scene-views#PolicySettingsSceneView` | policy-settings-scene-spec.md |
+
+### App page mapping
+
+**admin-tanstack** shell=`src/components/admin-layout.tsx`
+
+- dashboard: `src/pages/specific/dashboard/page.tsx` → `@innate/scene-catalog/scene-views#DashboardSceneView`
+- workspace-list: `src/pages/workspace-list/page.tsx` → `@innate/scene-catalog/scene-views#WorkspaceListSceneView`
+- record-detail: `src/pages/record-detail/page.tsx` → `@innate/scene-catalog/scene-views#RecordDetailSceneView`
+- reporting-wizard: `src/pages/reporting-wizard/page.tsx` → `@innate/scene-catalog/scene-views#ReportingWizardSceneView`
+- approval-review: `src/pages/approval-review/page.tsx` → `@innate/scene-catalog/scene-views#ApprovalReviewSceneView`
+- integration-health: `src/pages/integration-health/page.tsx` → `@innate/scene-catalog/scene-views#IntegrationHealthSceneView`
+- policy-settings: `src/pages/policy-settings/page.tsx` → `@innate/scene-catalog/scene-views#PolicySettingsSceneView`
+
+**admin-nextjs** shell=`src/components/dashboard-shell/index.tsx`
+
+- dashboard: `src/app/specific/dashboard/page.tsx` → `@innate/scene-catalog/scene-views#DashboardSceneView`
+- workspace-list: `src/app/workspace-list/page.tsx` → `@innate/scene-catalog/scene-views#WorkspaceListSceneView`
+- record-detail: `src/app/record-detail/page.tsx` → `@innate/scene-catalog/scene-views#RecordDetailSceneView`
+- reporting-wizard: `src/app/reporting-wizard/page.tsx` → `@innate/scene-catalog/scene-views#ReportingWizardSceneView`
+- approval-review: `src/app/approval-review/page.tsx` → `@innate/scene-catalog/scene-views#ApprovalReviewSceneView`
+- integration-health: `src/app/integration-health/page.tsx` → `@innate/scene-catalog/scene-views#IntegrationHealthSceneView`
+- policy-settings: `src/app/policy-settings/page.tsx` → `@innate/scene-catalog/scene-views#PolicySettingsSceneView`
+
+Specific scenes: 79 条，按 primaryPatternId 复用 pattern 实现；数据源 `packages/scene-specs/data/scenes.json`。

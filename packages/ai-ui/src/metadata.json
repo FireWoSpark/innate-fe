@@ -1,0 +1,162 @@
+{
+  "$comment": "L2 @innate/ai-ui 组件 AI 元数据（codegen 输入）。AI 工作台外框与组合件：与 admin-composites（管理页形状）并列的另一族。",
+  "package": "@innate/ai-ui",
+  "layer": "L2",
+  "importFrom": "@innate/ai-ui",
+  "components": [
+    {
+      "id": "workspace-frame",
+      "name": "WorkspaceFrame",
+      "intent": "shell",
+      "description": "AI 工作台外框：画布 + 左栏 + 内容区 + 可选面板 + 右栏。不带断点，内容由各视图自定。",
+      "dataSlots": [
+        "workspace-frame",
+        "workspace-content",
+        "workspace-panel-slot"
+      ],
+      "variants": {},
+      "requires": []
+    },
+    {
+      "id": "dock",
+      "name": "Dock",
+      "intent": "navigation",
+      "description": "竖排图标栏，左栏导航、右栏工具共用；tooltip、激活态、角标、分组细线。不带路由。",
+      "dataSlots": [
+        "dock",
+        "dock-leading",
+        "dock-items",
+        "dock-trailing",
+        "dock-item",
+        "dock-badge"
+      ],
+      "variants": {
+        "as": [
+          "nav",
+          "aside"
+        ],
+        "tooltipSide": [
+          "left",
+          "right"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "tool-panel",
+      "name": "ToolPanel",
+      "intent": "shell",
+      "description": "内容区和右栏之间的可选面板：头部 + 可滚动主体 + 展开 / 关闭。",
+      "dataSlots": [
+        "tool-panel",
+        "tool-panel-header",
+        "tool-panel-icon",
+        "tool-panel-body"
+      ],
+      "variants": {},
+      "requires": []
+    },
+    {
+      "id": "module-page",
+      "name": "ModulePage",
+      "intent": "shell",
+      "description": "单面板的视图页（页头 + 可滚动内容区）；页头可单用 ModuleHeader。",
+      "dataSlots": [
+        "module-header",
+        "module-header-icon",
+        "module-page",
+        "module-page-content"
+      ],
+      "variants": {},
+      "requires": []
+    },
+    {
+      "id": "composer",
+      "name": "Composer",
+      "intent": "ai",
+      "description": "对话输入框：包 PromptInput，补发送对象、模型选择、附加块和操作按钮。",
+      "dataSlots": [
+        "composer",
+        "composer-action"
+      ],
+      "variants": {
+        "status": [
+          "ready",
+          "submitted",
+          "streaming",
+          "error"
+        ]
+      },
+      "requires": [
+        "@innate/ui"
+      ]
+    },
+    {
+      "id": "prompt-launcher",
+      "name": "PromptLauncher",
+      "intent": "ai",
+      "description": "空会话时的起手页：一句话主张 + 提示卡 + 底部快捷入口（PromptLink）。",
+      "dataSlots": [
+        "prompt-launcher",
+        "prompt-card",
+        "prompt-card-icon",
+        "prompt-launcher-footer",
+        "prompt-link"
+      ],
+      "variants": {},
+      "requires": []
+    },
+    {
+      "id": "agent-picker",
+      "name": "AgentPicker",
+      "intent": "form",
+      "description": "选执行目标的原生下拉：发给谁、由谁执行。",
+      "dataSlots": [
+        "agent-picker"
+      ],
+      "variants": {},
+      "requires": []
+    },
+    {
+      "id": "status-badge",
+      "name": "StatusBadge",
+      "intent": "data",
+      "description": "带语义色的状态徽章；statusToneClass 供图标片、状态点复用。",
+      "dataSlots": [
+        "status-badge"
+      ],
+      "variants": {
+        "tone": [
+          "neutral",
+          "accent",
+          "success",
+          "warning",
+          "danger",
+          "info"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "work-brief",
+      "name": "WorkBrief",
+      "intent": "ai",
+      "description": "开工前的澄清卡：问题 + 可直接点的建议回答。",
+      "dataSlots": [
+        "work-brief",
+        "work-brief-suggestion"
+      ],
+      "variants": {},
+      "requires": []
+    },
+    {
+      "id": "use-escape",
+      "name": "useEscape",
+      "intent": "hook",
+      "description": "Esc 关闭当前面板并把焦点还给触发按钮；已处理过的 Esc 不接。",
+      "dataSlots": [],
+      "variants": {},
+      "requires": []
+    }
+  ]
+}

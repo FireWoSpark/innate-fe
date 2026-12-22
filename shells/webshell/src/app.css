@@ -1,0 +1,43 @@
+/* app 最终覆盖层：base → domains(styles.gen.css) → 本文件（cycle 的 CSS 顺序契约） */
+
+/* 壳内样式隔离（cycle 同款）：插件与壳的 CSS 作用域互不逃逸 */
+#root {
+  isolation: isolate;
+  height: 100%;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family:
+    "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system,
+    sans-serif;
+}
+
+/*
+ * Admin 等 domain 用 shadcn Sidebar（fixed 到视口）。嵌在壳内容区时
+ * 必须钉到 [data-shell-main]，否则会盖住壳的插件侧栏。
+ */
+[data-shell-main] [data-admin-layout] {
+  min-height: 0 !important;
+  height: 100%;
+}
+
+[data-shell-main] [data-admin-layout] [data-slot="sidebar-wrapper"] {
+  min-height: 0 !important;
+  height: 100%;
+}
+
+[data-shell-main] [data-admin-layout] [data-slot="sidebar-container"] {
+  position: absolute !important;
+  height: 100% !important;
+  inset-block: 0;
+}
+
+[data-shell-main] [data-admin-layout] [data-slot="sidebar-inset"] {
+  min-height: 0;
+  overflow: auto;
+}

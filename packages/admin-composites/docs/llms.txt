@@ -1,0 +1,59 @@
+# @innate/admin-composites — LLM index
+
+L2 ToB 管理面组合件。插件页优先复用这里，不要在 app 内重写整页壳/导航。
+
+## Components
+
+- **PageContainer** `@innate/admin-composites` — 列表/详情页骨架容器（标题+内容区）。与 DomainPageLayout 职责不同，勿混用。 [intent=layout] data-slot=page-container
+- **SpecPageShell** `@innate/admin-composites` — 管理面整页壳：SidebarProvider + header/sidebar 插槽 + 内容区。两 admin 唯一壳实现。 [intent=shell] data-slot=spec-page-content contentWidth=[default|wide] requires=@innate/ui/sidebar
+- **SectionCards** `@innate/admin-composites` — 仪表盘 KPI 卡片组。 [intent=data] requires=@innate/ui/card
+- **ChartAreaInteractive** `@innate/admin-composites` — 可交互面积图（演示）。 [intent=data] requires=@innate/ui/chart
+- **DataTable** `@innate/admin-composites` — TanStack Table 演示封装。 [intent=data] data-slot=table requires=@innate/ui/table
+- **dynamicSSR** `@innate/admin-composites` — SSR 安全动态导入辅助。 [intent=utility]
+- **MarkdownContent** `@innate/admin-composites` — 场景规范 mini markdown 渲染（heading/paragraph/list/code）。 [intent=display]
+- **NavSecondary** `@innate/admin-composites` — 侧栏次级导航；pathname 与 renderLink 由 app 注入（路由无关）。 [intent=navigation] data-slot=sidebar-menu requires=@innate/ui/sidebar behaviors: roving-focus(base-ui) keys=[ArrowUp|ArrowDown] actions=[navigate]
+- **NavSpecificScenes** `@innate/admin-composites` — 分区场景导航；支持 section 折叠；路由适配同 NavSecondary。 [intent=navigation] data-slot=sidebar-menu collapsibleSections=[true|false] requires=@innate/ui/sidebar behaviors: roving-focus(base-ui) keys=[ArrowUp|ArrowDown], collapsible(innate) keys=[Enter|Space] actions=[navigate|toggleSection]
+- **SiteHeader** `@innate/admin-composites` — 管理面顶栏：触发器+标题+ThemeSelector+文档/扩展位。 [intent=shell] data-slot=site-header requires=@innate/ui/sidebar
+- **SceneSpecExampleTabs** `@innate/admin-composites` — 基准 Demo 双 Tab：规范 + 例子。 [intent=scene] data-slot=tabs defaultValue=[example|spec] requires=@innate/ui/tabs behaviors: roving-focus(base-ui) keys=[ArrowLeft|ArrowRight|Home|End], selection(base-ui) keys=[Enter|Space] actions=[selectTab]
+- **PatternScenePageBody** `@innate/admin-composites` — 7 个基准 Pattern 页体：注入 specContent + example。 [intent=scene] requires=scene-spec-example-tabs+markdown-content
+
+## Relation to L1
+
+L1 清单见同组织内 `@innate/ui/docs/llms.txt`。分层：D0 token → L1 → L2 → 插件页。
+## Scene mappings (pattern demos)
+
+一规范一实现：权威 example 在 `@innate/scene-catalog/scene-views`；页体双 Tab 见 L2 `PatternScenePageBody` / `SceneSpecExampleTabs`。
+
+| id | title | route | authoritativeView | specFile |
+|----|-------|-------|-------------------|----------|
+| dashboard | 仪表盘 | /specific/dashboard | `@innate/scene-catalog/scene-views#DashboardSceneView` | dashboard-scene-spec.md |
+| workspace-list | 工作台列表 | /workspace-list | `@innate/scene-catalog/scene-views#WorkspaceListSceneView` | workspace-list-scene-spec.md |
+| record-detail | 记录详情 | /record-detail | `@innate/scene-catalog/scene-views#RecordDetailSceneView` | record-detail-scene-spec.md |
+| reporting-wizard | 填报向导 | /reporting-wizard | `@innate/scene-catalog/scene-views#ReportingWizardSceneView` | reporting-wizard-scene-spec.md |
+| approval-review | 审批审核 | /approval-review | `@innate/scene-catalog/scene-views#ApprovalReviewSceneView` | approval-review-scene-spec.md |
+| integration-health | 集成健康 | /integration-health | `@innate/scene-catalog/scene-views#IntegrationHealthSceneView` | integration-health-scene-spec.md |
+| policy-settings | 策略配置 | /policy-settings | `@innate/scene-catalog/scene-views#PolicySettingsSceneView` | policy-settings-scene-spec.md |
+
+### App page mapping
+
+**admin-tanstack** shell=`src/components/admin-layout.tsx`
+
+- dashboard: `src/pages/specific/dashboard/page.tsx` → `@innate/scene-catalog/scene-views#DashboardSceneView`
+- workspace-list: `src/pages/workspace-list/page.tsx` → `@innate/scene-catalog/scene-views#WorkspaceListSceneView`
+- record-detail: `src/pages/record-detail/page.tsx` → `@innate/scene-catalog/scene-views#RecordDetailSceneView`
+- reporting-wizard: `src/pages/reporting-wizard/page.tsx` → `@innate/scene-catalog/scene-views#ReportingWizardSceneView`
+- approval-review: `src/pages/approval-review/page.tsx` → `@innate/scene-catalog/scene-views#ApprovalReviewSceneView`
+- integration-health: `src/pages/integration-health/page.tsx` → `@innate/scene-catalog/scene-views#IntegrationHealthSceneView`
+- policy-settings: `src/pages/policy-settings/page.tsx` → `@innate/scene-catalog/scene-views#PolicySettingsSceneView`
+
+**admin-nextjs** shell=`src/components/dashboard-shell/index.tsx`
+
+- dashboard: `src/app/specific/dashboard/page.tsx` → `@innate/scene-catalog/scene-views#DashboardSceneView`
+- workspace-list: `src/app/workspace-list/page.tsx` → `@innate/scene-catalog/scene-views#WorkspaceListSceneView`
+- record-detail: `src/app/record-detail/page.tsx` → `@innate/scene-catalog/scene-views#RecordDetailSceneView`
+- reporting-wizard: `src/app/reporting-wizard/page.tsx` → `@innate/scene-catalog/scene-views#ReportingWizardSceneView`
+- approval-review: `src/app/approval-review/page.tsx` → `@innate/scene-catalog/scene-views#ApprovalReviewSceneView`
+- integration-health: `src/app/integration-health/page.tsx` → `@innate/scene-catalog/scene-views#IntegrationHealthSceneView`
+- policy-settings: `src/app/policy-settings/page.tsx` → `@innate/scene-catalog/scene-views#PolicySettingsSceneView`
+
+Specific scenes: 79 条，按 primaryPatternId 复用 pattern 实现；数据源 `packages/scene-specs/data/scenes.json`。
