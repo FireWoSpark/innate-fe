@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# 把 pages profile 的纯静态组合（壳 + 6 个纯前端 domain + 3 个静态 iframe）
+# 把 pages profile 的纯静态组合（壳 + 6 个纯前端 domain + 4 个静态 iframe）
 # 组装进 webshell 并发到 GitHub Pages（Actions 模式部署）。
 # 需要服务端的能力（admin-nextjs :4012、skel-lean-ui :4011、sqlite-admin :4030）不进包。
 on:

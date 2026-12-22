@@ -161,6 +161,9 @@ profiles:
       - id: kids-playground-ui
         from: innate-fe-examples/examples/kids-playground-ui
         buildCommand: pnpm build
+      - id: innate-site
+        from: innate-fe-examples/examples/innate-site
+        buildCommand: 'PLUGIN_BASE_PATH="$PAGES_BASE/plugins/innate-site" pnpm build'
 
   # ── Skill Hub（SKILL 精选站，源码在 try-catch/skill-hub/domain）──────
   # CLONE-GUIDE 精选目录的 innate-fe 重构；from 用绝对路径指向插件真实位置

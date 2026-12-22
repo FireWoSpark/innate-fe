@@ -4,7 +4,7 @@
  *
  * 用法：
  *   PUBLIC_PATH=/innate-fe/ node scripts/build-pages.mjs
- *   PUBLIC_PATH=/innate-fe/ node scripts/build-pages.mjs --skip-deps   # 跳过 examples 依赖安装（本地重跑）
+ *   PUBLIC_PATH=/innate-fe/ node scripts/build-pages.mjs --skip-deps   # 跳过依赖安装（本地重跑）
  *
  * 说明：
  * - PUBLIC_PATH 是 Pages 站点 base（如 `/innate-fe/`），脚本同时导出去掉尾斜杠的
@@ -33,7 +33,12 @@ import { fileURLToPath } from "node:url"
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)))
 const CLI = join(ROOT, "innate-fe-cli/src/index.ts")
-const PAGES_IFRAME_IDS = ["web-showcase", "wandesk-ui", "kids-playground-ui"]
+const PAGES_IFRAME_IDS = [
+  "web-showcase",
+  "wandesk-ui",
+  "kids-playground-ui",
+  "innate-site",
+]
 const SKIP_DEPS = process.argv.includes("--skip-deps")
 
 const rawBase = (process.env.PUBLIC_PATH || "/innate-fe/").trim()
@@ -187,6 +192,16 @@ function main() {
     }
 
     const examplesDir = join(examplesRoot, "examples")
+    if (!SKIP_DEPS) {
+      // innate-site 自带独立 pnpm-workspace / lockfile（React 19 + Next 16），单独装避免污染上层工作区
+      run(
+        "安装 innate-site 独立依赖",
+        "pnpm",
+        ["install", "--no-frozen-lockfile", "--ignore-scripts"],
+        join(examplesDir, "innate-site")
+      )
+    }
+
     patchWebShowcaseCompat(examplesDir)
     patchViteReactDedupe(examplesDir)
     patchIframeSrc(examplesDir)
@@ -199,7 +214,7 @@ function main() {
       "--force",
     ])
 
-    // 静态清单只保留本 profile 的 3 个静态 iframe（清掉本机残留的 innate-site 等条目）
+    // 静态清单只保留本 profile 选中的静态 iframe（清掉本机残留的其他静态条目）
     const manifestsPath = join(
       ROOT,
       "shells/webshell/src/plugins/static-manifests.json"
@@ -216,7 +231,7 @@ function main() {
     run("assemble 组装 deploy/", "bun", [CLI, "assemble", "--profile", "pages"])
 
     const deployDir = join(ROOT, "deploy")
-    // vite build 会把 public/plugins/ 下所有历史目录原样拷入 dist，这里只保留 pages 选中的静态插件
+    // vite build 会把 public/plugins/ 下所有历史目录原样拷入 dist，这里只保留 pages 选中的静态 iframe
     const deployPlugins = join(deployDir, "plugins")
     if (existsSync(deployPlugins)) {
       for (const entry of readdirSync(deployPlugins)) {
